@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 5 — Peta Interaktif Flora &amp; Fauna Indonesia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- D3.js & TopoJSON untuk Peta Realistis Kepulauan Indonesia -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Interaksi Zona Peta Nusantara */
+    .indo-zone {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .indo-zone:hover {
+      filter: brightness(1.16);
+    }
+    .indo-zone.zone-active {
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95)) brightness(1.14);
+    }
+    .indo-zone.zone-active path {
+      stroke: #fef08a !important;
+      stroke-width: 1.8px !important;
+    }
+
+    /* Tipografi Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Peta Interaktif Nusantara • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 5: Persebaran Flora &amp; Fauna di Indonesia
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Eksplorasi <strong>Garis Wallace &amp; Garis Weber</strong>, 4 wilayah flora Nusantara, serta 3 zona fauna Indonesia (Dangkalan Sunda, Kepulauan Wallacea, dan Dangkalan Sahul) secara interaktif!
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Jelajahi Nusantara</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Peta Nusantara & Garis Wallace-Weber -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="nusaSea" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0c4a6e" />
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <circle cx="160" cy="160" r="118" fill="url(#nusaSea)" stroke="#fef08a" stroke-width="4" />
+          <!-- Siluet Nusantara: Sumatra, Jawa, Kalimantan, Sulawesi, Papua -->
+          <path d="M58,136 L86,174 L76,184 L50,146 Z" fill="#84cc16" stroke="#fefce8" stroke-width="1.5" />
+          <path d="M88,186 L136,192 L134,202 L86,196 Z" fill="#84cc16" stroke="#fefce8" stroke-width="1.5" />
+          <path d="M110,126 L146,124 L148,166 L114,168 Z" fill="#65a30d" stroke="#fefce8" stroke-width="1.5" />
+          <path d="M162,134 L184,142 L176,166 L190,174 L170,180 L162,158 Z" fill="#eab308" stroke="#fefce8" stroke-width="1.5" />
+          <path d="M148,194 L198,196 L196,204 L148,202 Z" fill="#eab308" stroke="#fefce8" stroke-width="1.2" />
+          <path d="M216,154 L264,162 L268,188 L226,184 Z" fill="#f97316" stroke="#fefce8" stroke-width="1.5" />
+          <!-- Garis Wallace & Weber -->
+          <path d="M158,92 Q152,156 144,220" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-dasharray="6 4" />
+          <path d="M206,96 Q204,158 202,218" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-dasharray="6 4" />
+          <text x="148" y="84" font-size="11" font-weight="900" fill="#fef08a" text-anchor="middle">WALLACE</text>
+          <text x="208" y="88" font-size="11" font-weight="900" fill="#67e8f9" text-anchor="middle">WEBER</text>
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          PETA NUSANTARA • P5
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🏝️
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Penjelajah Nusantara</h2>
+            <p class="text-[17px] text-moss-700">Lengkapi identitas siswa untuk mengeksplorasi peta flora &amp; fauna Indonesia serta evaluasi.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Buka Peta Nusantara →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🏝️
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 5</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Persebaran Flora dan Fauna di Indonesia (Garis Wallace–Weber)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🌿</span> <span>Materi Indonesia</span>
+          </button>
+          <button onclick="switchMenu('peta')" id="nav-peta"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🗺️</span> <span>Peta Nusantara</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 5
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Konsep Garis Wallace–Weber</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 5</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🏝️</span> Indikator Pencapaian Pertemuan 5
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Menjelaskan</strong> fungsi <strong>Garis Wallace</strong> dan <strong>Garis Weber</strong> sebagai batas khayal persebaran flora dan fauna di kepulauan Indonesia.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Menganalisis</strong> karakteristik 4 wilayah persebaran flora Indonesia: <em>Sumatra–Kalimantan, Jawa–Bali, Kepulauan Wallacea, dan Papua</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Memetakan</strong> 3 wilayah fauna Indonesia: <em>Barat (Dangkalan Sunda/Asiatis)</em>, <em>Tengah (Kepulauan Wallacea/Peralihan)</em>, dan <em>Timur (Dangkalan Sahul/Australis)</em> melalui <strong>Peta Interaktif Nusantara</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Nilai karakter yang ditumbuhkan dalam eksplorasi Nusantara:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🇮🇩</span> Cinta Kekayaan Nusantara
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif Pertemuan 5 -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Konsep Kunci Persebaran Hayati Indonesia (Klik untuk Detail)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Nusantara</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI FLORA & FAUNA INDONESIA (3 SUB-TAB)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🌿 Materi: Persebaran Flora dan Fauna di Indonesia</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 101–109</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('garis')" id="subtab-garis"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Garis Wallace &amp; Garis Weber
+            </button>
+            <button onclick="switchSubTab('flora')" id="subtab-flora"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. 4 Wilayah Flora Indonesia
+            </button>
+            <button onclick="switchSubTab('fauna')" id="subtab-fauna"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. 3 Wilayah Fauna Indonesia
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: GARIS WALLACE & GARIS WEBER -->
+          <div id="subview-garis" class="subtab-view space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- Garis Wallace -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-olivegold-400 shadow-sm space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-2xl bg-olivegold-100 border-2 border-olivegold-400 flex items-center justify-center text-3xl">🧭</div>
+                  <div>
+                    <span class="text-[13px] font-extrabold uppercase text-olivegold-800">Pemisah Barat ↔ Tengah</span>
+                    <h3 class="text-sub-pid font-extrabold text-moss-950">Garis Wallace</h3>
+                  </div>
+                </div>
+                <p class="text-body-pid text-moss-950">
+                  Dibuat oleh <strong>Alfred Russel Wallace</strong> (pelukis &amp; geograf dari <strong>Inggris</strong>) yang meneliti perbedaan jenis fauna antara wilayah <strong>Asiatis</strong> dengan wilayah <strong>Peralihan (Indonesia Tengah)</strong>.
+                </p>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border border-olivegold-300 text-[16px] text-moss-950">
+                  <strong>Jalur Garis:</strong> Membentang memisahkan Kalimantan–Sulawesi (Selat Makassar) dan Bali–Lombok (Selat Lombok).
+                </div>
+              </div>
+
+              <!-- Garis Weber -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-cyan-400 shadow-sm space-y-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-2xl bg-cyan-100 border-2 border-cyan-400 flex items-center justify-center text-3xl">📐</div>
+                  <div>
+                    <span class="text-[13px] font-extrabold uppercase text-cyan-800">Pemisah Tengah ↔ Timur</span>
+                    <h3 class="text-sub-pid font-extrabold text-moss-950">Garis Weber</h3>
+                  </div>
+                </div>
+                <p class="text-body-pid text-moss-950">
+                  Dibuat oleh <strong>Max Wilhelm Carl Weber</strong> (profesor zoologi dari <strong>Belanda</strong>) sebagai garis khayal pemisah persebaran fauna <strong>Indonesia Tengah (Peralihan/Wallacea)</strong> dengan <strong>Indonesia Timur (Australis)</strong>.
+                </p>
+                <div class="p-4 rounded-2xl bg-cyan-50 border border-cyan-300 text-[16px] text-moss-950">
+                  <strong>Jalur Garis:</strong> Membentang di kawasan perairan Laut Maluku–Laut Banda memisahkan wilayah Wallacea dan Dangkalan Sahul (Papua).
+                </div>
+              </div>
+            </div>
+
+            <!-- Ringkasan 3 Kawasan Utama -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-900 mb-4">🗺️ Pembagian 3 Kawasan Besar Hayati Indonesia</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-300">
+                  <div class="text-[18px] font-extrabold text-moss-900 mb-1">1. Indonesia Barat</div>
+                  <p class="text-moss-900">Subregion <strong>Indonesia–Malaysia</strong> / <strong>Dangkalan Sunda</strong> (Sumatra, Jawa, Bali, Kalimantan). Corak flora–fauna mirip Asia (Oriental/Asiatis).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400">
+                  <div class="text-[18px] font-extrabold text-olivegold-900 mb-1">2. Indonesia Tengah</div>
+                  <p class="text-moss-900">Kawasan <strong>Kepulauan Wallacea</strong> (Sulawesi, Nusa Tenggara, Timor, Maluku). Zona peralihan dengan spesies endemik khas Indonesia.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-orange-50 border-2 border-orange-300">
+                  <div class="text-[18px] font-extrabold text-orange-950 mb-1">3. Indonesia Timur</div>
+                  <p class="text-moss-900">Subregion <strong>Australia</strong> / <strong>Dangkalan Sahul</strong> (Papua &amp; pulau sekitarnya). Corak flora–fauna mirip Australia (Australis).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: 4 WILAYAH FLORA INDONESIA -->
+          <div id="subview-flora" class="subtab-view hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Flora Sumatra-Kalimantan -->
+            <div class="bg-white rounded-3xl border-2 border-moss-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-moss-200 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/BorneoRainforest_DSC_9267.JPG?width=800" alt="Flora Sumatra-Kalimantan" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/3f6212/fefce8?text=Flora+Sumatra-Kalimantan';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-moss-900/90 text-olivegold-200 text-[12px] font-extrabold">🌴 1. Flora Sumatra–Kalimantan</span>
+                <button type="button" onclick="openLightbox('flora_sumkal')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-moss-950">Hutan Hujan Tropis Heterogen &amp; Rapat</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Kelembapan &amp; curah hujan tinggi sepanjang tahun; suhu bulan terdingin <strong>&gt;18°C</strong>. Flora khas: <strong>kayu meranti, damar, anggrek, lumut, cendawan, paku-pakuan</strong>, serta <strong>hutan bakau (mangrove)</strong> di wilayah pantai.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">🔗 Sumber: Wikimedia Commons (Borneo Rainforest)</a>
+              </div>
+            </div>
+
+            <!-- Flora Jawa-Bali -->
+            <div class="bg-white rounded-3xl border-2 border-lime-400 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-lime-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Savana_Bekol_Baluran.jpg?width=800" alt="Flora Jawa-Bali" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/65a30d/fefce8?text=Flora+Jawa-Bali';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-lime-800/90 text-white text-[12px] font-extrabold">🌳 2. Flora Jawa–Bali</span>
+                <button type="button" onclick="openLightbox('flora_jawabali')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-moss-950">Variasi Basah (Barat) ke Kering (Timur)</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  <strong>Hutan hujan tropis</strong> (Ujung Kulon, Cibodas, Pananjung); <strong>hutan muson tropis (<em>deciduous</em>)</strong> meranggas saat kemarau (<strong>pohon jati</strong> endemik Jawa); <strong>sabana tropis</strong> (Jatim timur &amp; Bali); pegunungan (<strong>pinus merkusi, cemara</strong>) &amp; bakau.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">🔗 Sumber: Wikimedia Commons (Savana Bekol, Jatim)</a>
+              </div>
+            </div>
+
+            <!-- Flora Kepulauan Wallacea -->
+            <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-amber-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Myristica_Fragrans.jpg?width=800" alt="Flora Kepulauan Wallacea - Pala Maluku" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/ca8a04/fefce8?text=Flora+Wallacea+(Rempah)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-amber-800/90 text-white text-[12px] font-extrabold">🌿 3. Flora Kepulauan Wallacea</span>
+                <button type="button" onclick="openLightbox('flora_wallacea')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-amber-950">Sulawesi, Nusa Tenggara, Timor &amp; Maluku</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Iklim lebih kering (kecuali Maluku). Corak: <strong>sabana &amp; stepa tropis</strong> (Nusa Tenggara), <strong>hutan pegunungan</strong> (Sulawesi), serta <strong>hutan campuran rempah Maluku</strong> (<strong>pala, cengkih, kayu manis, kenari, kayu eboni, lontar</strong>).
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Myristica_Fragrans.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-800 hover:text-amber-950 underline">🔗 Sumber: Wikimedia Commons (Buah Pala / Myristica fragrans)</a>
+              </div>
+            </div>
+
+            <!-- Flora Papua -->
+            <div class="bg-white rounded-3xl border-2 border-orange-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-orange-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Starr_050107-2943_Eucalyptus_deglupta.jpg?width=800" alt="Flora Papua - Eukaliptus" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/c2410c/fff7ed?text=Flora+Papua+(Eukaliptus)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-orange-800/90 text-white text-[12px] font-extrabold">🌲 4. Flora Papua</span>
+                <button type="button" onclick="openLightbox('flora_papua')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-orange-950">Hutan Hujan Tropis Corak Australia Utara</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Didominasi hutan hujan tropis dengan flora khas bercorak Australia Utara, yaitu <strong>eukaliptus</strong>. Pegunungan <strong>Jayawijaya</strong> ditumbuhi vegetasi pegunungan tinggi, sedangkan daerah pantai ditumbuhi <strong>bakau</strong>.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-orange-800 hover:text-orange-950 underline">🔗 Sumber: Wikimedia Commons (Eucalyptus deglupta)</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: 3 WILAYAH FAUNA INDONESIA -->
+          <div id="subview-fauna" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Fauna Barat -->
+            <div class="bg-white rounded-3xl border-2 border-moss-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-moss-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG?width=800" alt="Fauna Indonesia Barat - Orangutan" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/3f6212/fefce8?text=Fauna+Barat+(Asiatis)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-moss-900/90 text-olivegold-200 text-[12px] font-extrabold">🦧 1. Fauna Barat (Dangkalan Sunda)</span>
+                <button type="button" onclick="openLightbox('fauna_barat')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h4 class="text-[20px] font-extrabold text-moss-950">Corak Asiatis / Oriental</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  <strong>Wilayah:</strong> Sumatra, Jawa, Bali, Kalimantan.<br/>
+                  <strong>Mamalia:</strong> gajah, badak bercula satu, tapir, banteng, orangutan, macan, kancil, kukang.<br/>
+                  <strong>Lainnya:</strong> buaya, biawak, jalak, merak, elang, serta <strong>pesut (lumba-lumba Sungai Mahakam)</strong>.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">🔗 Sumber: Wikimedia Commons (Orangutan)</a>
+              </div>
+            </div>
+
+            <!-- Fauna Tengah -->
+            <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-amber-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Komodo_dragon_with_tongue.jpg?width=800" alt="Fauna Indonesia Tengah - Komodo" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/ca8a04/fefce8?text=Fauna+Tengah+(Komodo)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-amber-800/90 text-white text-[12px] font-extrabold">🦎 2. Fauna Tengah (Wallacea)</span>
+                <button type="button" onclick="openLightbox('fauna_tengah')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h4 class="text-[20px] font-extrabold text-amber-950">Corak Peralihan / Khas Indonesia</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  <strong>Wilayah:</strong> Sulawesi, Nusa Tenggara, Timor, Maluku.<br/>
+                  <strong>Endemik Utama:</strong> <strong>anoa, babi rusa, biawak komodo</strong>.<br/>
+                  <strong>Lainnya:</strong> tarsius, monyet hitam, kuskus, soa-soa, burung <strong>maleo</strong>, rangkong, kakatua, nuri, mandar.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Komodo_dragon_with_tongue.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-amber-800 hover:text-amber-950 underline">🔗 Sumber: Wikimedia Commons (Komodo Dragon)</a>
+              </div>
+            </div>
+
+            <!-- Fauna Timur -->
+            <div class="bg-white rounded-3xl border-2 border-orange-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-orange-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Paradisaea_minor.jpg?width=800" alt="Fauna Indonesia Timur - Cendrawasih" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/c2410c/fff7ed?text=Fauna+Timur+(Cendrawasih)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-orange-800/90 text-white text-[12px] font-extrabold">🦚 3. Fauna Timur (Dangkalan Sahul)</span>
+                <button type="button" onclick="openLightbox('fauna_timur')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h4 class="text-[20px] font-extrabold text-orange-950">Corak Australis</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  <strong>Wilayah:</strong> Papua &amp; pulau sekitarnya.<br/>
+                  <strong>Mamalia:</strong> kanguru, wallaby, nokdiak (landak Irian), oposum layang, kuskus (kanguru pohon).<br/>
+                  <strong>Burung:</strong> <strong>cendrawasih</strong> (30 dari 42 jenis di dunia ada di Indonesia!), kasuari, namdur, nuri.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Paradisaea_minor.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-orange-800 hover:text-orange-950 underline">🔗 Sumber: Wikimedia Commons (Paradisaea minor)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: PETA INTERAKTIF NUSANTARA (WALLACE & WEBER)
+        ====================================================== -->
+        <div id="view-peta" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Peta + Filter Layer + Toggle Mode Kuis -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🗺️ Peta Interaktif Nusantara: Garis Wallace &amp; Weber</h2>
+              <p class="text-[16px] text-moss-800">Klik pulau/zona pada peta Indonesia, atur layer <strong>Fauna / Flora</strong>, serta hidupkan/matikan garis batas khayal!</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="setMapLayer('fauna')" id="btn-layer-fauna"
+                class="px-4 py-2 rounded-2xl bg-moss-700 text-white text-[15px] font-extrabold shadow cursor-pointer transition">
+                🐾 Layer 3 Fauna
+              </button>
+              <button onclick="setMapLayer('flora')" id="btn-layer-flora"
+                class="px-4 py-2 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[15px] font-extrabold cursor-pointer transition">
+                🌿 Layer 4 Flora
+              </button>
+              <button onclick="toggleMapQuiz()" id="btn-map-quiz"
+                class="px-4 py-2 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 text-moss-950 hover:bg-olivegold-200 text-[15px] font-extrabold cursor-pointer transition">
+                🎯 Kuis Peta (<span id="nusa-quiz-score">0</span>/6)
+              </button>
+            </div>
+          </div>
+
+          <!-- Bar Kuis Peta (Tampil saat Mode Kuis Aktif) -->
+          <div id="nusa-quiz-bar" class="hidden p-4 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-3xl">🎯</span>
+              <div>
+                <div class="text-[14px] font-extrabold uppercase text-olivegold-800" id="nq-step">Misi Peta Nusantara 1 dari 6</div>
+                <div class="text-[18px] font-extrabold text-moss-950" id="nq-prompt">Klik wilayah asal spesies berikut...</div>
+              </div>
+            </div>
+            <div id="nq-feedback" class="text-[17px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- Grid Utama: Peta Realistis Indonesia (7 Kolom) + Panel Profil Wilayah (5 Kolom) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri: Peta D3 Realistis + Toggle Garis Wallace & Weber -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-4 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <!-- Bar Kontrol Garis Wallace & Weber -->
+              <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                <span id="map-layer-badge" class="text-[14px] font-extrabold text-moss-900 bg-moss-100 px-3 py-1 rounded-full">
+                  Mode Aktif: 3 Zona Persebaran Fauna
+                </span>
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-2 text-[14px] font-extrabold text-amber-900 bg-amber-50 border border-amber-300 px-3 py-1 rounded-xl cursor-pointer">
+                    <input type="checkbox" id="chk-wallace" checked onchange="toggleBoundaryLines()" class="w-4 h-4 accent-amber-600 cursor-pointer" />
+                    <span>Garis Wallace</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 text-[14px] font-extrabold text-cyan-900 bg-cyan-50 border border-cyan-300 px-3 py-1 rounded-xl cursor-pointer">
+                    <input type="checkbox" id="chk-weber" checked onchange="toggleBoundaryLines()" class="w-4 h-4 accent-cyan-600 cursor-pointer" />
+                    <span>Garis Weber</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Kontainer SVG Peta Realistis Kepulauan Indonesia -->
+              <div id="nusa-map-container" class="rounded-2xl overflow-hidden border-2 border-moss-300 bg-[#075985] relative" style="height: 300px;">
+                <svg id="nusa-map" viewBox="0 0 840 390" class="w-full h-full block"></svg>
+                <div id="nusa-loading" class="absolute inset-0 flex items-center justify-center bg-[#075985]/90 text-white font-extrabold text-[17px]">
+                  🏝️ Memuat peta realistis kepulauan Indonesia...
+                </div>
+                <div id="nusa-tooltip" class="hidden pointer-events-none absolute z-20 px-3.5 py-1.5 rounded-xl bg-moss-950/92 text-olivegold-200 border border-olivegold-400/60 text-[14px] font-extrabold shadow-lg whitespace-nowrap"></div>
+                <div class="pointer-events-none absolute bottom-2 left-2.5 px-2.5 py-1 rounded-lg bg-moss-950/75 text-moss-100 text-[11px] font-bold">
+                  Peta Realistis Nusantara (95°–141° BT) • Garis Wallace &amp; Garis Weber
+                </div>
+              </div>
+
+              <!-- Tombol Cepat Zona Aktif -->
+              <div class="grid grid-cols-3 gap-2" id="nusa-quick-btns"></div>
+            </div>
+
+            <!-- Panel Kanan: Profil Detail Zona Indonesia Terpilih -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="np-badge" class="px-3.5 py-1 rounded-full bg-moss-700 text-white text-[13px] font-extrabold uppercase">Zona Fauna</span>
+                  <button type="button" onclick="openActiveNusaLightbox()"
+                    class="px-3 py-1 rounded-xl bg-olivegold-100 hover:bg-olivegold-300 text-moss-950 text-[13px] font-extrabold cursor-pointer">
+                    🔍 Perbesar Foto
+                  </button>
+                </div>
+
+                <!-- Foto Spesies Khas -->
+                <div class="relative h-36 rounded-2xl overflow-hidden border-2 border-moss-200 bg-moss-100">
+                  <img id="np-img" src="" alt="Spesies Indonesia" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-2 text-white">
+                    <div id="np-title" class="text-[20px] font-extrabold leading-tight">Fauna Indonesia Barat</div>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-[15px] text-moss-950">
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">📍 Wilayah Cakupan:</div>
+                    <div id="np-region" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-800" id="np-list-label">🐾 Spesies Khas &amp; Endemik:</div>
+                    <div id="np-list" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">💡 Karakteristik Geografis:</div>
+                    <div id="np-note" class="leading-snug">-</div>
+                  </div>
+                </div>
+
+                <div id="np-source-wrap" class="text-[13px] font-bold text-moss-700"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 5 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Barat→Timur (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran pernyataan tentang flora &amp; fauna Indonesia! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Cocokkan wilayah flora/fauna Indonesia di kiri dengan spesies khasnya di kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN BARAT KE TIMUR -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Urutan Geografis (Barat ke Timur):</strong> Urutkan 4 wilayah flora Indonesia berikut dari wilayah <em>Indonesia Barat</em> menuju <em>Indonesia Timur</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 5</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG & REFERENSI GAMBAR
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia — Subbab C: Sebaran Flora dan Fauna di Indonesia (Halaman 101–109) — Kemendikbudristek.
+              </div>
+
+              <!-- Daftar Link Sumber Referensi Gambar -->
+              <div class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-[15px] text-moss-950 space-y-2">
+                <div class="text-[17px] font-extrabold text-moss-900">🖼️ Referensi Sumber Gambar Flora &amp; Fauna Indonesia (Wikimedia Commons):</div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 list-disc pl-5">
+                  <li><a href="https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Flora Sumatra–Kalimantan (Borneo Rainforest)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Flora Jawa–Bali (Savana Bekol Baluran)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Myristica_Fragrans.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Flora Wallacea (Buah Pala / Myristica fragrans)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Flora Papua (Eucalyptus deglupta)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Fauna Barat — Orangutan (Borneo)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Komodo_dragon_with_tongue.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Fauna Tengah — Biawak Komodo</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Paradisaea_minor.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Fauna Timur — Burung Cendrawasih (Papua)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX: PERBESAR FOTO FLORA & FAUNA INDONESIA
+    ========================================================== -->
+    <div id="image-lightbox" onclick="closeLightbox()"
+      class="hidden absolute inset-0 z-50 bg-moss-950/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-up">
+      <div onclick="event.stopPropagation()"
+        class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-olivegold-400 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-moss-900 text-white">
+          <div>
+            <div id="lb-category" class="text-[13px] font-extrabold uppercase tracking-wider text-olivegold-300">Nusantara</div>
+            <h3 id="lb-title" class="text-[24px] font-extrabold leading-tight">Judul</h3>
+          </div>
+          <button onclick="closeLightbox()"
+            class="px-5 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[16px] font-extrabold shadow transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div class="bg-moss-950 flex items-center justify-center" style="max-height: 58vh;">
+          <img id="lb-img" src="" alt="Foto Flora Fauna Indonesia" class="w-full h-full max-h-[58vh] object-contain" />
+        </div>
+        <div class="p-5 bg-moss-50 border-t-2 border-moss-200">
+          <p id="lb-desc" class="text-[18px] text-moss-950 leading-relaxed"></p>
+          <div id="lb-source" class="text-[14px] text-moss-700 font-semibold mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, PETA NUSANTARA D3, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Garis Wallace', desc: 'Garis khayal yang dibuat Alfred Russel Wallace (Inggris) untuk memisahkan persebaran fauna Indonesia Barat (Asiatis/Dangkalan Sunda) dengan Indonesia Tengah (Peralihan/Wallacea).' },
+      { key: 'Garis Weber', desc: 'Garis khayal yang dibuat Prof. Max Wilhelm Carl Weber (Belanda) untuk memisahkan persebaran fauna Indonesia Tengah (Peralihan) dengan Indonesia Timur (Australis/Dangkalan Sahul).' },
+      { key: 'Dangkalan Sunda', desc: 'Kawasan paparan benua di Indonesia bagian barat (Sumatra, Jawa, Bali, Kalimantan) yang corak faunanya sama dengan fauna Asia/Oriental.' },
+      { key: 'Kepulauan Wallacea', desc: 'Kawasan peralihan Indonesia bagian tengah (Sulawesi, Nusa Tenggara, Timor, Maluku) yang memiliki fauna khas endemik Indonesia seperti Anoa, Babi Rusa, dan Komodo.' },
+      { key: 'Dangkalan Sahul', desc: 'Kawasan paparan benua di Indonesia bagian timur (Papua dan sekitarnya) yang corak flora–faunanya sama dengan Australia (eukaliptus, kanguru, kuskus, cendrawasih).' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI SUB-TAB & DATA PROFIL FLORA/FAUNA INDONESIA */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    const nusaProfiles = {
+      // 3 ZONA FAUNA
+      fauna_barat: {
+        layer: 'fauna', icon: '🦧', badge: 'Zona Fauna #1 • Asiatis', short: 'Barat (Sunda)', color: '#4d7c0f',
+        title: 'Fauna Indonesia Barat (Dangkalan Sunda)',
+        region: 'Pulau Sumatra, Jawa, Bali, Kalimantan, serta pulau-pulau kecil di sekitarnya.',
+        listLabel: '🐾 Fauna Khas Asiatis / Oriental:',
+        list: 'Gajah, badak bercula satu, tapir, banteng, orangutan, macan, rusa, kancil, kukang, jalak, merak, elang, ikan air tawar & Pesut Sungai Mahakam.',
+        note: 'Bercorak Oriental/Asiatis dan dipisahkan dari wilayah tengah oleh Garis Wallace.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG?width=800',
+        fallback: 'https://placehold.co/800x500/3f6212/fefce8?text=Fauna+Barat+(Orangutan)',
+        source: 'Wikimedia Commons (Orangutan, Borneo)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG'
+      },
+      fauna_tengah: {
+        layer: 'fauna', icon: '🦎', badge: 'Zona Fauna #2 • Peralihan', short: 'Tengah (Wallacea)', color: '#d97706',
+        title: 'Fauna Indonesia Tengah (Kepulauan Wallacea)',
+        region: 'Pulau Sulawesi dan sekitarnya, Kepulauan Nusa Tenggara, Pulau Timor, dan Kepulauan Maluku.',
+        listLabel: '🐾 Fauna Endemik Khas Indonesia:',
+        list: 'Anoa, babi rusa, biawak komodo, tarsius, monyet hitam, kuskus, soa-soa, burung maleo, rangkong, kakatua, nuri, dan mandar.',
+        note: 'Terletak di antara Garis Wallace (barat) dan Garis Weber (timur); memiliki hewan endemik unik yang hanya ada di Indonesia.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Komodo_dragon_with_tongue.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/ca8a04/fefce8?text=Fauna+Tengah+(Komodo)',
+        source: 'Wikimedia Commons (Komodo Dragon)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Komodo_dragon_with_tongue.jpg'
+      },
+      fauna_timur: {
+        layer: 'fauna', icon: '🦚', badge: 'Zona Fauna #3 • Australis', short: 'Timur (Sahul)', color: '#ea580c',
+        title: 'Fauna Indonesia Timur (Dangkalan Sahul)',
+        region: 'Kepulauan Papua dan pulau-pulau kecil di sekitarnya.',
+        listLabel: '🐾 Fauna Khas Zona Australis:',
+        list: 'Kanguru, wallaby, nokdiak (landak Irian), oposum layang, kuskus (kanguru pohon), burung cendrawasih (30 dari 42 jenis di dunia ada di Indonesia!), kasuari, dan namdur.',
+        note: 'Dipisahkan dari wilayah Wallacea oleh Garis Weber dan memiliki kesamaan karakteristik dengan fauna Australia.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Paradisaea_minor.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/c2410c/fff7ed?text=Fauna+Timur+(Cendrawasih)',
+        source: 'Wikimedia Commons (Paradisaea minor / Cendrawasih)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Paradisaea_minor.jpg'
+      },
+
+      // 4 WILAYAH FLORA
+      flora_sumkal: {
+        layer: 'flora', icon: '🌴', badge: 'Wilayah Flora #1', short: 'Sumatra–Kalimantan', color: '#3f6212',
+        title: 'Flora Sumatra–Kalimantan',
+        region: 'Pulau Sumatra, Kalimantan, dan pulau-pulau kecil di sekitarnya.',
+        listLabel: '🌿 Flora Khas Hutan Hujan Tropis:',
+        list: 'Kayu meranti, damar, berbagai jenis anggrek, lumut, cendawan (jamur), paku-pakuan, serta hutan bakau (mangrove) di kawasan pantai.',
+        note: 'Curah hujan & kelembapan tinggi sepanjang tahun; suhu bulan terdingin >18°C sehingga vegetasi sangat rapat dan heterogen.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/BorneoRainforest_DSC_9267.JPG?width=800',
+        fallback: 'https://placehold.co/800x500/3f6212/fefce8?text=Flora+Sumatra-Kalimantan',
+        source: 'Wikimedia Commons (Borneo Rainforest)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG'
+      },
+      flora_jawabali: {
+        layer: 'flora', icon: '🌳', badge: 'Wilayah Flora #2', short: 'Jawa–Bali', color: '#84cc16',
+        title: 'Flora Jawa–Bali',
+        region: 'Pulau Jawa, Madura, dan Pulau Bali (membentang barat ke timur di selatan ekuator).',
+        listLabel: '🌿 Corak Vegetasi & Flora Khas:',
+        list: 'Hutan hujan tropis (Ujung Kulon, Cibodas, Pananjung), hutan muson tropis/deciduous (pohon jati endemik Jawa), sabana tropis (Jatim timur & Bali), pinus merkusi, cemara, dan bakau.',
+        note: 'Semakin ke timur curah hujan semakin rendah dan iklim semakin kering, mengubah hutan hujan menjadi hutan muson dan sabana.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Savana_Bekol_Baluran.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/65a30d/fefce8?text=Flora+Jawa-Bali',
+        source: 'Wikimedia Commons (Savana Bekol Baluran)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg'
+      },
+      flora_wallacea: {
+        layer: 'flora', icon: '🌿', badge: 'Wilayah Flora #3', short: 'Kep. Wallacea', color: '#d97706',
+        title: 'Flora Kepulauan Wallacea',
+        region: 'Pulau Sulawesi, Kepulauan Nusa Tenggara, Pulau Timor, dan Kepulauan Maluku.',
+        listLabel: '🌿 Vegetasi & Flora Rempah Khas:',
+        list: 'Sabana & stepa tropis (Nusa Tenggara), hutan pegunungan (Sulawesi), serta hutan campuran Maluku (pala, cengkih, kayu manis, kenari, kayu eboni, lontar).',
+        note: 'Wilayah Indonesia Tengah ini umumnya beriklim lebih kering dengan kelembapan lebih rendah, kecuali sekitar Kepulauan Maluku.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Myristica_Fragrans.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/ca8a04/fefce8?text=Flora+Wallacea+(Pala)',
+        source: 'Wikimedia Commons (Myristica fragrans / Pala)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Myristica_Fragrans.jpg'
+      },
+      flora_papua: {
+        layer: 'flora', icon: '🌲', badge: 'Wilayah Flora #4', short: 'Papua', color: '#ea580c',
+        title: 'Flora Papua',
+        region: 'Pulau Papua dan pulau-pulau kecil di sekitarnya.',
+        listLabel: '🌿 Flora Khas Corak Australia Utara:',
+        list: 'Hutan hujan tropis dengan flora khas eukaliptus, vegetasi pegunungan tinggi di Pegunungan Jayawijaya, dan vegetasi bakau di daerah pantai.',
+        note: 'Meskipun beriklim hujan tropis, vegetasi Papua memiliki corak Australia Utara yang berbeda dengan Indonesia Barat.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Starr_050107-2943_Eucalyptus_deglupta.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/c2410c/fff7ed?text=Flora+Papua+(Eukaliptus)',
+        source: 'Wikimedia Commons (Eucalyptus deglupta)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg'
+      }
+    };
+
+    function openLightbox(key) {
+      SoundFX.click();
+      const data = nusaProfiles[key];
+      const imgEl = document.getElementById('lb-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = data.fallback; };
+      imgEl.src = data.img;
+      document.getElementById('lb-category').textContent = `${data.icon} ${data.badge}`;
+      document.getElementById('lb-title').textContent = data.title;
+      document.getElementById('lb-desc').textContent = `${data.region} ${data.list}`;
+      document.getElementById('lb-source').innerHTML = `🔗 Sumber Foto: <a href="${data.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-moss-800 hover:text-moss-950 font-bold">${data.source}</a>`;
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function openActiveNusaLightbox() {
+      openLightbox(activeNusaKey);
+    }
+
+    function closeLightbox() {
+      SoundFX.click();
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    /* 5. PETA REALISTIS NUSANTARA (D3 + WORLD ATLAS 50m TOPOJSON) */
+    let mapLayer = 'fauna'; // 'fauna' | 'flora'
+    let activeNusaKey = 'fauna_barat';
+    let mapQuizActive = false;
+    let nusaFeaturesCache = null;
+    let neighborFeaturesCache = null;
+
+    const nusaQuizItems = [
+      { layer: 'fauna', target: 'fauna_tengah', prompt: 'Klik wilayah asal Anoa, Babi Rusa, dan Biawak Komodo (Zona Peralihan)!' },
+      { layer: 'fauna', target: 'fauna_timur', prompt: 'Klik wilayah Dangkalan Sahul asal Burung Cendrawasih, Kasuari, dan Wallaby!' },
+      { layer: 'fauna', target: 'fauna_barat', prompt: 'Klik wilayah Dangkalan Sunda asal Badak Bercula Satu, Orangutan, dan Pesut Mahakam!' },
+      { layer: 'flora', target: 'flora_jawabali', prompt: 'Klik wilayah flora yang memiliki Hutan Muson Tropis (Pohon Jati) & Sabana di bagian timurnya!' },
+      { layer: 'flora', target: 'flora_wallacea', prompt: 'Klik wilayah flora penghasil rempah-rempah khas (Pala, Cengkih, Kayu Eboni, Lontar)!' },
+      { layer: 'flora', target: 'flora_papua', prompt: 'Klik wilayah flora bercorak Australia Utara dengan tanaman khas Eukaliptus & Pegunungan Jayawijaya!' }
+    ];
+    let nqIdx = 0;
+    let nqScore = 0;
+
+    function classifyIndonesiaPolygon(polyFeature) {
+      const [lon, lat] = d3.geoCentroid(polyFeature);
+      // 3 Zona Fauna
+      let faunaZone = 'fauna_barat';
+      if (lon >= 130.8) {
+        faunaZone = 'fauna_timur';
+      } else if ((lat < -5.5 && lon >= 115.75) || (lat >= -5.5 && lon >= 118.2)) {
+        faunaZone = 'fauna_tengah';
+      } else {
+        faunaZone = 'fauna_barat';
+      }
+
+      // 4 Wilayah Flora
+      let floraZone = 'flora_sumkal';
+      if (faunaZone === 'fauna_timur') {
+        floraZone = 'flora_papua';
+      } else if (faunaZone === 'fauna_tengah') {
+        floraZone = 'flora_wallacea';
+      } else if (lat <= -5.7 && lon >= 105.0 && lon < 115.75) {
+        floraZone = 'flora_jawabali';
+      } else {
+        floraZone = 'flora_sumkal';
+      }
+
+      return { faunaZone, floraZone };
+    }
+
+    function showNusaTooltip(evt, key) {
+      const tip = document.getElementById('nusa-tooltip');
+      const wrap = document.getElementById('nusa-map-container');
+      if (!tip || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const d = nusaProfiles[key];
+      tip.textContent = mapQuizActive
+        ? '🎯 Klik untuk memilih wilayah ini'
+        : `${d.icon} ${d.title}`;
+      tip.style.left = Math.min(rect.width - 230, Math.max(10, evt.clientX - rect.left + 14)) + 'px';
+      tip.style.top = Math.max(10, evt.clientY - rect.top - 36) + 'px';
+      tip.classList.remove('hidden');
+    }
+
+    function hideNusaTooltip() {
+      const tip = document.getElementById('nusa-tooltip');
+      if (tip) tip.classList.add('hidden');
+    }
+
+    async function initNusaMap() {
+      const loadingEl = document.getElementById('nusa-loading');
+      try {
+        if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+          throw new Error('Library D3/TopoJSON tidak tersedia');
+        }
+        const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json');
+        if (!res.ok) throw new Error('Gagal memuat data peta');
+        const world = await res.json();
+
+        const allCountries = topojson.feature(world, world.objects.countries).features;
+        const indoPolys = [];
+        const neighbors = [];
+
+        // Negara tetangga sekitar Indonesia untuk konteks peta realistis
+        const neighborIds = new Set(['458', '096', '702', '626', '598', '036', '608', '764', '116', '704']);
+
+        allCountries.forEach(f => {
+          const id = String(f.id || '').padStart(3, '0');
+          if (id === '360') {
+            const polys = f.geometry.type === 'MultiPolygon'
+              ? f.geometry.coordinates
+              : [f.geometry.coordinates];
+            polys.forEach(coords => {
+              const subFeat = { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: coords } };
+              const zones = classifyIndonesiaPolygon(subFeat);
+              subFeat.properties.faunaZone = zones.faunaZone;
+              subFeat.properties.floraZone = zones.floraZone;
+              indoPolys.push(subFeat);
+            });
+          } else if (neighborIds.has(id)) {
+            neighbors.push(f);
+          }
+        });
+
+        nusaFeaturesCache = indoPolys;
+        neighborFeaturesCache = neighbors;
+
+        if (loadingEl) loadingEl.classList.add('hidden');
+        renderNusaSVG();
+        selectNusaZone(activeNusaKey);
+      } catch (err) {
+        if (loadingEl) {
+          loadingEl.innerHTML = '⚠️ Peta realistis memerlukan koneksi internet. Gunakan tombol zona di bawah peta.';
+        }
+      }
+    }
+
+    function renderNusaSVG() {
+      if (!nusaFeaturesCache) return;
+      const svg = d3.select('#nusa-map');
+      svg.selectAll('*').remove();
+
+      const width = 840;
+      const height = 390;
+      const projection = d3.geoMercator()
+        .center([118.2, -2.3])
+        .scale(970)
+        .translate([width / 2, height / 2]);
+      const path = d3.geoPath(projection);
+
+      // Latar Samudra
+      const defs = svg.append('defs');
+      const seaGrad = defs.append('linearGradient')
+        .attr('id', 'nusaOceanGrad').attr('x1', '0').attr('y1', '0').attr('x2', '0').attr('y2', '1');
+      seaGrad.append('stop').attr('offset', '0%').attr('stop-color', '#0369a1');
+      seaGrad.append('stop').attr('offset', '50%').attr('stop-color', '#0284c7');
+      seaGrad.append('stop').attr('offset', '100%').attr('stop-color', '#0c4a6e');
+
+      svg.append('rect').attr('width', width).attr('height', height).attr('fill', 'url(#nusaOceanGrad)');
+
+      // Garis Grid Lintang & Bujur (tiap 5°)
+      svg.append('path')
+        .datum(d3.geoGraticule().step([5, 5])())
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#ffffff')
+        .attr('stroke-opacity', 0.14)
+        .attr('stroke-width', 0.7);
+
+      // Garis Khatulistiwa (0°)
+      svg.append('path')
+        .datum({ type: 'LineString', coordinates: [[90, 0], [146, 0]] })
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#fef08a')
+        .attr('stroke-width', 1)
+        .attr('stroke-dasharray', '4 4')
+        .attr('opacity', 0.55);
+
+      // Negara Tetangga (konteks geografis)
+      svg.append('g')
+        .selectAll('path')
+        .data(neighborFeaturesCache)
+        .enter()
+        .append('path')
+        .attr('d', path)
+        .attr('fill', '#64748b')
+        .attr('fill-opacity', 0.45)
+        .attr('stroke', '#94a3b8')
+        .attr('stroke-width', 0.7);
+
+      // Kelompokkan poligon Indonesia sesuai layer aktif ('fauna' atau 'flora')
+      const keys = mapLayer === 'fauna'
+        ? ['fauna_barat', 'fauna_tengah', 'fauna_timur']
+        : ['flora_sumkal', 'flora_jawabali', 'flora_wallacea', 'flora_papua'];
+
+      keys.forEach(k => {
+        const prof = nusaProfiles[k];
+        const groupPolys = nusaFeaturesCache.filter(f =>
+          (mapLayer === 'fauna' ? f.properties.faunaZone : f.properties.floraZone) === k
+        );
+
+        const g = svg.append('g')
+          .attr('id', 'nusa-zone-' + k)
+          .attr('class', 'indo-zone')
+          .on('click', () => handleNusaMapClick(k))
+          .on('mousemove', (evt) => showNusaTooltip(evt, k))
+          .on('mouseleave', hideNusaTooltip);
+
+        g.selectAll('path')
+          .data(groupPolys)
+          .enter()
+          .append('path')
+          .attr('d', path)
+          .attr('fill', prof.color)
+          .attr('stroke', '#f8faef')
+          .attr('stroke-width', 0.85);
+      });
+
+      // Layer Garis Wallace (Kuning Terang) & Garis Weber (Cyan Terang)
+      const wallaceCoords = [
+        [120.2, 5.5], [119.1, 2.0], [118.4, -1.0], [117.3, -4.5], [115.75, -8.5], [115.6, -11.5]
+      ];
+      const weberCoords = [
+        [129.2, 4.5], [129.8, 1.0], [130.6, -2.5], [131.5, -5.8], [130.5, -8.8], [128.5, -11.5]
+      ];
+
+      const wallaceG = svg.append('g').attr('id', 'line-wallace').style('pointer-events', 'none');
+      wallaceG.append('path')
+        .datum({ type: 'LineString', coordinates: wallaceCoords })
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#facc15')
+        .attr('stroke-width', 3.4)
+        .attr('stroke-dasharray', '9 5');
+
+      const [wx, wy] = projection([117.6, -10.3]);
+      wallaceG.append('text')
+        .attr('x', wx).attr('y', wy).attr('text-anchor', 'middle')
+        .attr('font-size', '12').attr('font-weight', '900').attr('fill', '#fef08a')
+        .attr('paint-order', 'stroke').attr('stroke', '#1a2e05').attr('stroke-width', '3px')
+        .text('GARIS WALLACE');
+
+      const weberG = svg.append('g').attr('id', 'line-weber').style('pointer-events', 'none');
+      weberG.append('path')
+        .datum({ type: 'LineString', coordinates: weberCoords })
+        .attr('d', path)
+        .attr('fill', 'none')
+        .attr('stroke', '#67e8f9')
+        .attr('stroke-width', 3.4)
+        .attr('stroke-dasharray', '9 5');
+
+      const [bx, by] = projection([130.4, -10.3]);
+      weberG.append('text')
+        .attr('x', bx).attr('y', by).attr('text-anchor', 'middle')
+        .attr('font-size', '12').attr('font-weight', '900').attr('fill', '#a5f3fc')
+        .attr('paint-order', 'stroke').attr('stroke', '#0c4a6e').attr('stroke-width', '3px')
+        .text('GARIS WEBER');
+
+      // Label Wilayah di Peta
+      const labels = mapLayer === 'fauna'
+        ? [
+            { text: 'INDONESIA BARAT (ASIATIS)', coords: [108.5, -1.8] },
+            { text: 'TENGAH (WALLACEA)', coords: [122.0, -4.5] },
+            { text: 'TIMUR (AUSTRALIS)', coords: [137.0, -4.2] }
+          ]
+        : [
+            { text: 'SUMATRA–KALIMANTAN', coords: [108.0, 0.5] },
+            { text: 'JAWA–BALI', coords: [110.2, -7.4] },
+            { text: 'WALLACEA', coords: [122.2, -4.2] },
+            { text: 'PAPUA', coords: [137.5, -4.2] }
+          ];
+
+      const labelG = svg.append('g').style('pointer-events', 'none');
+      labels.forEach(lb => {
+        const [lx, ly] = projection(lb.coords);
+        labelG.append('text')
+          .attr('x', lx).attr('y', ly).attr('text-anchor', 'middle')
+          .attr('font-size', '11.5').attr('font-weight', '900').attr('fill', '#ffffff')
+          .attr('paint-order', 'stroke').attr('stroke', 'rgba(15,23,42,0.82)').attr('stroke-width', '3px')
+          .text(lb.text);
+      });
+
+      toggleBoundaryLines();
+      highlightActiveNusaZone();
+    }
+
+    function toggleBoundaryLines() {
+      const showW = document.getElementById('chk-wallace').checked;
+      const showB = document.getElementById('chk-weber').checked;
+      const elW = document.getElementById('line-wallace');
+      const elB = document.getElementById('line-weber');
+      if (elW) elW.style.display = showW ? 'block' : 'none';
+      if (elB) elB.style.display = showB ? 'block' : 'none';
+    }
+
+    function highlightActiveNusaZone() {
+      document.querySelectorAll('.indo-zone').forEach(el => el.classList.remove('zone-active'));
+      const el = document.getElementById('nusa-zone-' + activeNusaKey);
+      if (el) el.classList.add('zone-active');
+    }
+
+    function renderNusaQuickBtns() {
+      const box = document.getElementById('nusa-quick-btns');
+      const keys = mapLayer === 'fauna'
+        ? ['fauna_barat', 'fauna_tengah', 'fauna_timur']
+        : ['flora_sumkal', 'flora_jawabali', 'flora_wallacea', 'flora_papua'];
+
+      box.className = mapLayer === 'fauna' ? 'grid grid-cols-3 gap-2' : 'grid grid-cols-2 sm:grid-cols-4 gap-2';
+      box.innerHTML = '';
+
+      keys.forEach(k => {
+        const d = nusaProfiles[k];
+        const isAct = k === activeNusaKey && !mapQuizActive;
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl border-2 text-[14px] font-extrabold transition cursor-pointer truncate flex items-center justify-center gap-1.5 ${
+          isAct ? 'bg-moss-700 text-white border-moss-800 shadow' : 'bg-moss-50 text-moss-950 border-moss-200 hover:bg-moss-200'
+        }`;
+        btn.innerHTML = `<span class="w-3 h-3 rounded-full shrink-0 border border-black/25" style="background:${d.color}"></span><span class="truncate">${d.icon} ${d.short}</span>`;
+        btn.onclick = () => handleNusaMapClick(k);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectNusaZone(key) {
+      activeNusaKey = key;
+      const d = nusaProfiles[key];
+
+      document.getElementById('np-badge').textContent = `${d.icon} ${d.badge}`;
+      document.getElementById('np-title').textContent = d.title;
+      document.getElementById('np-region').textContent = d.region;
+      document.getElementById('np-list-label').textContent = d.listLabel;
+      document.getElementById('np-list').textContent = d.list;
+      document.getElementById('np-note').textContent = d.note;
+
+      const imgEl = document.getElementById('np-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = d.fallback; };
+      imgEl.src = d.img;
+
+      document.getElementById('np-source-wrap').innerHTML = `🔗 Sumber Foto: <a href="${d.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline hover:text-moss-950">${d.source}</a>`;
+
+      highlightActiveNusaZone();
+      renderNusaQuickBtns();
+    }
+
+    function setMapLayer(layer, fromQuiz = false) {
+      if (!fromQuiz) {
+        SoundFX.click();
+        mapQuizActive = false;
+        document.getElementById('nusa-quiz-bar').classList.add('hidden');
+        document.getElementById('btn-map-quiz').className = 'px-4 py-2 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 text-moss-950 hover:bg-olivegold-200 text-[15px] font-extrabold cursor-pointer transition';
+      }
+      mapLayer = layer;
+      const btnFauna = document.getElementById('btn-layer-fauna');
+      const btnFlora = document.getElementById('btn-layer-flora');
+      const badge = document.getElementById('map-layer-badge');
+
+      if (layer === 'fauna') {
+        btnFauna.className = 'px-4 py-2 rounded-2xl bg-moss-700 text-white text-[15px] font-extrabold shadow cursor-pointer transition';
+        btnFlora.className = 'px-4 py-2 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[15px] font-extrabold cursor-pointer transition';
+        badge.textContent = 'Mode Aktif: 3 Zona Persebaran Fauna';
+        activeNusaKey = 'fauna_barat';
+      } else {
+        btnFlora.className = 'px-4 py-2 rounded-2xl bg-moss-700 text-white text-[15px] font-extrabold shadow cursor-pointer transition';
+        btnFauna.className = 'px-4 py-2 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[15px] font-extrabold cursor-pointer transition';
+        badge.textContent = 'Mode Aktif: 4 Wilayah Persebaran Flora';
+        activeNusaKey = 'flora_sumkal';
+      }
+
+      renderNusaSVG();
+      selectNusaZone(activeNusaKey);
+    }
+
+    function toggleMapQuiz() {
+      SoundFX.click();
+      mapQuizActive = !mapQuizActive;
+      const bar = document.getElementById('nusa-quiz-bar');
+      const btn = document.getElementById('btn-map-quiz');
+      if (mapQuizActive) {
+        bar.classList.remove('hidden');
+        btn.className = 'px-4 py-2 rounded-2xl bg-olivegold-500 text-moss-950 text-[15px] font-extrabold shadow cursor-pointer transition';
+        renderNusaQuizPrompt();
+      } else {
+        bar.classList.add('hidden');
+        btn.className = 'px-4 py-2 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 text-moss-950 hover:bg-olivegold-200 text-[15px] font-extrabold cursor-pointer transition';
+        renderNusaQuickBtns();
+      }
+    }
+
+    function renderNusaQuizPrompt() {
+      const fb = document.getElementById('nq-feedback');
+      if (nqIdx >= nusaQuizItems.length) {
+        document.getElementById('nq-step').textContent = '🎉 Semua 6 Misi Peta Nusantara Tuntas!';
+        document.getElementById('nq-prompt').textContent = 'Hebat! Kamu menguasai peta persebaran flora dan fauna Indonesia.';
+        fb.textContent = '🏆 6/6 Tuntas';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        return;
+      }
+      const item = nusaQuizItems[nqIdx];
+      if (mapLayer !== item.layer) {
+        setMapLayer(item.layer, true);
+      }
+      document.getElementById('nq-step').textContent = `Misi Peta Nusantara ${nqIdx + 1} dari ${nusaQuizItems.length} (${item.layer === 'fauna' ? 'Layer Fauna' : 'Layer Flora'})`;
+      document.getElementById('nq-prompt').textContent = item.prompt;
+      fb.textContent = '';
+    }
+
+    function handleNusaMapClick(key) {
+      if (!mapQuizActive) {
+        SoundFX.click();
+        selectNusaZone(key);
+        return;
+      }
+
+      if (nqIdx >= nusaQuizItems.length) return;
+      const fb = document.getElementById('nq-feedback');
+      if (key === nusaQuizItems[nqIdx].target) {
+        selectNusaZone(key);
+        nqScore++;
+        document.getElementById('nusa-quiz-score').textContent = nqScore;
+        nqIdx++;
+        if (nqIdx === nusaQuizItems.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        fb.textContent = '✅ Tepat Sekali!';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        setTimeout(renderNusaQuizPrompt, 800);
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `❌ Itu ${nusaProfiles[key].short}, coba klik wilayah lain!`;
+        fb.className = 'text-[17px] font-extrabold text-red-700';
+      }
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 5 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Garis khayal yang dibuat oleh Max Wilhelm Carl Weber untuk memisahkan persebaran fauna Indonesia Tengah (Peralihan) dengan fauna Indonesia Timur (Australis) adalah...',
+        opts: ['A. Garis Wallace', 'B. Garis Weber', 'C. Garis Khatulistiwa', 'D. Garis Lydekker', 'E. Garis Meridian'],
+        ans: 1
+      },
+      {
+        q: 'Kawasan hutan muson tropis (hutan deciduous) yang meranggas pada musim kemarau panjang dengan flora endemik pohon jati tersebar di wilayah...',
+        opts: [
+          'A. Pantai barat Sumatra',
+          'B. Pedalaman Kalimantan Tengah',
+          'C. Wilayah utara Pulau Jawa (Jawa Barat utara, Jawa Tengah hingga Jawa Timur)',
+          'D. Pegunungan Jayawijaya, Papua',
+          'E. Kepulauan Maluku bagian utara'
+        ],
+        ans: 2
+      },
+      {
+        q: 'Tiga fauna endemik khas yang hanya dapat dijumpai di wilayah fauna Indonesia Tengah (Kepulauan Wallacea) adalah...',
+        opts: [
+          'A. Gajah, harimau, dan orangutan',
+          'B. Kanguru, kasuari, dan nokdiak',
+          'C. Anoa, babi rusa, dan biawak komodo',
+          'D. Badak bercula satu, tapir, dan banteng',
+          'E. Wallaby, oposum layang, dan cendrawasih'
+        ],
+        ans: 2
+      },
+      {
+        q: 'Wilayah flora Kepulauan Maluku terkenal dengan vegetasi hutan campuran yang kaya akan jenis rempah-rempah khas, yaitu...',
+        opts: [
+          'A. Pohon jati, pinus merkusi, dan cemara',
+          'B. Pala, cengkih, kayu manis, kenari, kayu eboni, dan lontar',
+          'C. Eukaliptus, lumut gambut, dan kaktus',
+          'D. Kayu meranti, rotan, dan padi huma',
+          'E. Akasia, rumput grana, dan pohon konifer'
+        ],
+        ans: 1
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Dari sekitar 42 jenis burung cendrawasih (Paradisaeidae) di dunia, sebanyak 30 jenis di antaranya berada di wilayah Indonesia Timur.',
+        ans: true
+      },
+      {
+        q: 'Vegetasi alam di Pulau Jawa bagian barat lebih basah (hutan hujan tropis), sedangkan semakin ke timur (Jawa Timur bagian timur dan Bali) semakin kering dengan dominasi sabana tropis.',
+        ans: true
+      },
+      {
+        q: 'Region fauna Indonesia bagian barat (Sumatra, Jawa, Bali, Kalimantan) disebut juga wilayah Fauna Dangkalan Sahul.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Flora Sumatra–Kalimantan', right: 'Kayu meranti, damar, anggrek, & hutan hujan tropis rapat' },
+      { id: 'm2', left: 'Flora Papua', right: 'Bercorak Australia Utara dengan flora khas eukaliptus' },
+      { id: 'm3', left: 'Fauna Dangkalan Sunda', right: 'Badak bercula satu, gajah, tapir, banteng, & Pesut Mahakam' },
+      { id: 'm4', left: 'Fauna Dangkalan Sahul', right: 'Wallaby, nokdiak (landak Irian), oposum layang, & kasuari' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu wilayah di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN URUTAN 4 WILAYAH FLORA INDONESIA DARI BARAT KE TIMUR
+    const correctOrder = [
+      { id: 1, text: '🌴 Flora Sumatra–Kalimantan (Hutan Hujan Tropis Barat)' },
+      { id: 2, text: '🌳 Flora Jawa–Bali (Hutan Hujan, Muson Jati, hingga Sabana)' },
+      { id: 3, text: '🌿 Flora Kepulauan Wallacea (Sulawesi, Nusa Tenggara, Maluku)' },
+      { id: 4, text: '🌲 Flora Papua (Corak Australia Utara — Eukaliptus & Jayawijaya)' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan 4 wilayah flora dari Barat ke Timur tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 wilayah berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo eksplorasi kembali Peta Interaktif Nusantara dan pelajari materinya!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu menguasai persebaran flora dan fauna Indonesia dengan sangat baik.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan ketelitianmu dalam membedakan zona Wallace–Weber.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali bagian yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      initNusaMap();
+      selectNusaZone('fauna_barat');
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>

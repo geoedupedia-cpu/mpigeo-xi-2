@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 6 — Lab Maya Faktor Sebaran Flora &amp; Fauna</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Slider Besar Ramah Sentuh PID */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 15px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fefce8;
+      border: 4px solid #3f6212;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Tipografi Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Laboratorium Maya • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 6: Faktor yang Memengaruhi Sebaran Flora &amp; Fauna
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Lakukan eksperimen di <strong>Lab Maya Faktor Lingkungan &amp; Ketinggian</strong>! Ubah ketinggian tempat (mdpl), kelembapan udara, dan jenis tanah untuk menguji tumbuhan apa yang mampu bertahan hidup.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Mulai Eksperimen Lab</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Gunung Ketinggian & Termometer Lingkungan -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="mtnSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#bae6fd" />
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <circle cx="160" cy="160" r="118" fill="url(#mtnSky)" stroke="#fef08a" stroke-width="4" />
+          <!-- Zona Gunung 4 Tingkat Ketinggian -->
+          <polygon points="56,232 160,72 264,232" fill="#4d7c0f" />
+          <polygon points="82,192 160,72 238,192" fill="#65a30d" />
+          <polygon points="108,152 160,72 212,152" fill="#3f6212" />
+          <polygon points="134,112 160,72 186,112" fill="#f8fafc" />
+          <!-- Garis Elevasi -->
+          <line x1="80" y1="192" x2="240" y2="192" stroke="#fef08a" stroke-width="1.8" stroke-dasharray="5 3" />
+          <line x1="106" y1="152" x2="214" y2="152" stroke="#fef08a" stroke-width="1.8" stroke-dasharray="5 3" />
+          <line x1="132" y1="112" x2="188" y2="112" stroke="#fef08a" stroke-width="1.8" stroke-dasharray="5 3" />
+          <!-- Label Elevasi -->
+          <text x="160" y="222" font-size="11" font-weight="900" fill="#fefce8" text-anchor="middle">0–600 m (Panas)</text>
+          <text x="160" y="182" font-size="11" font-weight="900" fill="#fefce8" text-anchor="middle">600–1500 m (Sedang)</text>
+          <text x="160" y="142" font-size="11" font-weight="900" fill="#fefce8" text-anchor="middle">1500–2500 m (Sejuk)</text>
+          <text x="160" y="103" font-size="10" font-weight="900" fill="#0c4a6e" text-anchor="middle">&gt;2500 m</text>
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          LAB LINGKUNGAN • P6
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🏔️
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Praktikan Lab Lingkungan</h2>
+            <p class="text-[17px] text-moss-700">Lengkapi identitas siswa untuk memulai eksperimen faktor iklim, tanah, dan biotik.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Masuk ke Lab Maya →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🏔️
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 6</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Faktor-Faktor yang Memengaruhi Sebaran Flora &amp; Fauna</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🌦️</span> <span>Materi Faktor</span>
+          </button>
+          <button onclick="switchMenu('lab')" id="nav-lab"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🏔️</span> <span>Lab Ketinggian</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 6
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Faktor Sebaran Hayati</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 6</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🌱</span> Indikator Pencapaian Pertemuan 6
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Menganalisis</strong> pengaruh <strong>faktor iklim</strong> — meliputi gradien suhu ketinggian (turun <strong>0,5°C</strong> tiap naik 100 m), kelembapan udara (<em>Xerophyta, Mesophyta, Hygrophyta, Tropophyta</em>), dan curah hujan — terhadap sebaran flora dan fauna.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Mendeskripsikan</strong> pengaruh <strong>faktor tanah</strong> (komposisi mineral, organik, udara, air) serta <strong>faktor biotik</strong> (peran manusia, hewan, dan tumbuhan/mikroorganisme).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Menguji</strong> kesesuaian tanaman budidaya dan vegetasi alami terhadap perubahan ketinggian tempat, kelembapan, dan jenis tanah melalui <strong>Lab Maya Lingkungan &amp; Ketinggian</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Nilai karakter yang ditumbuhkan melalui praktikum Lab Maya:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🔬</span> Eksperimental &amp; Kreatif
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Konsep Kunci Faktor Lingkungan (Klik untuk Detail)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Pertemuan 6</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI FAKTOR SEBARAN (3 SUB-TAB)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🌦️ Materi: Faktor-Faktor yang Memengaruhi Sebaran Flora &amp; Fauna</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 110–114</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('iklim')" id="subtab-iklim"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Faktor Iklim (Suhu, Lembap, Hujan)
+            </button>
+            <button onclick="switchSubTab('tanah')" id="subtab-tanah"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. Faktor Tanah (Komposisi &amp; Jenis)
+            </button>
+            <button onclick="switchSubTab('biotik')" id="subtab-biotik"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. Faktor Biotik (Manusia, Hewan, Tumbuhan)
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: FAKTOR IKLIM -->
+          <div id="subview-iklim" class="subtab-view space-y-5">
+            <!-- Suhu & Ketinggian + Curah Hujan -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-3xl p-5 border-2 border-moss-200 shadow-sm space-y-3">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">🌡️ a. Suhu &amp; Ketinggian Tempat</h3>
+                <p class="text-[16px] text-moss-950 leading-relaxed">
+                  Suhu udara dipengaruhi penyinaran matahari dan ketinggian tempat (Purwantara, 2015). <strong>Setiap naik 100 m, suhu udara rata-rata turun ±0,5°C</strong>. Contoh: tanaman <strong>apel</strong> subur di <strong>Kota Batu &amp; Kab. Malang (&gt;600 mdpl)</strong>.
+                </p>
+                <div class="grid grid-cols-2 gap-2.5 text-[14px]">
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-300">
+                    <div class="font-extrabold text-moss-900">0–600 m (Panas: 23,3°–22°C)</div>
+                    <div class="text-moss-800">Padi, Tebu, Karet, Kelapa</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-900">600–1500 m (Sedang: 22°–17,1°C)</div>
+                    <div class="text-moss-800">Tembakau, Kopi, Cokelat, Padi</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-teal-50 border border-teal-300">
+                    <div class="font-extrabold text-teal-900">1500–2500 m (Sejuk: 17,1°–11,1°C)</div>
+                    <div class="text-moss-800">HTI, Sayuran, Kopi, Teh, Kina</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-sky-50 border border-sky-300">
+                    <div class="font-extrabold text-sky-900">&gt;2500 m (Dingin: &lt;11°C)</div>
+                    <div class="text-moss-800">Tidak ada tanaman budidaya</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-3xl p-5 border-2 border-moss-200 shadow-sm space-y-3">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">🌧️ c. Curah Hujan</h3>
+                <p class="text-[16px] text-moss-950 leading-relaxed">
+                  <em>"Tidak ada air, tidak akan pernah ada kehidupan"</em> (Purwanto &amp; Muhammad, 2010). Intensitas hujan harian dibagi 3: <strong>Rendah (&lt;60 mm/hari)</strong>, <strong>Sedang (60–100 mm/hari)</strong>, dan <strong>Tinggi (&gt;100 mm/hari)</strong>.
+                </p>
+                <div class="space-y-2.5 text-[15px]">
+                  <div class="p-3.5 rounded-2xl bg-moss-50 border-2 border-moss-300">
+                    <strong>🌴 Hutan Tropis:</strong> Curah hujan <strong>1.000–2.000 mm</strong> &amp; suhu <strong>20–30°C</strong> → hutan lebat, daun selalu hijau, fauna beragam.
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                    <strong>🌾 Padang Rumput Stepa:</strong> Curah hujan <strong>200–1.000 mm</strong> &amp; suhu <strong>10–20°C</strong> → vegetasi rumput &amp; semak.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Klasifikasi Kelembapan Udara dengan Foto Real -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-moss-200 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">💧 b. Kelembapan Udara (4 Klasifikasi Tumbuhan)</h3>
+                <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">📷 Klik Perbesar untuk Proyektor/PID</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Xerophyta -->
+                <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/60 overflow-hidden flex flex-col group">
+                  <div class="relative h-32 bg-amber-100 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saguaro_National_Park_Saguaro_Sunset_9924.jpg?width=800" alt="Xerophyta - Kaktus" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/600x400/ca8a04/fefce8?text=Xerophyta+(Kaktus)';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <button type="button" onclick="openLightbox('xerophyta')"
+                      class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[12px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-3.5 flex-1">
+                    <div class="text-[17px] font-extrabold text-amber-950">1. Xerophyta</div>
+                    <p class="text-[14px] text-moss-900 mt-1">Tahan kering/lembap sangat rendah. Contoh: <strong>Kaktus</strong> (gumuk pasir Parangkusumo, Jateng/DIY).</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[12px] font-bold text-amber-800 underline">🔗 Wikimedia</a>
+                  </div>
+                </div>
+
+                <!-- Mesophyta -->
+                <div class="rounded-2xl border-2 border-moss-300 bg-moss-50/70 overflow-hidden flex flex-col group">
+                  <div class="relative h-32 bg-moss-100 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Phalaenopsis_amabilis_var._aurea_Orchi_2645.jpg?width=800" alt="Mesophyta - Anggrek" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/600x400/4d7c0f/fefce8?text=Mesophyta+(Anggrek)';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <button type="button" onclick="openLightbox('mesophyta')"
+                      class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[12px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-3.5 flex-1">
+                    <div class="text-[17px] font-extrabold text-moss-950">2. Mesophyta</div>
+                    <p class="text-[14px] text-moss-900 mt-1">Cocok di lingkungan <strong>lembap tetapi tidak basah</strong>. Contoh: <strong>Anggrek &amp; cendawan</strong>.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Phalaenopsis_amabilis_var._aurea_Orchi_2645.jpg" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[12px] font-bold text-moss-700 underline">🔗 Wikimedia</a>
+                  </div>
+                </div>
+
+                <!-- Hygrophyta -->
+                <div class="rounded-2xl border-2 border-sky-300 bg-sky-50/70 overflow-hidden flex flex-col group">
+                  <div class="relative h-32 bg-sky-100 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nelumbo_nucifera_flower.jpg?width=800" alt="Hygrophyta - Teratai" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/600x400/0284c7/f0f9ff?text=Hygrophyta+(Teratai)';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <button type="button" onclick="openLightbox('hygrophyta')"
+                      class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[12px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-3.5 flex-1">
+                    <div class="text-[17px] font-extrabold text-sky-950">3. Hygrophyta</div>
+                    <p class="text-[14px] text-moss-900 mt-1">Cocok di <strong>kawasan basah/berair</strong>. Contoh: <strong>Teratai, eceng gondok, selada air</strong>.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera_flower.jpg" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[12px] font-bold text-sky-800 underline">🔗 Wikimedia</a>
+                  </div>
+                </div>
+
+                <!-- Tropophyta -->
+                <div class="rounded-2xl border-2 border-lime-400 bg-lime-50/70 overflow-hidden flex flex-col group">
+                  <div class="relative h-32 bg-lime-100 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Starr_050107-2943_Eucalyptus_deglupta.jpg?width=800" alt="Tropophyta - Eukaliptus & Jati" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/600x400/65a30d/fefce8?text=Tropophyta+(Jati+%26+Eukaliptus)';"
+                      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    <button type="button" onclick="openLightbox('tropophyta')"
+                      class="absolute bottom-2 right-2 px-2.5 py-1 rounded-lg bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[12px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-3.5 flex-1">
+                    <div class="text-[17px] font-extrabold text-moss-950">4. Tropophyta</div>
+                    <p class="text-[14px] text-moss-900 mt-1">Beradaptasi di <strong>musim hujan &amp; kemarau</strong> (monsun). Contoh: <strong>Pohon Jati &amp; Eukaliptus</strong>.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg" target="_blank" rel="noopener noreferrer" class="inline-block mt-1.5 text-[12px] font-bold text-moss-700 underline">🔗 Wikimedia</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: FAKTOR TANAH -->
+          <div id="subview-tanah" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Komposisi Tanah -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🪨 Tanah sebagai Media Hidup Flora</h3>
+              <p class="text-body-pid text-moss-950">
+                Tanah merupakan media hidup utama berbagai jenis flora (Notohadiprawiro, 1998). Kesuburannya ditentukan oleh unsur kimia, struktur, tekstur, suhu tanah, serta <strong>pori-pori</strong> penyimpan udara dan air bagi akar tanaman.
+              </p>
+              <div class="space-y-3 pt-1">
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>1. Bahan Mineral Anorganik</span>
+                    <span>70% – 90%</span>
+                  </div>
+                  <div class="w-full h-5 bg-moss-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-700 rounded-full" style="width: 82%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>2. Bahan Organik (Humus)</span>
+                    <span>1% – 15%</span>
+                  </div>
+                  <div class="w-full h-5 bg-moss-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-moss-700 rounded-full" style="width: 15%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>3. Udara dan Air dalam Pori Tanah</span>
+                    <span>0% – 9%</span>
+                  </div>
+                  <div class="w-full h-5 bg-moss-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-sky-600 rounded-full" style="width: 9%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contoh Pengaruh Perbedaan Tanah di Indonesia -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🗺️ Contoh Pengaruh Kondisi Tanah di Indonesia</h3>
+              <div class="space-y-3 text-[16px] text-moss-950">
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300">
+                  <div class="text-[18px] font-extrabold text-olivegold-900 mb-1">🌳 Jawa Bagian Selatan &amp; Utara (Tanah Berkapur)</div>
+                  <p>Banyak tumbuh <strong>hutan jati</strong> karena kandungan kapur pada tanah sangat cocok untuk pertumbuhan pohon jati.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-300">
+                  <div class="text-[18px] font-extrabold text-moss-900 mb-1">🌾 Jawa Bagian Tengah (Tanah Subur &amp; Kaya Hara)</div>
+                  <p>Tumbuh berbagai jenis tanaman budidaya dan alami secara melimpah karena tanahnya subur, kaya unsur hara, dan air tersedia cukup.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                  <div class="text-[18px] font-extrabold text-amber-950 mb-1">🏜️ Wilayah Nusa Tenggara (Curah Hujan Sedikit)</div>
+                  <p>Kondisi curah hujan rendah dan tanah cenderung kering membentuk hamparan vegetasi <strong>sabana</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: FAKTOR BIOTIK -->
+          <div id="subview-biotik" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Manusia -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-300 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-moss-100 border-2 border-moss-300 flex items-center justify-center text-3xl">🧑‍🌾</div>
+              <h3 class="text-sub-pid font-extrabold text-moss-950">1. Peran Manusia</h3>
+              <p class="text-[17px] text-moss-900 leading-relaxed">
+                Dengan penguasaan <strong>ilmu pengetahuan dan teknologi</strong>, manusia mampu mengubah lingkungan dan memindahkan tumbuhan dari satu wilayah ke wilayah lain (Siahaan, 2017).
+              </p>
+              <div class="p-4 rounded-2xl bg-moss-50 border border-moss-200 text-[15px] text-moss-950">
+                <strong>Contoh Nyata:</strong> Tanaman <strong>kurma</strong> asal Timur Tengah kini mulai banyak dibudidayakan di Indonesia; berbagai jenis <strong>pisang</strong> dari luar juga dibudidayakan di Indonesia.
+              </div>
+            </div>
+
+            <!-- Hewan -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-olivegold-400 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-olivegold-100 border-2 border-olivegold-400 flex items-center justify-center text-3xl">🦇</div>
+              <h3 class="text-sub-pid font-extrabold text-moss-950">2. Peran Hewan</h3>
+              <p class="text-[17px] text-moss-900 leading-relaxed">
+                Hewan membantu penyebaran tumbuhan secara tidak sengaja melalui perilaku memakan daging buah lalu memindahkan bijinya, serta membantu proses penyerbukan bunga.
+              </p>
+              <div class="p-4 rounded-2xl bg-olivegold-50 border border-olivegold-300 text-[15px] text-moss-950">
+                <strong>Contoh Nyata:</strong> <strong>Kalong</strong> memindahkan biji durian; <strong>serangga</strong> membantu penyerbukan; <strong>kelelawar, burung, dan tupai</strong> menyebarkan biji tumbuhan ke lokasi baru.
+              </div>
+            </div>
+
+            <!-- Tumbuhan & Mikroorganisme -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center text-3xl">🍄</div>
+              <h3 class="text-sub-pid font-extrabold text-moss-950">3. Peran Tumbuhan &amp; Pengurai</h3>
+              <p class="text-[17px] text-moss-900 leading-relaxed">
+                Tumbuhan dan mikroorganisme berperan <strong>menyuburkan tanah</strong> sehingga memungkinkan berkembangnya beragam tumbuhan baru serta fauna penghuninya.
+              </p>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-[15px] text-moss-950">
+                <strong>Contoh Nyata:</strong> <strong>Bakteri saprofit</strong> membantu penghancuran sampah organik sehingga kesuburan tanah meningkat bagi pertumbuhan flora.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: LAB MAYA FAKTOR LINGKUNGAN & KETINGGIAN
+        ====================================================== -->
+        <div id="view-lab" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Lab + Mode Switch -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🏔️ Lab Maya: Simulator Faktor Lingkungan &amp; Ketinggian</h2>
+              <p class="text-[16px] text-moss-800">Ubah <strong>Ketinggian (mdpl)</strong>, <strong>Kelembapan Udara</strong>, dan <strong>Jenis Tanah</strong> untuk menguji flora yang bertahan hidup!</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="setLabMode('explore')" id="btn-lab-explore"
+                class="px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition">
+                🔬 Eksplorasi Bebas
+              </button>
+              <button onclick="setLabMode('challenge')" id="btn-lab-challenge"
+                class="px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition">
+                🎯 Tantangan Lab (<span id="lab-chal-score">0</span>/6)
+              </button>
+            </div>
+          </div>
+
+          <!-- Banner Tantangan Lab -->
+          <div id="lab-chal-bar" class="hidden p-4 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-3xl">🎯</span>
+              <div>
+                <div class="text-[14px] font-extrabold uppercase text-olivegold-800" id="lc-step">Misi Eksperimen 1 dari 6</div>
+                <div class="text-[18px] font-extrabold text-moss-950" id="lc-prompt">Atur ketinggian, kelembapan, dan tanah...</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="lc-status" class="text-[16px] font-extrabold text-moss-800"></span>
+              <button onclick="verifyLabChallenge()"
+                class="px-6 py-2.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[16px] font-extrabold shadow cursor-pointer">
+                ✓ Uji Hasil Lab
+              </button>
+            </div>
+          </div>
+
+          <!-- Preset Cepat Eksplorasi -->
+          <div id="lab-presets" class="flex flex-wrap items-center gap-2">
+            <span class="text-[15px] font-extrabold text-moss-800 mr-1">⚡ Preset Lokasi Nyata:</span>
+            <button onclick="applyLabPreset('pantai')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🌾 Dataran Rendah (200 m)</button>
+            <button onclick="applyLabPreset('batu')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🍎 Kota Batu/Malang (900 m)</button>
+            <button onclick="applyLabPreset('teh')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🍃 Pegunungan Teh (1.800 m)</button>
+            <button onclick="applyLabPreset('puncak')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">❄️ Puncak Gunung (2.800 m)</button>
+            <button onclick="applyLabPreset('parangkusumo')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🌵 Parangkusumo (Kering)</button>
+            <button onclick="applyLabPreset('jati')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🌳 Hutan Jati (Kapur)</button>
+            <button onclick="applyLabPreset('rawa')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[14px] font-extrabold text-moss-950 cursor-pointer">🪷 Rawa Basah (Teratai)</button>
+          </div>
+
+          <!-- Grid Utama Lab: Kiri Visualisasi Profil Gunung & Kontrol (7 Kolom), Kanan Output (5 Kolom) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-4">
+              <!-- Visualisasi SVG Profil Gunung 4 Zona + Penanda Ketinggian Real-Time -->
+              <div class="rounded-2xl overflow-hidden border-2 border-moss-300 relative" style="height: 235px;">
+                <svg id="alt-svg" viewBox="0 0 600 240" class="w-full h-full">
+                  <rect id="alt-sky" x="0" y="0" width="600" height="240" fill="#bae6fd" />
+                  <!-- Matahari / Awan -->
+                  <circle cx="530" cy="40" r="22" fill="#fde047" />
+                  <!-- Gunung 4 Zona (0m di bawah y=220, 3000m di puncak y=26) -->
+                  <polygon points="30,225 275,26 520,225" fill="#65a30d" />
+                  <!-- Band Zona Panas (0-600m: y=186..225) -->
+                  <path d="M30,225 L79,186 L471,186 L520,225 Z" fill="#84cc16" opacity="0.95" />
+                  <!-- Band Zona Sedang (600-1500m: y=126..186) -->
+                  <path d="M79,186 L152,126 L398,126 L471,186 Z" fill="#65a30d" opacity="0.95" />
+                  <!-- Band Zona Sejuk (1500-2500m: y=60..126) -->
+                  <path d="M152,126 L234,60 L316,60 L398,126 Z" fill="#3f6212" opacity="0.95" />
+                  <!-- Band Zona Dingin (>2500m: y=26..60) -->
+                  <path d="M234,60 L275,26 L316,60 Z" fill="#f1f5f9" />
+                  <!-- Garis Batas Elevasi -->
+                  <line x1="20" y1="186" x2="540" y2="186" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="5 4" />
+                  <line x1="20" y1="126" x2="540" y2="126" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="5 4" />
+                  <line x1="20" y1="60" x2="540" y2="60" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="5 4" />
+                  <!-- Label Elevasi Kanan -->
+                  <text x="588" y="210" font-size="11" font-weight="800" fill="#1a2e05" text-anchor="end">0–600 m</text>
+                  <text x="588" y="160" font-size="11" font-weight="800" fill="#1a2e05" text-anchor="end">600–1500 m</text>
+                  <text x="588" y="98" font-size="11" font-weight="800" fill="#1a2e05" text-anchor="end">1500–2500 m</text>
+                  <text x="588" y="48" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="end">&gt;2500 m</text>
+                  <!-- Dasar Tanah / Air -->
+                  <rect id="alt-soil-bar" x="0" y="220" width="600" height="20" fill="#78350f" />
+                  <!-- Penanda Ketinggian Aktif (Bergerak Naik-Turun) -->
+                  <g id="alt-marker" transform="translate(0, 200)">
+                    <line x1="16" y1="0" x2="540" y2="0" stroke="#dc2626" stroke-width="2.5" />
+                    <circle cx="275" cy="0" r="8" fill="#fef08a" stroke="#dc2626" stroke-width="3" />
+                    <rect x="14" y="-15" width="146" height="26" rx="8" fill="#dc2626" />
+                    <text id="alt-marker-txt" x="87" y="3" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">200 m • 22,3°C</text>
+                  </g>
+                  <!-- Ikon Flora yang Bertahan Hidup -->
+                  <g id="alt-flora-icons"></g>
+                </svg>
+              </div>
+
+              <!-- 3 Kontrol Lab -->
+              <div class="space-y-3 bg-moss-50 p-4 rounded-2xl border-2 border-moss-200">
+                <!-- Slider 1: Ketinggian (mdpl) -->
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>🏔️ Ketinggian Tempat (mdpl)</span>
+                    <span id="val-alt" class="px-3 py-0.5 rounded-full bg-moss-700 text-white">200 mdpl • Suhu 22,3°C</span>
+                  </div>
+                  <input type="range" id="sl-alt" min="0" max="3000" step="50" value="200" oninput="updateEnvLab()"
+                    class="lab-slider w-full" style="background: linear-gradient(90deg, #84cc16 0%, #eab308 40%, #0d9488 75%, #38bdf8 100%);" />
+                </div>
+
+                <!-- Pilihan 2: Tingkat Kelembapan Udara -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="sel-humid" class="block text-[15px] font-extrabold text-moss-900 mb-1">💧 Tingkat Kelembapan Udara</label>
+                    <select id="sel-humid" onchange="updateEnvLab()"
+                      class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-300 bg-white text-[15px] font-bold text-moss-950 cursor-pointer">
+                      <option value="lembap">Lembap (Tidak Basah) — Mesophyta</option>
+                      <option value="kering">Sangat Kering — Xerophyta</option>
+                      <option value="basah">Sangat Basah / Perairan — Hygrophyta</option>
+                      <option value="musiman">Berganti Musim (Monsun) — Tropophyta</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="sel-soil" class="block text-[15px] font-extrabold text-moss-900 mb-1">🪨 Jenis &amp; Kondisi Tanah</label>
+                    <select id="sel-soil" onchange="updateEnvLab()"
+                      class="w-full px-3.5 py-2.5 rounded-xl border-2 border-moss-300 bg-white text-[15px] font-bold text-moss-950 cursor-pointer">
+                      <option value="subur">Subur Kaya Unsur Hara (Jawa Tengah)</option>
+                      <option value="kapur">Tanah Mengandung Kapur (Jawa Utara/Selatan)</option>
+                      <option value="pasir">Gumuk Pasir / Kering (Parangkusumo/NTT)</option>
+                      <option value="rawa">Tanah Basah / Rawa Perairan</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Output Analisis Eksperimen -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-[14px] font-extrabold uppercase text-moss-700">📊 Hasil Eksperimen Lab</span>
+                  <span id="out-temp-badge" class="px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-900 text-[14px] font-extrabold">22,3°C</span>
+                </div>
+
+                <div class="flex items-center gap-3 p-4 rounded-2xl bg-moss-900 text-white">
+                  <div id="out-icon" class="text-4xl">🌾</div>
+                  <div>
+                    <div class="text-[13px] font-bold text-olivegold-300 uppercase" id="out-zone-label">Zona Ketinggian</div>
+                    <h3 id="out-zone-title" class="text-[22px] font-extrabold leading-tight">Daerah Panas (0–600 m)</h3>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-[15px] text-moss-950">
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">🌱 Tanaman Budidaya Zona Ketinggian:</div>
+                    <div id="out-crops" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-800">💧 Tipe Flora Kelembapan &amp; Contohnya:</div>
+                    <div id="out-humid-flora" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">🪨 Pengaruh Kondisi Tanah &amp; Kesimpulan:</div>
+                    <div id="out-soil-note" class="leading-snug">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 6 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Ketinggian (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran pernyataan tentang faktor iklim, tanah, dan biotik! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Cocokkan klasifikasi tumbuhan kelembapan di kiri dengan ciri dan contohnya di kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN KETINGGIAN -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Urutan Ketinggian (0 m ke &gt;2.500 m):</strong> Urutkan 4 zona iklim ketinggian berikut dari <em>paling rendah (panas)</em> menuju <em>paling tinggi (dingin)</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 6</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG & REFERENSI GAMBAR
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia — Subbab D: Faktor-Faktor yang Mempengaruhi Sebaran Flora dan Fauna (Halaman 110–114) — Kemendikbudristek.
+              </div>
+
+              <!-- Daftar Link Sumber Referensi Gambar -->
+              <div class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-[15px] text-moss-950 space-y-2">
+                <div class="text-[17px] font-extrabold text-moss-900">🖼️ Referensi Sumber Gambar Klasifikasi Flora (Wikimedia Commons):</div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 list-disc pl-5">
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Xerophyta — Kaktus (Saguaro National Park)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Phalaenopsis_amabilis_var._aurea_Orchi_2645.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Mesophyta — Anggrek Bulan (Phalaenopsis amabilis)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera_flower.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Hygrophyta — Bunga Teratai (Nelumbo nucifera)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Tropophyta — Eukaliptus (Eucalyptus deglupta)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX: PERBESAR FOTO FLORA
+    ========================================================== -->
+    <div id="image-lightbox" onclick="closeLightbox()"
+      class="hidden absolute inset-0 z-50 bg-moss-950/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-up">
+      <div onclick="event.stopPropagation()"
+        class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-olivegold-400 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-moss-900 text-white">
+          <div>
+            <div id="lb-category" class="text-[13px] font-extrabold uppercase tracking-wider text-olivegold-300">Klasifikasi Kelembapan</div>
+            <h3 id="lb-title" class="text-[24px] font-extrabold leading-tight">Judul</h3>
+          </div>
+          <button onclick="closeLightbox()"
+            class="px-5 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[16px] font-extrabold shadow transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div class="bg-moss-950 flex items-center justify-center" style="max-height: 58vh;">
+          <img id="lb-img" src="" alt="Foto Flora" class="w-full h-full max-h-[58vh] object-contain" />
+        </div>
+        <div class="p-5 bg-moss-50 border-t-2 border-moss-200">
+          <p id="lb-desc" class="text-[18px] text-moss-950 leading-relaxed"></p>
+          <div id="lb-source" class="text-[14px] text-moss-700 font-semibold mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, LAB LINGKUNGAN, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Gradien Suhu (0,5°C/100 m)', desc: 'Setiap kenaikan ketinggian 100 meter di atas permukaan laut, suhu udara rata-rata turun sekitar 0,5°C. Inilah penyebab tanaman apel subur di dataran tinggi sejuk seperti Kota Batu & Malang (>600 mdpl).' },
+      { key: 'Xerophyta', desc: 'Tumbuhan yang tahan hidup di lingkungan kering dengan kelembapan udara sangat rendah, contohnya kaktus di gumuk pasir Parangkusumo.' },
+      { key: 'Mesophyta & Hygrophyta', desc: 'Mesophyta cocok di lingkungan lembap tidak basah (anggrek, cendawan); sedangkan Hygrophyta cocok di kawasan basah/berair (teratai, eceng gondok, selada air).' },
+      { key: 'Tropophyta', desc: 'Tumbuhan khas iklim musim tropis (monsun) yang mampu beradaptasi pada musim hujan dan musim kemarau, seperti pohon jati dan eukaliptus.' },
+      { key: 'Bakteri Saprofit', desc: 'Mikroorganisme pengurai yang membantu penghancuran sampah organik sehingga meningkatkan kesuburan tanah bagi pertumbuhan berbagai jenis tanaman.' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI SUB-TAB & LIGHTBOX */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    const floraLightboxData = {
+      xerophyta: {
+        cat: '🌵 Klasifikasi Kelembapan #1',
+        title: 'Xerophyta — Kaktus',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Saguaro_National_Park_Saguaro_Sunset_9924.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/ca8a04/fefce8?text=Xerophyta+(Kaktus)',
+        desc: 'Tumbuhan yang tahan hidup di lingkungan kering atau berkelembapan udara sangat rendah. Di Indonesia kaktus ditemukan di zona gumuk pasir Parangkusumo yang beriklim kering.',
+        source: 'Wikimedia Commons (Saguaro National Park, NPS)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg'
+      },
+      mesophyta: {
+        cat: '🌺 Klasifikasi Kelembapan #2',
+        title: 'Mesophyta — Anggrek (Phalaenopsis amabilis)',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Phalaenopsis_amabilis_var._aurea_Orchi_2645.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Mesophyta+(Anggrek)',
+        desc: 'Tumbuhan yang cocok hidup di lingkungan lembap tetapi tidak basah, seperti berbagai jenis anggrek dan cendawan.',
+        source: 'Wikimedia Commons (Phalaenopsis amabilis var. aurea)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Phalaenopsis_amabilis_var._aurea_Orchi_2645.jpg'
+      },
+      hygrophyta: {
+        cat: '🪷 Klasifikasi Kelembapan #3',
+        title: 'Hygrophyta — Teratai (Nelumbo nucifera)',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nelumbo_nucifera_flower.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/0284c7/f0f9ff?text=Hygrophyta+(Teratai)',
+        desc: 'Tumbuhan yang cocok hidup di kawasan basah atau perairan, contohnya teratai, eceng gondok, dan selada air.',
+        source: 'Wikimedia Commons (Nelumbo nucifera)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Nelumbo_nucifera_flower.jpg'
+      },
+      tropophyta: {
+        cat: '🌳 Klasifikasi Kelembapan #4',
+        title: 'Tropophyta — Eukaliptus & Pohon Jati',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Starr_050107-2943_Eucalyptus_deglupta.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/65a30d/fefce8?text=Tropophyta+(Eukaliptus)',
+        desc: 'Tumbuhan khas wilayah iklim musim tropis (monsun) yang mampu beradaptasi pada musim hujan dan musim kemarau, seperti pohon jati dan eukaliptus.',
+        source: 'Wikimedia Commons (Eucalyptus deglupta)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Starr_050107-2943_Eucalyptus_deglupta.jpg'
+      }
+    };
+
+    function openLightbox(key) {
+      SoundFX.click();
+      const d = floraLightboxData[key];
+      const imgEl = document.getElementById('lb-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = d.fallback; };
+      imgEl.src = d.img;
+      document.getElementById('lb-category').textContent = d.cat;
+      document.getElementById('lb-title').textContent = d.title;
+      document.getElementById('lb-desc').textContent = d.desc;
+      document.getElementById('lb-source').innerHTML = `🔗 Sumber Foto: <a href="${d.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-moss-800 hover:text-moss-950 font-bold">${d.source}</a>`;
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      SoundFX.click();
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    /* 5. LAB MAYA SIMULATOR FAKTOR LINGKUNGAN & KETINGGIAN */
+    let currentLabState = { zone: 'panas', humid: 'lembap', soil: 'subur', alt: 200 };
+
+    function updateEnvLab() {
+      const alt = parseInt(document.getElementById('sl-alt').value, 10);
+      const humid = document.getElementById('sel-humid').value;
+      const soil = document.getElementById('sel-soil').value;
+
+      // Rumus gradien suhu buku siswa: turun 0,5°C setiap naik 100m (patokan 0m = 23,3°C sesuai Gambar 2.44)
+      const temp = +(23.3 - (alt / 100) * 0.5).toFixed(1);
+      const tempStr = temp.toFixed(1).replace('.', ',') + '°C';
+
+      document.getElementById('val-alt').textContent = `${alt.toLocaleString('id-ID')} mdpl • Suhu ${tempStr}`;
+      document.getElementById('out-temp-badge').textContent = `Suhu: ${tempStr}`;
+
+      // Tentukan Zona Ketinggian (Gambar 2.44)
+      let zoneKey, zoneTitle, zoneIcon, crops, skyColor;
+      if (alt <= 600) {
+        zoneKey = 'panas';
+        zoneTitle = 'Daerah Panas (0–600 m)';
+        zoneIcon = '🌾';
+        crops = 'Padi, Tebu, Karet, dan Kelapa.';
+        skyColor = '#bae6fd';
+      } else if (alt <= 1500) {
+        zoneKey = 'sedang';
+        zoneTitle = 'Daerah Sedang (600–1.500 m)';
+        zoneIcon = '☕';
+        crops = 'Tembakau, Kopi, Cokelat, Padi, dan Apel (seperti di Kota Batu & Kab. Malang >600 m).';
+        skyColor = '#a5f3fc';
+      } else if (alt <= 2500) {
+        zoneKey = 'sejuk';
+        zoneTitle = 'Daerah Sejuk (1.500–2.500 m)';
+        zoneIcon = '🍃';
+        crops = 'Hutan tanaman industri (HTI), Sayuran, Kopi, Teh, dan Kina.';
+        skyColor = '#cbd5e1';
+      } else {
+        zoneKey = 'dingin';
+        zoneTitle = 'Daerah Dingin (>2.500 m)';
+        zoneIcon = '❄️';
+        crops = 'Tidak ada tanaman budidaya (suhu terlalu rendah <11°C; hanya lumut/tumbuhan pegunungan tinggi).';
+        skyColor = '#e2e8f0';
+      }
+
+      // Klasifikasi Kelembapan
+      const humidMap = {
+        kering: { label: 'Xerophyta (Kering)', text: 'Xerophyta — tahan kelembapan sangat rendah. Contoh: Kaktus (seperti di gumuk pasir Parangkusumo).' },
+        lembap: { label: 'Mesophyta (Lembap)', text: 'Mesophyta — cocok di lingkungan lembap tidak basah. Contoh: Anggrek dan cendawan.' },
+        basah: { label: 'Hygrophyta (Basah)', text: 'Hygrophyta — cocok di kawasan basah/perairan. Contoh: Teratai, eceng gondok, dan selada air.' },
+        musiman: { label: 'Tropophyta (Monsun)', text: 'Tropophyta — beradaptasi pada musim hujan & kemarau. Contoh: Pohon Jati dan Eukaliptus.' }
+      };
+
+      // Pengaruh Tanah
+      const soilMap = {
+        subur: { color: '#78350f', text: 'Tanah subur kaya unsur hara & berpori baik (seperti Jawa Tengah) sangat mendukung pertumbuhan beragam tanaman budidaya.' },
+        kapur: { color: '#d6d3d1', text: 'Tanah mengandung kapur (seperti Jawa Selatan & Utara) sangat cocok untuk pertumbuhan optimal Hutan Jati (Tropophyta).' },
+        pasir: { color: '#d97706', text: 'Tanah berpasir kering dengan porositas ekstrem hanya cocok bagi flora adaptif kering seperti Kaktus (Parangkusumo) atau Sabana (NTT).' },
+        rawa: { color: '#0369a1', text: 'Tanah rawa jenuh air / perairan sangat sesuai untuk tumbuhan air Hygrophyta seperti Teratai, Eceng Gondok, dan Selada Air.' }
+      };
+
+      currentLabState = { zone: zoneKey, humid, soil, alt };
+
+      // Update Output Panel
+      document.getElementById('out-icon').textContent = zoneIcon;
+      document.getElementById('out-zone-label').textContent = `Elevasi ${alt.toLocaleString('id-ID')} mdpl • ${humidMap[humid].label}`;
+      document.getElementById('out-zone-title').textContent = zoneTitle;
+      document.getElementById('out-crops').textContent = crops;
+      document.getElementById('out-humid-flora').textContent = humidMap[humid].text;
+      document.getElementById('out-soil-note').textContent = soilMap[soil].text;
+
+      // Update Visualisasi SVG Gunung
+      document.getElementById('alt-sky').setAttribute('fill', skyColor);
+      document.getElementById('alt-soil-bar').setAttribute('fill', soilMap[soil].color);
+
+      // Posisi vertikal marker: alt 0 -> y=218, alt 3000 -> y=30
+      const markerY = Math.round(218 - (alt / 3000) * 188);
+      document.getElementById('alt-marker').setAttribute('transform', `translate(0, ${markerY})`);
+      document.getElementById('alt-marker-txt').textContent = `${alt} m • ${tempStr}`;
+
+      // Ikon Flora pada Gunung sesuai parameter aktif
+      const floraGroup = document.getElementById('alt-flora-icons');
+      let iconEmoji = '🌾';
+      if (humid === 'kering' && soil === 'pasir') iconEmoji = '🌵';
+      else if (humid === 'basah' && soil === 'rawa') iconEmoji = '🪷';
+      else if (humid === 'musiman' && soil === 'kapur') iconEmoji = '🌳';
+      else if (alt > 2500) iconEmoji = '❄️';
+      else if (alt > 1500) iconEmoji = '🍃';
+      else if (alt > 600) iconEmoji = '☕';
+      else iconEmoji = '🌴';
+
+      floraGroup.innerHTML = `
+        <text x="230" y="${Math.max(48, markerY - 8)}" font-size="24">${iconEmoji}</text>
+        <text x="305" y="${Math.max(48, markerY - 8)}" font-size="24">${iconEmoji}</text>
+      `;
+    }
+
+    function applyLabPreset(key) {
+      SoundFX.click();
+      const presets = {
+        pantai: { alt: 200, humid: 'lembap', soil: 'subur' },
+        batu: { alt: 900, humid: 'lembap', soil: 'subur' },
+        teh: { alt: 1800, humid: 'lembap', soil: 'subur' },
+        puncak: { alt: 2800, humid: 'lembap', soil: 'subur' },
+        parangkusumo: { alt: 50, humid: 'kering', soil: 'pasir' },
+        jati: { alt: 250, humid: 'musiman', soil: 'kapur' },
+        rawa: { alt: 50, humid: 'basah', soil: 'rawa' }
+      };
+      const p = presets[key];
+      document.getElementById('sl-alt').value = p.alt;
+      document.getElementById('sel-humid').value = p.humid;
+      document.getElementById('sel-soil').value = p.soil;
+      updateEnvLab();
+    }
+
+    // Mode Tantangan Lab (6 Misi Eksperimen)
+    const envChallenges = [
+      {
+        prompt: 'Atur lingkungan yang cocok untuk pertumbuhan Kaktus (Xerophyta) di Gumuk Pasir Parangkusumo (ketinggian ≤600 m, kelembapan sangat kering, tanah pasir)!',
+        check: (s) => s.zone === 'panas' && s.humid === 'kering' && s.soil === 'pasir'
+      },
+      {
+        prompt: 'Atur ketinggian & tanah yang tepat bagi budidaya Kopi, Tembakau, Cokelat & Apel seperti di Kota Batu/Malang (600–1.500 m, tanah subur)!',
+        check: (s) => s.zone === 'sedang' && s.soil === 'subur'
+      },
+      {
+        prompt: 'Atur kondisi optimum pertumbuhan Hutan Jati di Jawa Selatan/Utara (ketinggian ≤600 m, kelembapan musiman Tropophyta, tanah kapur)!',
+        check: (s) => s.zone === 'panas' && s.humid === 'musiman' && s.soil === 'kapur'
+      },
+      {
+        prompt: 'Atur zona ketinggian Sejuk (1.500–2.500 m) dengan tanah subur untuk perkebunan Teh, Sayuran, dan Kina!',
+        check: (s) => s.zone === 'sejuk' && s.soil === 'subur'
+      },
+      {
+        prompt: 'Atur habitat ideal bagi tumbuhan air Hygrophyta (Teratai & Eceng Gondok) di dataran rendah (≤600 m, kelembapan basah, tanah rawa)!',
+        check: (s) => s.zone === 'panas' && s.humid === 'basah' && s.soil === 'rawa'
+      },
+      {
+        prompt: 'Naikkan ketinggian ke Daerah Dingin (>2.500 m, suhu <11°C) di mana tanaman budidaya tidak dapat tumbuh lagi!',
+        check: (s) => s.zone === 'dingin'
+      }
+    ];
+    let lcIdx = 0;
+    let lcScore = 0;
+
+    function setLabMode(mode) {
+      SoundFX.click();
+      const btnExp = document.getElementById('btn-lab-explore');
+      const btnChal = document.getElementById('btn-lab-challenge');
+      const chalBar = document.getElementById('lab-chal-bar');
+      const presets = document.getElementById('lab-presets');
+
+      if (mode === 'challenge') {
+        btnChal.className = 'px-5 py-2.5 rounded-2xl bg-olivegold-500 text-moss-950 text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        chalBar.classList.remove('hidden');
+        presets.classList.add('hidden');
+        renderEnvChallenge();
+      } else {
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnChal.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        chalBar.classList.add('hidden');
+        presets.classList.remove('hidden');
+      }
+    }
+
+    function renderEnvChallenge() {
+      const st = document.getElementById('lc-status');
+      if (lcIdx >= envChallenges.length) {
+        document.getElementById('lc-step').textContent = '🎉 Semua 6 Misi Eksperimen Tuntas!';
+        document.getElementById('lc-prompt').textContent = 'Hebat! Kamu memahami pengaruh ketinggian, kelembapan, dan tanah terhadap flora.';
+        st.textContent = '🏆 6/6 Tuntas';
+        st.className = 'text-[16px] font-extrabold text-emerald-700';
+        return;
+      }
+      document.getElementById('lc-step').textContent = `Misi Eksperimen ${lcIdx + 1} dari ${envChallenges.length}`;
+      document.getElementById('lc-prompt').textContent = envChallenges[lcIdx].prompt;
+      st.textContent = '';
+    }
+
+    function verifyLabChallenge() {
+      if (lcIdx >= envChallenges.length) return;
+      const st = document.getElementById('lc-status');
+      if (envChallenges[lcIdx].check(currentLabState)) {
+        lcScore++;
+        document.getElementById('lab-chal-score').textContent = lcScore;
+        lcIdx++;
+        if (lcIdx === envChallenges.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        st.textContent = '✅ Eksperimen Berhasil!';
+        st.className = 'text-[16px] font-extrabold text-emerald-700';
+        setTimeout(renderEnvChallenge, 750);
+      } else {
+        SoundFX.wrong();
+        st.textContent = '❌ Parameter belum sesuai misi, sesuaikan slider/pilihan!';
+        st.className = 'text-[16px] font-extrabold text-red-700';
+      }
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 6 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Berdasarkan faktor ketinggian tempat terhadap suhu udara, setiap kenaikan ketinggian 100 meter di atas permukaan laut menyebabkan suhu udara rata-rata turun sekitar...',
+        opts: ['A. 0,1°C', 'B. 0,5°C', 'C. 1,5°C', 'D. 2,5°C', 'E. 5,0°C'],
+        ans: 1
+      },
+      {
+        q: 'Tumbuhan khas wilayah iklim musim tropis (monsun) yang mampu beradaptasi pada musim hujan dan musim kemarau — seperti pohon jati dan eukaliptus — termasuk kelompok...',
+        opts: ['A. Xerophyta', 'B. Mesophyta', 'C. Hygrophyta', 'D. Tropophyta', 'E. Saprofit'],
+        ans: 3
+      },
+      {
+        q: 'Di wilayah Jawa bagian selatan dan utara banyak tumbuh hutan jati secara optimal karena faktor tanahnya yang khas, yaitu...',
+        opts: [
+          'A. Tanah rawa yang selalu tergenang air',
+          'B. Tanah yang mengandung kapur',
+          'C. Tanah pasir gurun yang sangat gersang',
+          'D. Tanah beku (permafrost) di dataran tinggi',
+          'E. Tanah gambut dengan keasaman sangat tinggi'
+        ],
+        ans: 1
+      },
+      {
+        q: 'Salah satu contoh peran faktor biotik (hewan) dalam membantu penyebaran tumbuhan dari satu tempat ke tempat lain adalah...',
+        opts: [
+          'A. Kalong yang memindahkan biji durian serta serangga yang membantu penyerbukan',
+          'B. Penurunan suhu udara akibat ketinggian gunung',
+          'C. Penguapan air laut menjadi curah hujan tinggi',
+          'D. Pelapukan batuan kapur menjadi mineral tanah',
+          'E. Pembentukan gumuk pasir di pantai selatan'
+        ],
+        ans: 0
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Komposisi tanah umumnya terdiri dari bahan mineral anorganik (70%–90%), bahan organik (1%–15%), serta udara dan air (0–9%).',
+        ans: true
+      },
+      {
+        q: 'Bakteri saprofit berperan membantu penghancuran sampah organik sehingga dapat menyuburkan tanah bagi perkembangan tumbuhan.',
+        ans: true
+      },
+      {
+        q: 'Pada ketinggian lebih dari 2.500 meter di atas permukaan laut (daerah dingin, suhu <11°C), tanaman padi, tebu, dan kelapa dapat tumbuh paling subur.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Xerophyta', right: 'Tahan lingkungan sangat kering — contoh: Kaktus (Parangkusumo)' },
+      { id: 'm2', left: 'Mesophyta', right: 'Cocok di lingkungan lembap tidak basah — contoh: Anggrek & cendawan' },
+      { id: 'm3', left: 'Hygrophyta', right: 'Cocok di kawasan basah/berair — contoh: Teratai, eceng gondok, selada air' },
+      { id: 'm4', left: 'Tropophyta', right: 'Adaptif musim hujan & kemarau — contoh: Pohon Jati & Eukaliptus' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu kelompok tumbuhan di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN URUTAN 4 ZONA KETINGGIAN (0m -> >2500m)
+    const correctOrder = [
+      { id: 1, text: '🌾 Daerah Panas (0–600 m | 23,3°–22°C): Padi, Tebu, Karet, Kelapa' },
+      { id: 2, text: '☕ Daerah Sedang (600–1.500 m | 22°–17,1°C): Tembakau, Kopi, Cokelat, Padi' },
+      { id: 3, text: '🍃 Daerah Sejuk (1.500–2.500 m | 17,1°–11,1°C): HTI, Sayuran, Teh, Kina' },
+      { id: 4, text: '❄️ Daerah Dingin (>2.500 m | <11°C): Tidak ada tanaman budidaya' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan 4 zona ketinggian dari rendah ke tinggi tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 zona berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo ulangi eksperimen di Lab Ketinggian & Lingkungan dan pelajari materinya!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu menguasai faktor iklim, tanah, dan biotik dengan sangat baik.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan ketelitianmu dalam menganalisis faktor lingkungan.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali bagian yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      updateEnvLab();
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>

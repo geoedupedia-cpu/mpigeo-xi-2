@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 3 — Lab Maya Sistem Bioma Dunia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Slider Besar Ramah Sentuh PID */
+    input[type="range"].lab-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 15px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #fefce8;
+      border: 4px solid #3f6212;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Tipografi Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Laboratorium Maya • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 3: Persebaran Sistem Bioma di Dunia
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Eksplorasi 6 bioma utama dunia melalui <strong>Lab Maya Simulator Bioma</strong>! Ubah suhu, curah hujan, dan zona lintang secara langsung untuk mengamati perubahan vegetasi dan fauna khas bumi.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Masuk ke Lab Maya</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Lab Maya Bioma (Kubah Ekosistem) -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="domeSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="65%" stop-color="#bef264" />
+              <stop offset="100%" stop-color="#4d7c0f" />
+            </linearGradient>
+            <linearGradient id="baseGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#ca8a04" />
+              <stop offset="50%" stop-color="#facc15" />
+              <stop offset="100%" stop-color="#a16207" />
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <!-- Kubah Kaca Lab Bioma -->
+          <path d="M56 210 A104 104 0 0 1 264 210 Z" fill="url(#domeSky)" stroke="#fef08a" stroke-width="4" />
+          <!-- Zona Gunung Salju (Tundra/Taiga) -->
+          <polygon points="86,210 132,126 178,210" fill="#3f6212" />
+          <polygon points="116,154 132,126 148,154" fill="#f8fafc" />
+          <!-- Zona Hutan Tropis & Kaktus Gurun -->
+          <circle cx="195" cy="176" r="24" fill="#166534" />
+          <circle cx="216" cy="186" r="18" fill="#4d7c0f" />
+          <rect x="192" y="190" width="8" height="20" fill="#713f12" />
+          <!-- Matahari -->
+          <circle cx="212" cy="118" r="16" fill="#fef08a" />
+          <!-- Alas Lab -->
+          <rect x="46" y="210" width="228" height="24" rx="12" fill="url(#baseGold)" stroke="#1a2e05" stroke-width="3" />
+          <rect x="78" y="234" width="164" height="16" rx="8" fill="#1a2e05" />
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          LAB MAYA BIOMA • P3
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🧪
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Praktikan Lab Maya</h2>
+            <p class="text-[17px] text-moss-700">Isi identitas siswa untuk mengakses materi bioma, simulator lab maya, dan evaluasi.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Masuk ke Lab Maya →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🧪
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 3</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Persebaran Sistem Bioma di Dunia (Lab Maya)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🌍</span> <span>Materi Bioma</span>
+          </button>
+          <button onclick="switchMenu('lab')" id="nav-lab"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🧪</span> <span>Lab Maya Bioma</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 3
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Konsep Sistem Bioma</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 3</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🌱</span> Indikator Pencapaian Pertemuan 3
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Mengidentifikasi</strong> tiga parameter utama klasifikasi bioma dunia, yaitu <em>kondisi iklim (suhu &amp; curah hujan)</em>, <em>tanah</em>, dan <em>kondisi geologi</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Mendeskripsikan</strong> karakteristik vegetasi, iklim, dan fauna khas pada 6 bioma utama dunia: <em>Padang Rumput, Gurun, Tundra, Hutan Hujan Tropis, Hutan Gugur, dan Taiga</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Mensimulasikan</strong> hubungan antara suhu udara, curah hujan, dan zona lintang terhadap terbentuknya bioma melalui <strong>Lab Maya Simulator Bioma Dunia</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Nilai yang dikembangkan melalui eksperimen Lab Maya:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🔬</span> Kreatif &amp; Eksploratif
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif Bioma -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Istilah Kunci Bioma Dunia (Klik untuk Melihat Makna)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Bioma</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI 6 BIOMA DUNIA (3 SUB-TAB + FOTO REAL)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🌍 Materi: Persebaran Sistem Bioma di Dunia</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 83–90</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('rumput')" id="subtab-rumput"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Parameter &amp; Padang Rumput
+            </button>
+            <button onclick="switchSubTab('ekstrem')" id="subtab-ekstrem"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. Bioma Gurun &amp; Tundra
+            </button>
+            <button onclick="switchSubTab('hutan')" id="subtab-hutan"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. Hutan Tropis, Gugur &amp; Taiga
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: PARAMETER BIOMA & PADANG RUMPUT -->
+          <div id="subview-rumput" class="subtab-view space-y-5">
+            <!-- 3 Parameter Bioma -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-moss-200 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">📌 Pengertian &amp; 3 Parameter Klasifikasi Bioma</h3>
+                <span class="text-[14px] font-bold text-moss-800 bg-moss-100 px-3 py-1 rounded-full">Zona Vegetatif Regional</span>
+              </div>
+              <p class="text-[17px] text-moss-950 mb-4 leading-relaxed">
+                <strong>Bioma</strong> diklasifikasikan berdasarkan <strong>vegetasi dominan</strong> dalam suatu wilayah regional yang luas. Terdapat <strong>3 parameter utama</strong> pembentuk variasi zona vegetatif:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 flex items-center gap-3">
+                  <span class="text-3xl">🌡️</span>
+                  <div>
+                    <div class="text-[18px] font-extrabold text-moss-950">1. Kondisi Iklim</div>
+                    <div class="text-[15px] text-moss-800">Suhu udara &amp; curah hujan tahunan</div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 flex items-center gap-3">
+                  <span class="text-3xl">🌱</span>
+                  <div>
+                    <div class="text-[18px] font-extrabold text-moss-950">2. Kondisi Tanah</div>
+                    <div class="text-[15px] text-moss-800">Porositas, kelembapan &amp; kesuburan</div>
+                  </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 flex items-center gap-3">
+                  <span class="text-3xl">🪨</span>
+                  <div>
+                    <div class="text-[18px] font-extrabold text-moss-950">3. Kondisi Geologi</div>
+                    <div class="text-[15px] text-moss-800">Struktur batuan &amp; bentuk permukaan</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bioma 1: Padang Rumput (Prairie, Stepa, Savana) -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">🌾 1. Bioma Padang Rumput (Tropika – Subtropika)</h3>
+                <span class="px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-800 text-[14px] font-extrabold">Curah Hujan: 250–500 mm/thn</span>
+              </div>
+              <p class="text-[17px] text-moss-950 leading-relaxed">
+                Hujan tidak teratur (kadang hingga 1.000 mm) dan <strong>porositas tanah rendah</strong> membuat tumbuhan sulit menyerap air sehingga didominasi rumput. Wilayah basah (Amerika Utara) memiliki rumput hingga 3 m (<em>bluestem, indian grasses</em>); wilayah kering berumput pendek (<em>Buffalo Grasses, Rumput Grana</em>).
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Prairie -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-40 bg-moss-200 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Konza1.jpg?width=800" alt="Bioma Prairie" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Padang+Rumput+Prairie';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <button type="button" onclick="openLightbox('prairie')"
+                      class="absolute bottom-2 right-2 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">a) Prairie</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Curah hujan berimbang dengan musim panas. Rumput lebih tinggi dibanding tundra.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Konza1.jpg" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">
+                      🔗 Sumber: Wikimedia Commons (Konza Prairie)
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Stepa -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-40 bg-moss-200 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Steppe_of_western_Kazakhstan_in_the_early_spring.jpg?width=800" alt="Bioma Stepa" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/65a30d/fefce8?text=Padang+Rumput+Stepa';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <button type="button" onclick="openLightbox('stepa')"
+                      class="absolute bottom-2 right-2 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">b) Stepa</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Rumput pendek diselingi semak belukar yang tahan terhadap kelembapan rendah.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Steppe_of_western_Kazakhstan_in_the_early_spring.jpg" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">
+                      🔗 Sumber: Wikimedia Commons (Stepa Kazakhstan)
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Savana -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-40 bg-moss-200 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Savana_Bekol_Baluran.jpg?width=800" alt="Bioma Savana" loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/a16207/fefce8?text=Bioma+Savana';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <button type="button" onclick="openLightbox('savana')"
+                      class="absolute bottom-2 right-2 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">c) Savana (Sabana)</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Tanah kering saat kemarau, didominasi rumput dan <strong>akasia</strong> diselingi pohon tinggi.</p>
+                    <a href="https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg" target="_blank" rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 mt-2 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">
+                      🔗 Sumber: Wikimedia Commons (Savana Bekol)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: BIOMA GURUN & TUNDRA -->
+          <div id="subview-ekstrem" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Bioma 2: Gurun -->
+            <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-52 bg-amber-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saguaro_National_Park_Saguaro_Sunset_9924.jpg?width=800" alt="Bioma Gurun" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/ca8a04/fefce8?text=Bioma+Gurun';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-700/90 text-white text-[13px] font-extrabold">☀️ Curah Hujan ≤250 mm/thn</span>
+                <button type="button" onclick="openLightbox('gurun')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-3 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-amber-950">🌵 2. Bioma Gurun</h3>
+                <ul class="space-y-2 text-[17px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Iklim:</strong> Curah hujan ≤250 mm/tahun, penguapan tinggi, suhu siang &gt;40°C, <strong>amplitudo suhu harian sangat tinggi</strong> (siang amat panas, malam amat dingin).</li>
+                  <li><strong>Adaptasi Flora (Kustopo, 2018):</strong> Berdaun kecil seperti duri/tak berdaun, <strong>berakar panjang</strong>, dan menyimpan air di <strong>jaringan spon</strong>.</li>
+                  <li><strong>Siklus Cepat:</strong> Saat hujan turun, tumbuhan segera tumbuh, berbunga, dan berbuah dalam beberapa hari untuk menghasilkan biji musim berikutnya.</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[14px] font-bold text-amber-800 hover:text-amber-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (Saguaro National Park, NPS)
+                </a>
+              </div>
+            </div>
+
+            <!-- Bioma 3: Tundra -->
+            <div class="bg-white rounded-3xl border-2 border-sky-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-52 bg-sky-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tundra_in_Siberia.jpg?width=800" alt="Bioma Tundra" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/0369a1/f0f9ff?text=Bioma+Tundra';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sky-800/90 text-white text-[13px] font-extrabold">❄️ Kutub Utara (Arktik)</span>
+                <button type="button" onclick="openLightbox('tundra')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-3 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-sky-950">❄️ 3. Bioma Tundra</h3>
+                <ul class="space-y-2 text-[17px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Lokasi &amp; Iklim:</strong> Belahan bumi utara (sekitar Kutub Utara); musim dingin panjang &amp; gelap berbulan-bulan (matahari hanya capai 23½° LU/LS).</li>
+                  <li><strong>Vegetasi:</strong> Tanpa pohon tinggi; hanya semak pendek, <strong>lumut gambut (<em>sphagnum</em>)</strong>, dan <strong>lumut kerak (<em>lichenes</em>)</strong>. Jumlah spesies lebih sedikit dari gurun.</li>
+                  <li><strong>Fauna:</strong> Berbulu tebal &amp; berubah warna putih di musim dingin (beruang kutub, rusa kutub, kelinci kutub, walrus, anjing laut, lalat tahan dingin).</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:Tundra_in_Siberia.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[14px] font-bold text-sky-800 hover:text-sky-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (Tundra Siberia)
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: HUTAN TROPIS, HUTAN GUGUR, & TAIGA -->
+          <div id="subview-hutan" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Bioma 4: Hutan Hujan Tropis -->
+            <div class="bg-white rounded-3xl border-2 border-moss-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-moss-200 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/BorneoRainforest_DSC_9267.JPG?width=800" alt="Hutan Hujan Tropis" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/3f6212/fefce8?text=Hutan+Hujan+Tropis';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-moss-900/90 text-olivegold-200 text-[12px] font-extrabold">🌧️ Suhu ~25°C • Lembap</span>
+                <button type="button" onclick="openLightbox('tropis')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h3 class="text-[20px] font-extrabold text-moss-950">🌴 4. Hutan Hujan Tropis</h3>
+                <p class="text-[16px] text-moss-900 leading-relaxed">
+                  Cukup air sepanjang tahun, kelembapan tinggi, suhu rata-rata <strong>25°C</strong>. Pohon utama setinggi <strong>20–40 m</strong> membentuk <strong>kanopi</strong> (dasar hutan gelap). Tumbuhan khas: <strong>liana (rotan)</strong> &amp; <strong>epifit (anggrek)</strong>.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">
+                  🔗 Sumber: Wikimedia Commons (Borneo Rainforest)
+                </a>
+              </div>
+            </div>
+
+            <!-- Bioma 5: Hutan Gugur -->
+            <div class="bg-white rounded-3xl border-2 border-orange-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-orange-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Acadia_National_Park,_deciduous_forest_in_autumn.jpg?width=800" alt="Hutan Gugur" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/c2410c/fff7ed?text=Hutan+Gugur+(4+Musim)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-orange-700/90 text-white text-[12px] font-extrabold">🍂 4 Musim • 750–1000 mm</span>
+                <button type="button" onclick="openLightbox('gugur')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h3 class="text-[20px] font-extrabold text-orange-950">🍁 5. Hutan Gugur</h3>
+                <p class="text-[16px] text-moss-900 leading-relaxed">
+                  Berada di daerah beriklim sedang (curah hujan <strong>750–1.000 mm/thn</strong>) dengan <strong>4 musim</strong> (semi, panas, gugur, dingin). Sejak gugur hingga semi pertumbuhan pohon terhenti; tumbuhan semusim mati di musim dingin menyisakan biji.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_deciduous_forest_in_autumn.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-orange-800 hover:text-orange-950 underline">
+                  🔗 Sumber: Wikimedia Commons (Acadia National Park)
+                </a>
+              </div>
+            </div>
+
+            <!-- Bioma 6: Taiga -->
+            <div class="bg-white rounded-3xl border-2 border-teal-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-44 bg-teal-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Taiga_Landscape_in_Canada.jpg?width=800" alt="Bioma Taiga" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/115e59/f0fdfa?text=Bioma+Taiga+(Konifer)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-teal-800/90 text-white text-[12px] font-extrabold">🌲 Homogen • Daun Jarum</span>
+                <button type="button" onclick="openLightbox('taiga')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-5 space-y-2 flex-1">
+                <h3 class="text-[20px] font-extrabold text-teal-950">🌲 6. Bioma Taiga</h3>
+                <p class="text-[16px] text-moss-900 leading-relaxed">
+                  Hutan pinus berdaun jarum (<strong>konifer</strong>: <em>spruce, alder, birch, juniper</em>) yang <strong>homogen</strong> (satu spesies). Tersebar di Siberia Utara, Rusia, dan Kanada. Masa tumbuh musim panas 3–6 bulan.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Taiga_Landscape_in_Canada.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-teal-800 hover:text-teal-950 underline">
+                  🔗 Sumber: Wikimedia Commons (Taiga Canada)
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: LAB MAYA SIMULATOR BIOMA DUNIA
+        ====================================================== -->
+        <div id="view-lab" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Lab Maya + Toggle Mode -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🧪 Lab Maya: Simulator Pembentukan Bioma Dunia</h2>
+              <p class="text-[16px] text-moss-800">Atur slider <strong>Suhu</strong>, <strong>Curah Hujan</strong>, dan <strong>Zona Lintang</strong> untuk mengamati terbentuknya bioma secara real-time!</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="setLabMode('explore')" id="btn-mode-explore"
+                class="px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition">
+                🔬 Eksplorasi Bebas
+              </button>
+              <button onclick="setLabMode('challenge')" id="btn-mode-challenge"
+                class="px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition">
+                🎯 Tantangan Lab (<span id="lab-challenge-score">0</span>/6)
+              </button>
+            </div>
+          </div>
+
+          <!-- Banner Tantangan Lab (Hanya tampil saat Mode Tantangan) -->
+          <div id="lab-challenge-bar" class="hidden p-4 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-3xl">🎯</span>
+              <div>
+                <div class="text-[14px] font-extrabold uppercase text-olivegold-800" id="chal-step">Misi Eksperimen 1 dari 6</div>
+                <div class="text-[18px] font-extrabold text-moss-950" id="chal-prompt">Atur parameter iklim agar terbentuk bioma...</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="chal-status" class="text-[16px] font-extrabold text-moss-800"></span>
+              <button onclick="verifyChallenge()"
+                class="px-6 py-2.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[16px] font-extrabold shadow cursor-pointer">
+                ✓ Uji Hasil Lab
+              </button>
+            </div>
+          </div>
+
+          <!-- Preset Cepat (Hanya tampil saat Mode Eksplorasi) -->
+          <div id="lab-presets" class="flex flex-wrap items-center gap-2">
+            <span class="text-[15px] font-extrabold text-moss-800 mr-1">⚡ Preset Cepat:</span>
+            <button onclick="applyPreset('tropis')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">🌴 Hutan Tropis</button>
+            <button onclick="applyPreset('rumput')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">🌾 Padang Rumput</button>
+            <button onclick="applyPreset('gurun')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">🌵 Gurun</button>
+            <button onclick="applyPreset('gugur')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">🍁 Hutan Gugur</button>
+            <button onclick="applyPreset('taiga')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">🌲 Taiga</button>
+            <button onclick="applyPreset('tundra')" class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-moss-300 hover:bg-moss-100 text-[15px] font-extrabold text-moss-950 cursor-pointer">❄️ Tundra</button>
+          </div>
+
+          <!-- Grid Utama Lab Maya: Kiri Kontrol & Visualisasi (7 Kolom), Kanan Output Analisis (5 Kolom) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri: Kanvas SVG Dinamis + 3 Slider -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-4">
+              <!-- Visualisasi Lanskap Bioma SVG Real-Time -->
+              <div class="rounded-2xl overflow-hidden border-2 border-moss-300 relative" style="height: 235px;">
+                <svg id="biome-svg" viewBox="0 0 600 240" class="w-full h-full">
+                  <rect id="b-sky" x="0" y="0" width="600" height="165" fill="#bae6fd" />
+                  <g id="b-weather"></g>
+                  <path id="b-hill" d="M0 155 Q160 115 320 150 T600 142 L600 240 L0 240 Z" fill="#65a30d" opacity="0.65" />
+                  <path id="b-ground" d="M0 172 Q180 152 360 170 T600 165 L600 240 L0 240 Z" fill="#84cc16" />
+                  <g id="b-flora"></g>
+                  <g id="b-fauna"></g>
+                  <!-- Badge Data Live di Pojok Kiri Atas -->
+                  <g transform="translate(14, 14)">
+                    <rect x="0" y="0" width="248" height="36" rx="10" fill="rgba(26,46,5,0.84)" />
+                    <text x="14" y="23" font-size="15" font-weight="800" fill="#fef08a" id="svg-biome-label">🌴 Hutan Hujan Tropis</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 3 Kontrol Slider Parameter Iklim -->
+              <div class="space-y-3.5 bg-moss-50 p-4 rounded-2xl border-2 border-moss-200">
+                <!-- Slider 1: Suhu -->
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>🌡️ Suhu Rata-Rata Udara</span>
+                    <span id="val-temp" class="px-3 py-0.5 rounded-full bg-moss-700 text-white">25°C</span>
+                  </div>
+                  <input type="range" id="sl-temp" min="-15" max="38" value="25" oninput="updateLab()"
+                    class="lab-slider w-full" style="background: linear-gradient(90deg, #38bdf8 0%, #84cc16 55%, #ef4444 100%);" />
+                </div>
+
+                <!-- Slider 2: Curah Hujan -->
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>🌧️ Curah Hujan Tahunan</span>
+                    <span id="val-rain" class="px-3 py-0.5 rounded-full bg-moss-700 text-white">2.000 mm/thn</span>
+                  </div>
+                  <input type="range" id="sl-rain" min="50" max="2500" step="50" value="2000" oninput="updateLab()"
+                    class="lab-slider w-full" style="background: linear-gradient(90deg, #f59e0b 0%, #84cc16 45%, #0284c7 100%);" />
+                </div>
+
+                <!-- Slider 3: Zona Lintang -->
+                <div>
+                  <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+                    <span>🧭 Zona Lintang Geografis</span>
+                    <span id="val-lat" class="px-3 py-0.5 rounded-full bg-moss-700 text-white">5° LU/LS (Tropis)</span>
+                  </div>
+                  <input type="range" id="sl-lat" min="0" max="85" value="5" oninput="updateLab()"
+                    class="lab-slider w-full" style="background: linear-gradient(90deg, #16a34a 0%, #eab308 45%, #0ea5e9 100%);" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Hasil Analisis Lab Real-Time -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-[14px] font-extrabold uppercase tracking-wider text-moss-700">📊 Hasil Identifikasi Lab</span>
+                  <span id="out-zone" class="px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-800 text-[14px] font-extrabold">Zona Tropis</span>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-moss-900 text-white">
+                  <div id="out-icon" class="text-4xl">🌴</div>
+                  <div>
+                    <div class="text-[13px] font-bold text-olivegold-300 uppercase">Bioma Terbentuk</div>
+                    <h3 id="out-name" class="text-[24px] font-extrabold leading-tight">Hutan Hujan Tropis</h3>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-[16px] text-moss-950">
+                  <div class="p-3.5 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800 mb-0.5">🌿 Vegetasi Dominan:</div>
+                    <div id="out-flora" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-800 mb-0.5">🐾 Fauna Khas:</div>
+                    <div id="out-fauna" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800 mb-0.5">🔎 Catatan Ekologis &amp; Persebaran:</div>
+                    <div id="out-note" class="leading-snug">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 3 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Lintang (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran pernyataan tentang bioma dunia! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Cocokkan jenis bioma di kiri dengan ciri vegetasi/iklimnya di kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Urutan Zona Lintang:</strong> Urutkan 4 bioma berikut dari wilayah <em>Ekuator (0° / paling panas)</em> menuju <em>Kutub Utara (90° LU / paling dingin)</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 3</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia — Subbab B.1 Persebaran Sistem Bioma (Halaman 83–90) — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.
+              </div>
+
+              <!-- Daftar Link Sumber Referensi Gambar Bioma -->
+              <div class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-[15px] text-moss-950 space-y-2">
+                <div class="text-[17px] font-extrabold text-moss-900">🖼️ Referensi Sumber Gambar Bioma (Wikimedia Commons):</div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 list-disc pl-5">
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Konza1.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Padang Rumput Prairie (Konza Prairie)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Steppe_of_western_Kazakhstan_in_the_early_spring.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Padang Rumput Stepa (Kazakhstan)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Bioma Savana (Bekol Baluran)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Bioma Gurun (Saguaro National Park)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Tundra_in_Siberia.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Bioma Tundra (Siberia)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Hutan Hujan Tropis (Borneo)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_deciduous_forest_in_autumn.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Hutan Gugur (Acadia National Park)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Taiga_Landscape_in_Canada.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Bioma Taiga (Kanada)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX: PERBESAR FOTO BIOMA DUNIA
+    ========================================================== -->
+    <div id="image-lightbox" onclick="closeLightbox()"
+      class="hidden absolute inset-0 z-50 bg-moss-950/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-up">
+      <div onclick="event.stopPropagation()"
+        class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-olivegold-400 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-moss-900 text-white">
+          <div>
+            <div id="lb-category" class="text-[13px] font-extrabold uppercase tracking-wider text-olivegold-300">Bioma Dunia</div>
+            <h3 id="lb-title" class="text-[24px] font-extrabold leading-tight">Judul Bioma</h3>
+          </div>
+          <button onclick="closeLightbox()"
+            class="px-5 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[16px] font-extrabold shadow transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div class="bg-moss-950 flex items-center justify-center" style="max-height: 58vh;">
+          <img id="lb-img" src="" alt="Foto Bioma" class="w-full h-full max-h-[58vh] object-contain" />
+        </div>
+        <div class="p-5 bg-moss-50 border-t-2 border-moss-200">
+          <p id="lb-desc" class="text-[18px] text-moss-950 leading-relaxed"></p>
+          <div id="lb-source" class="text-[14px] text-moss-700 font-semibold mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, LAB MAYA BIOMA, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Bioma', desc: 'Komunitas ekosistem berskala luas di permukaan bumi yang diklasifikasikan berdasarkan vegetasi dominannya, dipengaruhi oleh iklim (suhu & curah hujan), tanah, dan geologi.' },
+      { key: 'Kanopi, Liana & Epifit', desc: 'Ciri khas Hutan Hujan Tropis: kanopi adalah tudung daun pohon setinggi 20–40 m; liana adalah tumbuhan merambat (rotan); epifit adalah tumbuhan menempel di pohon lain (anggrek).' },
+      { key: 'Amplitudo Harian', desc: 'Perbedaan suhu antara siang dan malam hari. Di bioma gurun amplitudo harian sangat tinggi: siang hari >40°C amat panas, sedangkan malam hari amat dingin.' },
+      { key: 'Konifer (Taiga)', desc: 'Kelompok pohon berdaun jarum yang mendominasi bioma Taiga secara homogen, seperti spruce (picea), alder (alnus), birch (betula), dan juniper (juniperus).' },
+      { key: 'Sphagnum & Lichenes', desc: 'Lumut gambut (sphagnum) dan lumut kerak (lichenes) yang menjadi vegetasi utama di bioma Tundra yang dingin bersalju tanpa pohon tinggi.' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI SUB-TAB & LIGHTBOX BIOMA */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    const biomeGallery = {
+      prairie: {
+        title: 'Padang Rumput Prairie',
+        category: '🌾 Bioma Padang Rumput',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Konza1.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Padang+Rumput+Prairie',
+        desc: 'Terdapat di daerah dengan curah hujan berimbang dengan musim panas. Rumput di prairie lebih tinggi dibandingkan rumput tundra (seperti bluestem dan indian grasses hingga 3 meter di Amerika Utara).',
+        source: 'Wikimedia Commons (Konza Prairie)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Konza1.jpg'
+      },
+      stepa: {
+        title: 'Padang Rumput Stepa',
+        category: '🌾 Bioma Padang Rumput',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Steppe_of_western_Kazakhstan_in_the_early_spring.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/65a30d/fefce8?text=Padang+Rumput+Stepa',
+        desc: 'Umumnya terdiri atas rumput pendek yang diselingi semak belukar dan mampu bertahan hidup pada kelembapan udara rendah.',
+        source: 'Wikimedia Commons (Steppe of Western Kazakhstan)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Steppe_of_western_Kazakhstan_in_the_early_spring.jpg'
+      },
+      savana: {
+        title: 'Bioma Savana (Sabana)',
+        category: '🌾 Bioma Padang Rumput',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Savana_Bekol_Baluran.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/a16207/fefce8?text=Bioma+Savana',
+        desc: 'Tercipta dari kondisi tanah tidak basah dan kering saat kemarau. Vegetasi dominannya adalah hamparan rumput dan akasia yang diselingi pepohonan tinggi.',
+        source: 'Wikimedia Commons (Savana Bekol Baluran)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Savana_Bekol_Baluran.jpg'
+      },
+      gurun: {
+        title: 'Bioma Gurun',
+        category: '🌵 Bioma Ekstrem Kering',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Saguaro_National_Park_Saguaro_Sunset_9924.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/ca8a04/fefce8?text=Bioma+Gurun',
+        desc: 'Curah hujan ≤250 mm/tahun, suhu siang >40°C, amplitudo suhu harian sangat tinggi. Tumbuhan berdaun duri, berakar panjang, dan menyimpan air di jaringan spon.',
+        source: 'Wikimedia Commons (Saguaro National Park, NPS)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Saguaro_National_Park_Saguaro_Sunset_9924.jpg'
+      },
+      tundra: {
+        title: 'Bioma Tundra',
+        category: '❄️ Bioma Ekstrem Kutub Utara',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tundra_in_Siberia.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/0369a1/f0f9ff?text=Bioma+Tundra',
+        desc: 'Terdapat di belahan bumi utara sekitar Kutub Utara. Tanpa pohon tinggi, didominasi semak pendek, lumut gambut (sphagnum), dan lumut kerak (lichenes).',
+        source: 'Wikimedia Commons (Tundra in Siberia)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tundra_in_Siberia.jpg'
+      },
+      tropis: {
+        title: 'Bioma Hutan Hujan Tropis',
+        category: '🌴 Bioma Hutan',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/BorneoRainforest_DSC_9267.JPG?width=800',
+        fallback: 'https://placehold.co/800x500/3f6212/fefce8?text=Hutan+Hujan+Tropis',
+        desc: 'Suhu rata-rata 25°C dengan curah hujan & kelembapan tinggi sepanjang tahun. Pohon tinggi 20–40 m membentuk kanopi gelap, kaya liana (rotan) dan epifit (anggrek).',
+        source: 'Wikimedia Commons (Borneo Tropical Rainforest)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:BorneoRainforest_DSC_9267.JPG'
+      },
+      gugur: {
+        title: 'Bioma Hutan Gugur',
+        category: '🍁 Bioma Hutan 4 Musim',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Acadia_National_Park,_deciduous_forest_in_autumn.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/c2410c/fff7ed?text=Hutan+Gugur',
+        desc: 'Beriklim sedang (curah hujan 750–1.000 mm/thn) dengan 4 musim: semi, panas, gugur, dan dingin. Pohon menggugurkan daun dan berhenti tumbuh saat gugur hingga semi.',
+        source: 'Wikimedia Commons (Acadia National Park Deciduous Forest)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Acadia_National_Park,_deciduous_forest_in_autumn.jpg'
+      },
+      taiga: {
+        title: 'Bioma Taiga (Hutan Konifer)',
+        category: '🌲 Bioma Hutan Daun Jarum',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Taiga_Landscape_in_Canada.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/115e59/f0fdfa?text=Bioma+Taiga',
+        desc: 'Hutan homogen berdaun jarum (konifer: spruce, alder, birch, juniper) di Siberia Utara, Rusia, dan Kanada dengan masa tumbuh musim panas 3–6 bulan.',
+        source: 'Wikimedia Commons (Taiga Landscape in Canada)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Taiga_Landscape_in_Canada.jpg'
+      }
+    };
+
+    function openLightbox(key) {
+      SoundFX.click();
+      const data = biomeGallery[key];
+      const imgEl = document.getElementById('lb-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = data.fallback; };
+      imgEl.src = data.img;
+      document.getElementById('lb-category').textContent = data.category;
+      document.getElementById('lb-title').textContent = data.title;
+      document.getElementById('lb-desc').textContent = data.desc;
+      document.getElementById('lb-source').innerHTML = `🔗 Sumber Foto: <a href="${data.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-moss-800 hover:text-moss-950 font-bold">${data.source}</a>`;
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      SoundFX.click();
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    /* 5. LAB MAYA SIMULATOR BIOMA DUNIA */
+    const biomeProfiles = {
+      tundra: {
+        id: 'tundra', icon: '❄️', name: 'Bioma Tundra', zone: 'Zona Kutub (Arktik)',
+        flora: 'Tidak ada pohon tinggi; didominasi semak pendek, lumut gambut (sphagnum), dan lumut kerak (lichenes).',
+        fauna: 'Beruang kutub, rusa kutub, kelinci kutub, walrus, anjing laut (berbulu tebal & berubah putih di musim dingin).',
+        note: 'Hanya di belahan bumi utara; musim dingin panjang & gelap. Jumlah spesies paling sedikit (lebih sedikit dari gurun).',
+        sky: '#cbd5e1', hill: '#e2e8f0', ground: '#f8fafc'
+      },
+      taiga: {
+        id: 'taiga', icon: '🌲', name: 'Bioma Taiga', zone: 'Sub-Arktik / Lintang Tinggi',
+        flora: 'Hutan homogen berdaun jarum (konifer): pinus, spruce (picea), alder (alnus), birch (betula), juniper.',
+        fauna: 'Rusa besar (moose), beruang, serigala, dan mamalia hutan dingin.',
+        note: 'Tersebar di Siberia Utara, Rusia, dan Kanada Tengah–Utara. Masa pertumbuhan musim panas 3–6 bulan.',
+        sky: '#93c5fd', hill: '#115e59', ground: '#1e3a34'
+      },
+      gugur: {
+        id: 'gugur', icon: '🍁', name: 'Bioma Hutan Gugur', zone: 'Iklim Sedang (4 Musim)',
+        flora: 'Pohon berdaun lebar yang menggugurkan daun saat gugur hingga semi; tumbuhan semusim menyisakan biji di musim dingin.',
+        fauna: 'Rusa, tupai, rubah, burung migrasi, dan beruang.',
+        note: 'Curah hujan 750–1.000 mm/tahun dengan 4 musim (semi, panas, gugur, dingin).',
+        sky: '#fed7aa', hill: '#c2410c', ground: '#b45309'
+      },
+      gurun: {
+        id: 'gurun', icon: '🌵', name: 'Bioma Gurun', zone: 'Zona Kering (Arid)',
+        flora: 'Kaktus & semak berduri, berakar panjang, menyimpan air pada jaringan spon, cepat berbunga setelah hujan.',
+        fauna: 'Unta, kadal gurun, ular, kalajengking, dan hewan nokturnal tahan panas.',
+        note: 'Curah hujan ≤250 mm/tahun, suhu siang >40°C, amplitudo suhu harian (siang-malam) sangat tinggi.',
+        sky: '#fde68a', hill: '#d97706', ground: '#f59e0b'
+      },
+      rumput: {
+        id: 'rumput', icon: '🌾', name: 'Bioma Padang Rumput (Prairie/Stepa/Savana)', zone: 'Tropika – Subtropika',
+        flora: 'Rumput tinggi (bluestem, indian grasses), rumput pendek (Buffalo Grasses), semak belukar, dan akasia (savana).',
+        fauna: 'Bison, zebra, jerapah, singa, kijang, dan herbivora padang rumput.',
+        note: 'Curah hujan 250–500 mm/tahun (tidak teratur) dengan porositas tanah rendah sehingga didominasi rumput.',
+        sky: '#bae6fd', hill: '#a3e635', ground: '#ca8a04'
+      },
+      tropis: {
+        id: 'tropis', icon: '🌴', name: 'Bioma Hutan Hujan Tropis', zone: 'Zona Ekuator / Tropis Basah',
+        flora: 'Pohon tinggi 20–40 m membentuk kanopi (dasar hutan gelap), liana (rotan), dan epifit (anggrek).',
+        fauna: 'Orangutan, harimau, burung cendrawasih, kera, dan ribuan jenis serangga.',
+        note: 'Kelembapan tinggi, suhu rata-rata 25°C, cukup air sepanjang tahun dengan keanekaragaman spesies tertinggi.',
+        sky: '#7dd3fc', hill: '#3f6212', ground: '#4d7c0f'
+      }
+    };
+
+    let currentDetectedBiome = 'tropis';
+
+    function classifyBiome(temp, rain, lat) {
+      if (temp <= -2 || lat >= 68) return 'tundra';
+      if (temp <= 7 || (lat >= 53 && rain >= 300)) return 'taiga';
+      if (rain <= 250) return 'gurun';
+      if (temp >= 18 && rain >= 1200 && lat <= 25) return 'tropis';
+      if (rain >= 750 && rain <= 1500 && temp >= 7 && temp <= 21 && lat >= 28 && lat <= 55) return 'gugur';
+      if (rain < 750) return 'rumput';
+      if (lat > 28) return 'gugur';
+      return 'tropis';
+    }
+
+    function drawBiomeSVG(bId, temp, rain) {
+      const p = biomeProfiles[bId];
+      document.getElementById('b-sky').setAttribute('fill', p.sky);
+      document.getElementById('b-hill').setAttribute('fill', p.hill);
+      document.getElementById('b-ground').setAttribute('fill', p.ground);
+      document.getElementById('svg-biome-label').textContent = `${p.icon} ${p.name.split(' (')[0]}`;
+
+      // Weather Layer
+      const w = document.getElementById('b-weather');
+      w.innerHTML = '';
+      if (bId === 'gurun') {
+        w.innerHTML = `<circle cx="515" cy="48" r="30" fill="#f97316" /><circle cx="515" cy="48" r="22" fill="#fde047" />`;
+      } else if (bId === 'tundra' || bId === 'taiga') {
+        w.innerHTML = `<circle cx="520" cy="45" r="20" fill="#f8fafc" opacity="0.85" />`;
+        for (let i = 0; i < 16; i++) {
+          const cx = 40 + (i * 35) % 540;
+          const cy = 25 + (i * 29) % 120;
+          w.innerHTML += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#ffffff" opacity="0.9" />`;
+        }
+      } else if (bId === 'tropis' || rain >= 1100) {
+        w.innerHTML = `<g fill="#ffffff" opacity="0.9"><ellipse cx="380" cy="42" rx="44" ry="16"/><ellipse cx="420" cy="40" rx="36" ry="18"/><ellipse cx="510" cy="46" rx="40" ry="15"/></g>`;
+        for (let i = 0; i < 12; i++) {
+          const rx = 345 + i * 18;
+          const ry = 65 + (i % 3) * 24;
+          w.innerHTML += `<line x1="${rx}" y1="${ry}" x2="${rx - 5}" y2="${ry + 16}" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />`;
+        }
+      } else {
+        w.innerHTML = `<circle cx="520" cy="44" r="24" fill="#fde047" /><ellipse cx="380" cy="46" rx="40" ry="14" fill="#ffffff" opacity="0.85" />`;
+      }
+
+      // Flora & Fauna Layer
+      const flora = document.getElementById('b-flora');
+      const fauna = document.getElementById('b-fauna');
+      flora.innerHTML = '';
+      fauna.innerHTML = '';
+
+      if (bId === 'tropis') {
+        [75, 165, 270, 380, 485].forEach((x, idx) => {
+          const h = idx % 2 === 0 ? 78 : 64;
+          flora.innerHTML += `
+            <rect x="${x - 7}" y="${182 - h}" width="14" height="${h}" fill="#713f12" rx="3" />
+            <circle cx="${x}" cy="${174 - h}" r="34" fill="#166534" />
+            <circle cx="${x - 20}" cy="${184 - h}" r="22" fill="#3f6212" />
+            <circle cx="${x + 20}" cy="${184 - h}" r="22" fill="#4d7c0f" />
+            <path d="M${x - 10} ${188 - h} Q${x + 12} ${202 - h} ${x + 4} ${178}" fill="none" stroke="#a3e635" stroke-width="3" />
+          `;
+        });
+        fauna.innerHTML = `<text x="110" y="218" font-size="30">🦧</text><text x="295" y="220" font-size="30">🐅</text><text x="430" y="135" font-size="26">🦜</text>`;
+      } else if (bId === 'rumput') {
+        [95, 455].forEach(x => {
+          flora.innerHTML += `
+            <rect x="${x - 5}" y="128" width="10" height="58" fill="#78350f" />
+            <ellipse cx="${x}" cy="126" rx="44" ry="14" fill="#4d7c0f" />
+          `;
+        });
+        for (let x = 30; x <= 570; x += 26) {
+          flora.innerHTML += `<path d="M${x} 206 L${x - 5} 184 M${x} 206 L${x + 4} 180" stroke="#65a30d" stroke-width="3" stroke-linecap="round" />`;
+        }
+        fauna.innerHTML = `<text x="165" y="214" font-size="32">🦓</text><text x="275" y="206" font-size="34">🦒</text><text x="380" y="218" font-size="30">🦁</text>`;
+      } else if (bId === 'gurun') {
+        [105, 290, 480].forEach(x => {
+          flora.innerHTML += `
+            <rect x="${x - 8}" y="126" width="16" height="68" rx="8" fill="#15803d" />
+            <path d="M${x - 8} 162 L${x - 24} 162 L${x - 24} 142" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M${x + 8} 152 L${x + 24} 152 L${x + 24} 134" fill="none" stroke="#15803d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          `;
+        });
+        fauna.innerHTML = `<text x="180" y="216" font-size="34">🐪</text><text x="375" y="220" font-size="26">🦎</text><text x="425" y="222" font-size="24">🦂</text>`;
+      } else if (bId === 'gugur') {
+        const colors = ['#ea580c', '#d97706', '#dc2626', '#ca8a04', '#b45309'];
+        [85, 195, 315, 430, 520].forEach((x, i) => {
+          flora.innerHTML += `
+            <rect x="${x - 6}" y="124" width="12" height="64" fill="#78350f" rx="2" />
+            <circle cx="${x}" cy="118" r="30" fill="${colors[i]}" />
+            <circle cx="${x + 15}" cy="128" r="20" fill="#f59e0b" />
+          `;
+        });
+        fauna.innerHTML = `<text x="140" y="218" font-size="30">🦌</text><text x="260" y="220" font-size="28">🦊</text><text x="385" y="220" font-size="26">🐿️</text>`;
+      } else if (bId === 'taiga') {
+        [65, 145, 235, 330, 420, 510].forEach((x, i) => {
+          const yTop = i % 2 === 0 ? 88 : 102;
+          flora.innerHTML += `
+            <rect x="${x - 5}" y="162" width="10" height="30" fill="#57534e" />
+            <polygon points="${x},${yTop} ${x - 28},166 ${x + 28},166" fill="#0f766e" />
+            <polygon points="${x},${yTop} ${x - 16},${yTop + 26} ${x + 16},${yTop + 26}" fill="#e2e8f0" opacity="0.85" />
+          `;
+        });
+        fauna.innerHTML = `<text x="175" y="218" font-size="32">🦌</text><text x="365" y="218" font-size="30">🐺</text>`;
+      } else {
+        // Tundra: lumut & salju tanpa pohon tinggi
+        for (let x = 55; x <= 540; x += 75) {
+          flora.innerHTML += `<ellipse cx="${x}" cy="196" rx="26" ry="8" fill="#84cc16" opacity="0.7" /><ellipse cx="${x + 16}" cy="202" rx="18" ry="6" fill="#65a30d" opacity="0.75" />`;
+        }
+        fauna.innerHTML = `<text x="135" y="214" font-size="34">🐻‍❄️</text><text x="295" y="214" font-size="32">🦌</text><text x="455" y="216" font-size="30">🦭</text>`;
+      }
+    }
+
+    function updateLab() {
+      const temp = parseInt(document.getElementById('sl-temp').value, 10);
+      const rain = parseInt(document.getElementById('sl-rain').value, 10);
+      const lat = parseInt(document.getElementById('sl-lat').value, 10);
+
+      document.getElementById('val-temp').textContent = `${temp}°C`;
+      document.getElementById('val-rain').textContent = `${rain.toLocaleString('id-ID')} mm/thn`;
+
+      let latDesc = 'Tropis';
+      if (lat >= 66) latDesc = 'Kutub / Arktik';
+      else if (lat >= 50) latDesc = 'Sub-Arktik';
+      else if (lat >= 23) latDesc = 'Sedang / Subtropis';
+      document.getElementById('val-lat').textContent = `${lat}° LU/LS (${latDesc})`;
+
+      const bId = classifyBiome(temp, rain, lat);
+      currentDetectedBiome = bId;
+      const p = biomeProfiles[bId];
+
+      document.getElementById('out-icon').textContent = p.icon;
+      document.getElementById('out-name').textContent = p.name;
+      document.getElementById('out-zone').textContent = p.zone;
+      document.getElementById('out-flora').textContent = p.flora;
+      document.getElementById('out-fauna').textContent = p.fauna;
+      document.getElementById('out-note').textContent = p.note;
+
+      drawBiomeSVG(bId, temp, rain);
+    }
+
+    function applyPreset(bId) {
+      SoundFX.click();
+      const presets = {
+        tropis: { t: 25, r: 2100, l: 5 },
+        rumput: { t: 24, r: 400, l: 18 },
+        gurun: { t: 34, r: 150, l: 24 },
+        gugur: { t: 14, r: 900, l: 42 },
+        taiga: { t: 2, r: 500, l: 60 },
+        tundra: { t: -10, r: 200, l: 78 }
+      };
+      const pr = presets[bId];
+      document.getElementById('sl-temp').value = pr.t;
+      document.getElementById('sl-rain').value = pr.r;
+      document.getElementById('sl-lat').value = pr.l;
+      updateLab();
+    }
+
+    // Mode Tantangan Lab (6 Misi Eksperimen)
+    const labChallenges = [
+      { target: 'gurun', text: 'Bentuk Bioma Gurun (curah hujan ≤250 mm/thn & suhu panas)!' },
+      { target: 'tropis', text: 'Bentuk Bioma Hutan Hujan Tropis (dekat ekuator, suhu ~25°C, curah hujan tinggi)!' },
+      { target: 'tundra', text: 'Bentuk Bioma Tundra di sekitar Kutub Utara (suhu sangat dingin & lintang tinggi)!' },
+      { target: 'gugur', text: 'Bentuk Bioma Hutan Gugur beriklim sedang (4 musim, curah hujan 750–1.000 mm/thn)!' },
+      { target: 'taiga', text: 'Bentuk Bioma Taiga (hutan konifer homogen di lintang sub-arktik yang dingin)!' },
+      { target: 'rumput', text: 'Bentuk Bioma Padang Rumput (tropika–subtropika, curah hujan 250–500 mm/thn)!' }
+    ];
+    let chalIdx = 0;
+    let chalSolved = 0;
+
+    function setLabMode(mode) {
+      SoundFX.click();
+      const btnExp = document.getElementById('btn-mode-explore');
+      const btnChal = document.getElementById('btn-mode-challenge');
+      const chalBar = document.getElementById('lab-challenge-bar');
+      const presetsBar = document.getElementById('lab-presets');
+
+      if (mode === 'challenge') {
+        btnChal.className = 'px-5 py-2.5 rounded-2xl bg-olivegold-500 text-moss-950 text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        chalBar.classList.remove('hidden');
+        presetsBar.classList.add('hidden');
+        renderChallengePrompt();
+      } else {
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnChal.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        chalBar.classList.add('hidden');
+        presetsBar.classList.remove('hidden');
+      }
+    }
+
+    function renderChallengePrompt() {
+      if (chalIdx >= labChallenges.length) {
+        document.getElementById('chal-step').textContent = '🎉 Semua Misi Lab Selesai!';
+        document.getElementById('chal-prompt').textContent = 'Luar biasa! Kamu berhasil mensimulasikan ke-6 bioma utama dunia.';
+        document.getElementById('chal-status').textContent = '🏆 6/6 Tuntas';
+        return;
+      }
+      document.getElementById('chal-step').textContent = `Misi Eksperimen ${chalIdx + 1} dari ${labChallenges.length}`;
+      document.getElementById('chal-prompt').textContent = labChallenges[chalIdx].text;
+      document.getElementById('chal-status').textContent = '';
+    }
+
+    function verifyChallenge() {
+      if (chalIdx >= labChallenges.length) return;
+      const target = labChallenges[chalIdx].target;
+      const st = document.getElementById('chal-status');
+      if (currentDetectedBiome === target) {
+        chalSolved++;
+        document.getElementById('lab-challenge-score').textContent = chalSolved;
+        chalIdx++;
+        if (chalIdx === labChallenges.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        st.textContent = '✅ Tepat!';
+        st.className = 'text-[16px] font-extrabold text-emerald-700';
+        setTimeout(renderChallengePrompt, 700);
+      } else {
+        SoundFX.wrong();
+        st.textContent = '❌ Belum sesuai target, coba ubah slider!';
+        st.className = 'text-[16px] font-extrabold text-red-700';
+      }
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 3 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Tiga parameter utama yang digunakan untuk mengklasifikasikan zona vegetatif atau bioma di permukaan bumi adalah...',
+        opts: [
+          'A. Kondisi iklim (suhu & curah hujan), tanah, dan kondisi geologi',
+          'B. Jumlah penduduk, jenis pekerjaan, dan luas wilayah',
+          'C. Kecepatan angin, pasang surut laut, dan polusi udara',
+          'D. Jenis satwa karnivora, luas danau, dan panjang sungai',
+          'E. Ketinggian gedung, kepadatan jalan, dan curah hujan'
+        ],
+        ans: 0
+      },
+      {
+        q: 'Hutan hujan tropis memiliki pohon utama setinggi 20–40 meter yang membentuk kanopi sehingga dasar hutan gelap. Dua jenis tumbuhan khas yang hidup di hutan ini adalah...',
+        opts: [
+          'A. Kaktus dan semak berduri',
+          'B. Lumut gambut (sphagnum) dan lumut kerak (lichenes)',
+          'C. Liana (seperti rotan) dan epifit (seperti anggrek)',
+          'D. Pohon pinus (spruce) dan juniper berdaun jarum',
+          'E. Rumput bluestem dan pohon akasia'
+        ],
+        ans: 2
+      },
+      {
+        q: 'Bioma yang hanya terdiri atas satu spesies pohon (homogen) berdaun seperti jarum (konifer seperti spruce, alder, birch, dan juniper) serta banyak dijumpai di Siberia Utara dan Kanada adalah...',
+        opts: ['A. Savana', 'B. Hutan Gugur', 'C. Tundra', 'D. Taiga', 'E. Prairie'],
+        ans: 3
+      },
+      {
+        q: 'Karakteristik adaptasi flora di bioma gurun (curah hujan ≤250 mm/tahun dengan amplitudo suhu harian sangat tinggi) adalah...',
+        opts: [
+          'A. Berdaun lebar untuk mempercepat penguapan',
+          'B. Berdaun kecil seperti duri, berakar panjang, dan menyimpan air pada jaringan spon',
+          'C. Menggugurkan daun pada musim gugur hingga musim semi',
+          'D. Membentuk tudung kanopi setinggi 40 meter',
+          'E. Hanya berupa lumut kerak yang tumbuh di atas salju'
+        ],
+        ans: 1
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Jumlah spesies makhluk hidup yang menetap di daerah bioma Tundra sangat sedikit, bahkan lebih sedikit dibandingkan dengan jumlah spesies yang hidup di bioma Gurun.',
+        ans: true
+      },
+      {
+        q: 'Bioma Hutan Gugur terdapat di wilayah beriklim sedang dengan curah hujan 750–1.000 mm/tahun dan mengalami empat musim (semi, panas, gugur, dan dingin).',
+        ans: true
+      },
+      {
+        q: 'Savana (sabana) merupakan wilayah hutan berdaun jarum yang selalu tertutup salju sepanjang tahun di kawasan Kutub Utara.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Savana (Sabana)', right: 'Didominasi rumput & akasia diselingi pohon tinggi saat kemarau kering' },
+      { id: 'm2', left: 'Tundra', right: 'Tanpa pohon tinggi; ditumbuhi lumut gambut (sphagnum) & lumut kerak' },
+      { id: 'm3', left: 'Taiga', right: 'Hutan pinus/konifer homogen berdaun jarum di Siberia & Kanada' },
+      { id: 'm4', left: 'Hutan Hujan Tropis', right: 'Suhu rata-rata 25°C, berkanopi tinggi 20–40 m, kaya rotan & anggrek' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu bioma di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN URUTAN BIOMA DARI EKUATOR (0°) KE KUTUB UTARA (90° LU)
+    const correctOrder = [
+      { id: 1, text: '🌴 Hutan Hujan Tropis (Zona Ekuator / 0°–23° LU)' },
+      { id: 2, text: '🍁 Hutan Gugur (Zona Iklim Sedang / 30°–50° LU)' },
+      { id: 3, text: '🌲 Bioma Taiga (Zona Sub-Arktik / 50°–65° LU)' },
+      { id: 4, text: '❄️ Bioma Tundra (Zona Kutub Utara / >66° LU)' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan bioma dari ekuator ke kutub tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 bioma berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo ulangi eksplorasi di Lab Maya Bioma dan pelajari kembali materinya!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu menguasai persebaran sistem bioma dunia dengan sangat baik.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan ketelitianmu dalam memahami karakteristik bioma.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali bagian yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      updateLab();
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>

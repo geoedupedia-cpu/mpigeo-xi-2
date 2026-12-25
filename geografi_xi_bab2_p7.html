@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 7 — Manfaat Hayati &amp; Kawasan Bioregional</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulsePin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes driftCloud {
+      0% { transform: translateX(-25px); }
+      50% { transform: translateX(35px); }
+      100% { transform: translateX(-25px); }
+    }
+    @keyframes driftCloudSlow {
+      0% { transform: translateX(20px); }
+      50% { transform: translateX(-30px); }
+      100% { transform: translateX(20px); }
+    }
+    @keyframes flowRiver {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes waveShift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(10px); }
+    }
+    @keyframes boatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    @keyframes birdFly {
+      0% { transform: translate(0px, 0px); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { transform: translate(190px, -18px); opacity: 0; }
+    }
+    @keyframes pinHalo {
+      0% { r: 19; opacity: 0.9; }
+      100% { r: 30; opacity: 0; }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .cloud-drift { animation: driftCloud 22s ease-in-out infinite; }
+    .cloud-drift-slow { animation: driftCloudSlow 28s ease-in-out infinite; }
+    .river-flow { animation: flowRiver 2.2s linear infinite; }
+    .wave-shift { animation: waveShift 4s ease-in-out infinite; }
+    .boat-bob { animation: boatBob 3.4s ease-in-out infinite; transform-origin: center; }
+    .bird-fly { animation: birdFly 14s linear infinite; }
+    .pin-halo-anim { animation: pinHalo 1.6s ease-out infinite; }
+
+    /* Interaksi Hotspot Lanskap Bioregional */
+    .bio-pin {
+      cursor: pointer;
+      transition: filter 0.2s ease;
+    }
+    .bio-pin:hover circle.pin-bg {
+      filter: brightness(1.18);
+    }
+    .bio-pin.pin-active circle.pin-ring {
+      stroke: #fef08a;
+      stroke-width: 4;
+      opacity: 1;
+    }
+
+    /* Tipografi Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Media Interaktif Bioregional • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 7: Manfaat Hayati &amp; Pengelolaan Bioregional
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Analisis nilai ekonomi, kesehatan, sosial, dan ekologis biodiversitas Indonesia, lalu jelajahi <strong>8 Elemen Pembangunan Kawasan Bioregional</strong> dari hulu pegunungan hingga pesisir!
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Eksplorasi Bioregional</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Lanskap Bioregional (Gunung → DAS → Pertanian → Pesisir) -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="bioSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#bae6fd" />
+            </linearGradient>
+            <clipPath id="bioCircle">
+              <circle cx="160" cy="160" r="116" />
+            </clipPath>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <circle cx="160" cy="160" r="118" fill="url(#bioSky)" stroke="#fef08a" stroke-width="4" />
+          <g clip-path="url(#bioCircle)">
+            <!-- Gunung Lindung Hulu -->
+            <polygon points="36,225 110,94 184,225" fill="#3f6212" />
+            <polygon points="105,225 168,118 232,225" fill="#4d7c0f" />
+            <!-- Dataran Pertanian & Kota -->
+            <path d="M40,192 Q150,175 280,198 L280,280 L40,280 Z" fill="#84cc16" />
+            <!-- Aliran Sungai DAS ke Laut -->
+            <path d="M110,145 Q138,176 168,198 T252,235 L285,235 L285,280 L185,280 Q158,225 128,188 Z" fill="#0ea5e9" />
+            <!-- Siluet Kota & Pohon -->
+            <rect x="64" y="182" width="12" height="22" fill="#fef08a" rx="1" />
+            <rect x="80" y="174" width="14" height="30" fill="#fde047" rx="1" />
+            <circle cx="212" cy="186" r="12" fill="#166534" />
+            <circle cx="228" cy="190" r="10" fill="#3f6212" />
+            <!-- Matahari -->
+            <circle cx="225" cy="96" r="16" fill="#fef08a" />
+          </g>
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          BIOREGIONAL • P7
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🏞️
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Perencana Bioregional</h2>
+            <p class="text-[17px] text-moss-700">Lengkapi identitas siswa untuk mengeksplorasi manfaat biodiversitas dan 8 elemen kawasan bioregional.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Masuk ke Media →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🏞️
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 7</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Manfaat Flora &amp; Fauna untuk Kesejahteraan &amp; Pengelolaan Bioregional</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>💎</span> <span>Materi Manfaat</span>
+          </button>
+          <button onclick="switchMenu('bioregion')" id="nav-bioregion"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🏞️</span> <span>Papan Bioregional</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 7
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Konsep Pengelolaan Bioregional</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 7</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🌱</span> Indikator Pencapaian Pertemuan 7
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Menganalisis</strong> manfaat kekayaan keanekaragaman hayati Indonesia untuk kesejahteraan manusia pada bidang <em>ekonomi (GDP, pariwisata, pertanian), kesehatan, sosial, dan ekologis</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Mendeskripsikan</strong> strategi nasional pengelolaan berkelanjutan serta dua langkah optimalisasi biodiversitas (<em>ekowisata sains, bioprospeksi, dan iptek</em>).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Mengeksplorasi</strong> fungsi dan keterkaitan <strong>8 elemen pembangunan kawasan bioregional</strong> (dari kawasan lindung di hulu DAS hingga pesisir dan perkotaan) melalui <strong>Papan Eksplorasi Bioregional</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Karakter yang dikembangkan melalui studi pengelolaan bioregional:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🌍</span> Berwawasan Berkelanjutan
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Istilah Kunci Pertemuan 7 (Klik untuk Melihat Makna)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Bioregional</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI MANFAAT & STRATEGI PENGELOLAAN (3 SUB-TAB)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">💎 Materi: Manfaat Flora &amp; Fauna untuk Kesejahteraan</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 114–118</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('ekonomi')" id="subtab-ekonomi"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Kekayaan &amp; Nilai Ekonomi
+            </button>
+            <button onclick="switchSubTab('sehat')" id="subtab-sehat"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. Kesehatan, Sosial &amp; Ekologis
+            </button>
+            <button onclick="switchSubTab('strategi')" id="subtab-strategi"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. Strategi Nasional &amp; Optimalisasi
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: KEKAYAAN & NILAI EKONOMI -->
+          <div id="subview-ekonomi" class="subtab-view space-y-5">
+            <!-- Statistik Megabiodiversitas Indonesia -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🇮🇩 Kekayaan Biodiversitas Indonesia di Mata Dunia</h3>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 text-center">
+                  <div class="text-[24px] font-extrabold text-moss-700">Urutan ke-7</div>
+                  <div class="text-[15px] font-bold text-moss-900">&gt;25.000 Flora Berbunga &amp; 400 Kayu <em>Dipterocarp</em></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-center">
+                  <div class="text-[24px] font-extrabold text-olivegold-700">Terbanyak Dunia</div>
+                  <div class="text-[15px] font-bold text-moss-900">Kekayaan Mamalia &amp; Kupu-Kupu <em>Swallowtail</em></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 text-center">
+                  <div class="text-[24px] font-extrabold text-moss-700">1.519 Burung</div>
+                  <div class="text-[15px] font-bold text-moss-900">&gt;270 Amfibi &amp; &gt;600 Jenis Reptil</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-sky-50 border-2 border-sky-300 text-center">
+                  <div class="text-[24px] font-extrabold text-sky-800">7.000 Jenis Ikan</div>
+                  <div class="text-[15px] font-bold text-moss-900">Ikan Laut &amp; Tawar (Sumber Protein Utama)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kontribusi Ekonomi -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">💰 Kontribusi Ekonomi Sumber Daya Terbarukan (<em>Renewable</em>)</h3>
+                <span class="px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-900 text-[14px] font-extrabold">Penopang Perekonomian</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-300">
+                  <div class="text-[22px] font-extrabold text-moss-800 mb-1">±32% GDP</div>
+                  <p class="text-moss-950">Di beberapa negara berkembang, pemanfaatan keanekaragaman flora &amp; fauna menyumbang sekitar <strong>32% GDP</strong> (<em>Gross Domestic Product</em>).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300">
+                  <div class="text-[22px] font-extrabold text-olivegold-800 mb-1">2–12 Miliar USD/Thn</div>
+                  <p class="text-moss-950">Pendapatan negara dari komoditas <strong>pariwisata alam</strong>, serta perdagangan produk pertanian dunia mencapai <strong>3 triliun dolar</strong> (1989).</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-300">
+                  <div class="text-[22px] font-extrabold text-moss-800 mb-1">&gt;600 Jenis Hayati</div>
+                  <p class="text-moss-950">Dimanfaatkan masyarakat untuk kebutuhan harian: <strong>sandang, pangan, obat, energi, papan, dan peralatan</strong>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: KESEHATAN, SOSIAL & EKOLOGIS -->
+          <div id="subview-sehat" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Kesehatan -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-emerald-300 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center text-3xl">💊</div>
+              <h3 class="text-sub-pid font-extrabold text-emerald-950">1. Bidang Kesehatan</h3>
+              <ul class="space-y-2 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                <li><strong>&gt;3.000 antibiotik</strong> (seperti <strong>penisilin &amp; tetrasiklin</strong>) diperoleh dari mikroorganisme.</li>
+                <li><strong>Siklosporin</strong> (dari <strong>kapang tanah</strong>) memungkinkan revolusi transplantasi organ jantung &amp; ginjal.</li>
+                <li><strong>Christiaan Eijkman (1929)</strong>, Direktur Sekolah Dokter Jawa (kini FK UI), menemukan <strong>kulit ari beras</strong> sebagai anti beri-beri (<strong>Vitamin B1</strong>).</li>
+              </ul>
+            </div>
+
+            <!-- Sosial -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-olivegold-400 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-olivegold-100 border-2 border-olivegold-400 flex items-center justify-center text-3xl">🤝</div>
+              <h3 class="text-sub-pid font-extrabold text-moss-950">2. Fungsi Sosial &amp; Budaya</h3>
+              <ul class="space-y-2 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                <li>Menjadi <strong>penyedia lapangan pekerjaan</strong> bagi jutaan penduduk (pertanian, perikanan, kehutanan, ekowisata).</li>
+                <li>Menjadi <strong>pembentuk budaya setempat</strong> dan <strong>jati diri masyarakat</strong> lokal.</li>
+                <li>Meningkatkan kemampuan adaptasi dan memperkaya aspirasi masyarakat dalam menghadapi perubahan lingkungan.</li>
+              </ul>
+            </div>
+
+            <!-- Ekologis -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-300 shadow-sm space-y-3">
+              <div class="w-14 h-14 rounded-2xl bg-moss-100 border-2 border-moss-300 flex items-center justify-center text-3xl">🌳</div>
+              <h3 class="text-sub-pid font-extrabold text-moss-950">3. Fungsi Ekologis</h3>
+              <ul class="space-y-2 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                <li>Tumbuhan menghasilkan <strong>oksigen (O₂)</strong> dan <strong>menyaring polutan udara</strong> demi kualitas udara bersih.</li>
+                <li><strong>Mikroorganisme tanah</strong> memperbaiki struktur, kesuburan, kondisi kimiawi, dan biologis tanah.</li>
+                <li>Menjaga mutu lingkungan dasar (air, udara, dan tanah) bagi keberlangsungan hidup manusia.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: STRATEGI NASIONAL & OPTIMALISASI -->
+          <div id="subview-strategi" class="subtab-view hidden space-y-5">
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-3">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">📜 Strategi Nasional Pengelolaan Keanekaragaman Hayati</h3>
+              <p class="text-body-pid text-moss-950">
+                Pengelolaan keanekaragaman hayati secara berkelanjutan (perlindungan, pengawetan, dan pemanfaatan) berasaskan pada <strong>pemanfaatan ilmu &amp; teknologi, diversifikasi (penganekaragaman), pemanfaatan, dan keterpaduan pengelolaan</strong>. Pemerintah menyusun regulasi, menyelaraskan peran semua pihak, serta menjalin <strong>kerja sama internasional</strong>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-3xl p-6 border-2 border-olivegold-400 shadow-sm space-y-3">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-olivegold-100 text-olivegold-900 text-[14px] font-extrabold">Langkah Optimalisasi #1</div>
+                <h4 class="text-sub-pid font-extrabold text-moss-950">💼 Investasi Nasional Biodiversitas</h4>
+                <p class="text-[17px] text-moss-900 leading-relaxed">
+                  Memprioritaskan investasi nasional dalam pemanfaatan dan pengelolaan keanekaragaman hayati melalui:
+                </p>
+                <ul class="list-disc pl-5 text-[16px] text-moss-950 space-y-1.5">
+                  <li>Pengembangan <strong>ekowisata berbasis sains</strong>.</li>
+                  <li><strong>Bioprospeksi</strong> dalam upaya penemuan obat-obatan baru dan sumber energi terbarukan.</li>
+                  <li><strong>Eksplorasi laut dalam</strong> untuk potensi hayati bahari.</li>
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border-2 border-moss-300 shadow-sm space-y-3">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-moss-100 text-moss-900 text-[14px] font-extrabold">Langkah Optimalisasi #2</div>
+                <h4 class="text-sub-pid font-extrabold text-moss-950">🔬 Pengembangan Sains &amp; Teknologi</h4>
+                <p class="text-[17px] text-moss-900 leading-relaxed">
+                  Mengembangkan sains dan teknologi khusus untuk megabiodiversitas Indonesia melalui:
+                </p>
+                <ul class="list-disc pl-5 text-[16px] text-moss-950 space-y-1.5">
+                  <li>Memahami sifat-sifat dasar megabiodiversitas melalui <strong>observasi ilmiah</strong>.</li>
+                  <li>Meningkatkan <strong>partisipasi masyarakat</strong> dalam pengelolaan biodiversitas yang produktif &amp; berkelanjutan.</li>
+                  <li>Meningkatkan pemanfaatan dan nilai ekonomi dari keunggulan biodiversitas Nusantara.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: PAPAN EKSPLORASI KAWASAN BIOREGIONAL (8 ELEMEN)
+        ====================================================== -->
+        <div id="view-bioregion" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Papan + Switch Mode -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🏞️ Papan Eksplorasi: 8 Elemen Kawasan Bioregional</h2>
+              <p class="text-[16px] text-moss-800">Klik angka <strong>1–8</strong> pada lanskap terpadu (dari pegunungan hingga pesisir &amp; kota) untuk mempelajari peran tiap elemen!</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="setBioMode('explore')" id="btn-bio-explore"
+                class="px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition">
+                🧭 Mode Eksplorasi
+              </button>
+              <button onclick="setBioMode('quiz')" id="btn-bio-quiz"
+                class="px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition">
+                🎯 Misi Bioregional (<span id="bio-quiz-score">0</span>/8)
+              </button>
+            </div>
+          </div>
+
+          <!-- Bar Misi Tantangan Bioregional -->
+          <div id="bio-quiz-bar" class="hidden p-4 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-3xl">🎯</span>
+              <div>
+                <div class="text-[14px] font-extrabold uppercase text-olivegold-800" id="bq-step">Misi Bioregional 1 dari 8</div>
+                <div class="text-[18px] font-extrabold text-moss-950" id="bq-prompt">Klik elemen bioregional yang sesuai pada papan lanskap...</div>
+              </div>
+            </div>
+            <div id="bq-feedback" class="text-[17px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- Grid Utama: Lanskap SVG Interaktif (7 Kolom) + Panel Detail Elemen (5 Kolom) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri: Papan Lanskap Bioregional SVG + 8 Tombol Cepat -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-4 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <div class="rounded-2xl overflow-hidden border-2 border-moss-300 relative bg-sky-200" style="height: 315px;">
+                <svg id="bioregion-svg" viewBox="0 0 800 380" class="w-full h-full block">
+                  <defs>
+                    <!-- Langit & Cahaya Matahari Realistis -->
+                    <linearGradient id="landSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0284c7" />
+                      <stop offset="48%" stop-color="#7dd3fc" />
+                      <stop offset="88%" stop-color="#e0f2fe" />
+                      <stop offset="100%" stop-color="#fef9c3" />
+                    </linearGradient>
+                    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+                      <stop offset="45%" stop-color="#fde047" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+                    </radialGradient>
+                    <!-- Gradasi Pegunungan & Dataran -->
+                    <linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#475569" />
+                      <stop offset="100%" stop-color="#94a3b8" />
+                    </linearGradient>
+                    <linearGradient id="mtnMain" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#14532d" />
+                      <stop offset="55%" stop-color="#2d4a0c" />
+                      <stop offset="100%" stop-color="#3f6212" />
+                    </linearGradient>
+                    <linearGradient id="mtnLit" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3f6212" />
+                      <stop offset="100%" stop-color="#65a30d" />
+                    </linearGradient>
+                    <linearGradient id="valleyGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#84cc16" />
+                      <stop offset="55%" stop-color="#65a30d" />
+                      <stop offset="100%" stop-color="#4d7c0f" />
+                    </linearGradient>
+                    <linearGradient id="pastureGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#bef264" />
+                      <stop offset="100%" stop-color="#84cc16" />
+                    </linearGradient>
+                    <linearGradient id="rehabSoil" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#b45309" />
+                      <stop offset="100%" stop-color="#78350f" />
+                    </linearGradient>
+                    <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0.4">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="55%" stop-color="#0ea5e9" />
+                      <stop offset="100%" stop-color="#0284c7" />
+                    </linearGradient>
+                    <linearGradient id="seaWater" x1="0" y1="0" x2="1" y2="0.6">
+                      <stop offset="0%" stop-color="#0ea5e9" />
+                      <stop offset="40%" stop-color="#0284c7" />
+                      <stop offset="100%" stop-color="#0c4a6e" />
+                    </linearGradient>
+                    <linearGradient id="sandGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#fde68a" />
+                      <stop offset="100%" stop-color="#f59e0b" />
+                    </linearGradient>
+                    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.28" />
+                    </filter>
+                  </defs>
+
+                  <!-- 1. LANGIT, MATAHARI & AWAN BERGERAK -->
+                  <rect x="0" y="0" width="800" height="215" fill="url(#landSky)" />
+                  <circle cx="715" cy="54" r="56" fill="url(#sunGlow)" />
+                  <circle cx="715" cy="54" r="22" fill="#fef08a" />
+
+                  <g class="cloud-drift" fill="#ffffff" opacity="0.88">
+                    <ellipse cx="145" cy="46" rx="46" ry="14" />
+                    <ellipse cx="178" cy="40" rx="34" ry="15" />
+                    <ellipse cx="118" cy="48" rx="26" ry="11" />
+                  </g>
+                  <g class="cloud-drift-slow" fill="#ffffff" opacity="0.8">
+                    <ellipse cx="475" cy="52" rx="50" ry="14" />
+                    <ellipse cx="512" cy="46" rx="36" ry="15" />
+                    <ellipse cx="445" cy="55" rx="28" ry="11" />
+                  </g>
+
+                  <!-- Burung Terbang Melintas -->
+                  <g class="bird-fly" stroke="#1e293b" stroke-width="1.8" fill="none" stroke-linecap="round">
+                    <path d="M180,82 Q185,76 190,82 Q195,76 200,82" />
+                    <path d="M206,92 Q210,87 214,92 Q218,87 222,92" />
+                  </g>
+
+                  <!-- 2. PEGUNUNGAN JAUH (PERSPEKTIF ATMOSFER) -->
+                  <polygon points="-20,210 75,102 180,210" fill="url(#mtnFar)" opacity="0.55" />
+                  <polygon points="165,210 285,110 400,210" fill="url(#mtnFar)" opacity="0.45" />
+
+                  <!-- 3. PEGUNUNGAN HULU — ELEMEN 1: KAWASAN LINDUNG INTI -->
+                  <polygon points="-15,232 118,56 260,232" fill="url(#mtnMain)" />
+                  <polygon points="118,56 178,232 260,232" fill="url(#mtnLit)" opacity="0.82" />
+                  <!-- Kabut Tipis Puncak -->
+                  <ellipse cx="118" cy="110" rx="58" ry="11" fill="#ffffff" opacity="0.28" />
+                  <!-- Hutan Lindung Rapat (Kanopi Bertingkat) -->
+                  <g fill="#14532d">
+                    <circle cx="52" cy="175" r="18" /><circle cx="76" cy="158" r="20" /><circle cx="102" cy="142" r="22" />
+                    <circle cx="132" cy="148" r="20" /><circle cx="158" cy="162" r="19" /><circle cx="182" cy="178" r="17" />
+                  </g>
+                  <g fill="#166534">
+                    <circle cx="66" cy="186" r="16" /><circle cx="94" cy="168" r="19" /><circle cx="122" cy="165" r="18" />
+                    <circle cx="148" cy="176" r="17" /><circle cx="42" cy="194" r="15" />
+                  </g>
+
+                  <!-- 4. LERENG TENGAH — ELEMEN 3: REHABILITASI LAHAN KRITIS -->
+                  <path d="M210,162 Q285,134 368,176 L354,220 L196,214 Z" fill="url(#rehabSoil)" />
+                  <!-- Garis Kontur Terasering Rehabilitasi -->
+                  <path d="M225,172 Q285,156 346,180" fill="none" stroke="#d97706" stroke-width="2" opacity="0.85" />
+                  <path d="M216,188 Q284,172 350,196" fill="none" stroke="#d97706" stroke-width="2" opacity="0.85" />
+                  <path d="M208,204 Q282,190 352,210" fill="none" stroke="#65a30d" stroke-width="2.5" opacity="0.9" />
+                  <!-- Bibit Pohon Reboisasi -->
+                  <g>
+                    <line x1="255" y1="184" x2="255" y2="173" stroke="#713f12" stroke-width="2" />
+                    <circle cx="255" cy="170" r="6" fill="#84cc16" />
+                    <line x1="292" y1="178" x2="292" y2="165" stroke="#713f12" stroke-width="2" />
+                    <circle cx="292" cy="162" r="7" fill="#65a30d" />
+                    <line x1="326" y1="190" x2="326" y2="179" stroke="#713f12" stroke-width="2" />
+                    <circle cx="326" cy="176" r="6" fill="#84cc16" />
+                  </g>
+
+                  <!-- 5. DATARAN MENENGAH & HILIR -->
+                  <path d="M0,204 Q235,186 520,212 L800,224 L800,380 L0,380 Z" fill="url(#valleyGrad)" />
+
+                  <!-- 6. ELEMEN 5: DATARAN PENGGEMBALAAN TERKELOLA (KIRI BAWAH) -->
+                  <path d="M0,226 Q115,214 218,248 L195,358 L0,350 Z" fill="url(#pastureGrad)" />
+                  <!-- Pagar Kayu Penggembalaan -->
+                  <g stroke="#78350f" stroke-width="2" opacity="0.85">
+                    <line x1="22" y1="252" x2="155" y2="256" />
+                    <line x1="22" y1="260" x2="155" y2="264" />
+                    <line x1="32" y1="248" x2="32" y2="266" /><line x1="72" y1="250" x2="72" y2="268" />
+                    <line x1="112" y1="251" x2="112" y2="269" /><line x1="150" y1="252" x2="150" y2="270" />
+                  </g>
+                  <!-- Vektor Sapi & Rusa Merumput -->
+                  <g transform="translate(46, 286)">
+                    <ellipse cx="14" cy="12" rx="12" ry="7" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                    <circle cx="10" cy="11" r="3" fill="#1e293b" /><circle cx="18" cy="13" r="2.5" fill="#1e293b" />
+                    <circle cx="27" cy="9" r="4.5" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                    <line x1="7" y1="18" x2="7" y2="25" stroke="#334155" stroke-width="2" />
+                    <line x1="20" y1="18" x2="20" y2="25" stroke="#334155" stroke-width="2" />
+                  </g>
+                  <g transform="translate(115, 304)">
+                    <ellipse cx="11" cy="10" rx="9" ry="5.5" fill="#92400e" />
+                    <circle cx="21" cy="6" r="3.8" fill="#92400e" />
+                    <line x1="6" y1="14" x2="6" y2="21" stroke="#78350f" stroke-width="1.8" />
+                    <line x1="16" y1="14" x2="16" y2="21" stroke="#78350f" stroke-width="1.8" />
+                  </g>
+
+                  <!-- 7. ELEMEN 6: LAHAN PERTANIAN & AGROFORESTRI (TENGAH BAWAH) -->
+                  <g>
+                    <!-- Petak Sawah Terasering Perspektif -->
+                    <polygon points="232,262 436,262 478,356 205,356" fill="#4d7c0f" stroke="#d9f99d" stroke-width="2" />
+                    <polygon points="242,272 426,272 442,302 228,302" fill="#84cc16" opacity="0.9" />
+                    <polygon points="224,310 448,310 468,348 212,348" fill="#65a30d" opacity="0.95" />
+                    <!-- Garis Alur Tanam -->
+                    <line x1="286" y1="262" x2="268" y2="356" stroke="#bef264" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <line x1="346" y1="262" x2="352" y2="356" stroke="#bef264" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <line x1="398" y1="262" x2="418" y2="356" stroke="#bef264" stroke-width="1.5" stroke-dasharray="6 4" />
+                    <!-- Pohon Penaung Agroforestri di Pematan Sawah -->
+                    <g fill="#166534">
+                      <rect x="256" y="274" width="4" height="14" fill="#713f12" /><circle cx="258" cy="270" r="10" />
+                      <rect x="378" y="274" width="4" height="14" fill="#713f12" /><circle cx="380" cy="270" r="11" />
+                      <rect x="424" y="312" width="4" height="14" fill="#713f12" /><circle cx="426" cy="308" r="10" />
+                    </g>
+                  </g>
+
+                  <!-- 8. ELEMEN 4: KAWASAN PESISIR, TAMBAK, MANGROVE & LAUTAN (KANAN) -->
+                  <path d="M590,214 Q648,258 614,380 L800,380 L800,214 Z" fill="url(#seaWater)" />
+                  <!-- Garis Pantai Pasir Emas -->
+                  <path d="M582,214 Q640,258 604,380 L620,380 Q656,258 598,214 Z" fill="url(#sandGrad)" />
+                  <!-- Tambak Perikanan di Muara -->
+                  <rect x="536" y="302" width="44" height="24" rx="3" fill="#0284c7" stroke="#fde68a" stroke-width="2" />
+                  <rect x="526" y="332" width="48" height="26" rx="3" fill="#0369a1" stroke="#fde68a" stroke-width="2" />
+                  <!-- Hutan Mangrove Pesisir -->
+                  <g>
+                    <path d="M596,348 L592,360 M596,348 L600,360" stroke="#713f12" stroke-width="2" />
+                    <circle cx="596" cy="340" r="11" fill="#15803d" />
+                    <path d="M610,330 L606,342 M610,330 L614,342" stroke="#713f12" stroke-width="2" />
+                    <circle cx="610" cy="322" r="10" fill="#166534" />
+                  </g>
+                  <!-- Ombak Laut Bergerak -->
+                  <g class="wave-shift" stroke="#bae6fd" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7">
+                    <path d="M652,248 Q666,242 680,248 T708,248" />
+                    <path d="M715,274 Q730,268 745,274 T775,274" />
+                    <path d="M656,334 Q672,328 688,334 T720,334" />
+                    <path d="M726,356 Q740,350 754,356 T782,356" />
+                  </g>
+                  <!-- Perahu Nelayan Ramah Lingkungan Bergoyang -->
+                  <g class="boat-bob" transform="translate(722, 232)">
+                    <path d="M0,12 L34,12 L28,20 L6,20 Z" fill="#fef3c7" stroke="#92400e" stroke-width="1.5" />
+                    <line x1="17" y1="12" x2="17" y2="-4" stroke="#78350f" stroke-width="2" />
+                    <polygon points="17,-3 30,9 17,9" fill="#facc15" />
+                  </g>
+                  <!-- Terumbu Karang & Ikan di Laut Dalam -->
+                  <g opacity="0.85">
+                    <path d="M746,374 Q750,358 758,366 Q764,352 770,368 Q776,360 780,374 Z" fill="#f97316" />
+                    <ellipse cx="690" cy="316" rx="9" ry="4.5" fill="#7dd3fc" />
+                    <polygon points="681,316 675,311 675,321" fill="#7dd3fc" />
+                  </g>
+
+                  <!-- 9. ELEMEN 2: DAERAH ALIRAN SUNGAI (DAS) MENGALIR DARI MATA AIR KE MUARA -->
+                  <!-- Aliran Utama Sungai -->
+                  <path d="M138,148 Q186,192 248,228 T442,250 T645,282" fill="none" stroke="#bae6fd" stroke-width="24" stroke-linecap="round" opacity="0.45" />
+                  <path d="M138,148 Q186,192 248,228 T442,250 T645,282" fill="none" stroke="url(#riverGrad)" stroke-width="18" stroke-linecap="round" />
+                  <!-- Arus Air Beranimasi Mengalir Hulu -> Hilir -->
+                  <path class="river-flow" d="M138,148 Q186,192 248,228 T442,250 T645,282" fill="none" stroke="#e0f2fe" stroke-width="3.2" stroke-dasharray="12 12" stroke-linecap="round" />
+
+                  <!-- 10. ELEMEN 7: KELEMBAGAAN BERBASIS MASYARAKAT (BANK BENIH & BALAI PENYULUHAN) -->
+                  <g transform="translate(382, 178)" filter="url(#softShadow)">
+                    <!-- Balai Masyarakat -->
+                    <rect x="4" y="18" width="50" height="28" rx="3" fill="#fefce8" stroke="#4d7c0f" stroke-width="1.8" />
+                    <polygon points="-4,20 29,-2 62,20" fill="#ca8a04" stroke="#854d0e" stroke-width="1.5" />
+                    <rect x="23" y="29" width="12" height="17" fill="#78350f" rx="1" />
+                    <rect x="10" y="25" width="9" height="9" fill="#bae6fd" stroke="#4d7c0f" stroke-width="1" />
+                    <rect x="39" y="25" width="9" height="9" fill="#bae6fd" stroke="#4d7c0f" stroke-width="1" />
+                    <!-- Rumah Kaca Bank Benih -->
+                    <path d="M58,46 L58,31 A12,12 0 0 1 82,31 L82,46 Z" fill="#d9f99d" fill-opacity="0.85" stroke="#4d7c0f" stroke-width="1.5" />
+                  </g>
+
+                  <!-- 11. ELEMEN 8: KAWASAN PERKOTAAN BESAR (KEBUN RAYA, SEKOLAH, GEDUNG) -->
+                  <g transform="translate(492, 160)" filter="url(#softShadow)">
+                    <!-- Gedung Perkotaan -->
+                    <rect x="0" y="24" width="22" height="46" rx="2" fill="#475569" />
+                    <rect x="26" y="8" width="28" height="62" rx="2" fill="#334155" />
+                    <rect x="58" y="28" width="24" height="42" rx="2" fill="#64748b" />
+                    <!-- Jendela Menyala -->
+                    <g fill="#fef08a">
+                      <rect x="5" y="30" width="5" height="5" /><rect x="13" y="30" width="5" height="5" />
+                      <rect x="5" y="40" width="5" height="5" /><rect x="13" y="40" width="5" height="5" />
+                      <rect x="32" y="16" width="6" height="6" /><rect x="42" y="16" width="6" height="6" />
+                      <rect x="32" y="28" width="6" height="6" /><rect x="42" y="28" width="6" height="6" />
+                      <rect x="32" y="40" width="6" height="6" /><rect x="42" y="40" width="6" height="6" />
+                    </g>
+                    <!-- Taman Kota / Kebun Raya -->
+                    <circle cx="88" cy="60" r="11" fill="#16a34a" />
+                    <circle cx="98" cy="63" r="9" fill="#4d7c0f" />
+                  </g>
+
+                  <!-- Label Arah Hulu → Hilir -->
+                  <rect x="14" y="12" width="268" height="30" rx="9" fill="rgba(26,46,5,0.84)" />
+                  <text x="26" y="31" font-size="13" font-weight="800" fill="#fef08a">HULU (Pegunungan) ━━━▶ HILIR (Laut)</text>
+
+                  <!-- 8 HOTSPOT PIN INTERAKTIF -->
+                  <g id="bio-pins-layer"></g>
+                </svg>
+              </div>
+
+              <!-- 8 Tombol Cepat Elemen Bioregional -->
+              <div class="grid grid-cols-4 gap-2" id="bio-quick-btns"></div>
+            </div>
+
+            <!-- Panel Kanan: Detail Elemen Bioregional Terpilih -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-3.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="bd-badge" class="px-3.5 py-1 rounded-full bg-moss-700 text-white text-[13px] font-extrabold uppercase">Elemen #1 dari 8</span>
+                  <span id="bd-zone" class="px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-900 text-[13px] font-extrabold">Zona Hulu / Inti</span>
+                </div>
+
+                <div class="flex items-center gap-3.5 p-4 rounded-2xl bg-moss-900 text-white">
+                  <div id="bd-icon" class="text-4xl shrink-0">🏔️</div>
+                  <div>
+                    <div class="text-[13px] font-bold text-olivegold-300 uppercase">Elemen Bioregional</div>
+                    <h3 id="bd-title" class="text-[21px] font-extrabold leading-tight">Kawasan Lindung &amp; Konservasi</h3>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-[16px] text-moss-950">
+                  <div class="p-3.5 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800 mb-0.5">📌 Peran dalam Bioregion:</div>
+                    <div id="bd-desc" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-800 mb-0.5">🌿 Dampak Ekologi &amp; Kesejahteraan:</div>
+                    <div id="bd-impact" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800 mb-0.5">🛠️ Contoh Penerapan Nyata:</div>
+                    <div id="bd-example" class="leading-snug">-</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 7 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Hulu→Hilir (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran pernyataan tentang manfaat hayati &amp; bioregional! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Cocokkan konsep/elemen di kiri dengan penjelasan tepatnya di kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN HULU KE HILIR -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Aliran Lanskap Bioregional (Hulu ke Hilir):</strong> Urutkan 4 tata guna lahan sepanjang DAS berikut dari <em>Pegunungan (Hulu)</em> hingga <em>Pesisir &amp; Laut (Hilir)</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 7</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia — Subbab E: Manfaat Flora dan Fauna untuk Kesejahteraan (Halaman 114–118) — Kemendikbudristek.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, PAPAN BIOREGIONAL, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Kawasan Bioregional', desc: 'Kawasan daratan dan perairan yang batasannya didasarkan pada batas geografis kelompok masyarakat dan sistem ekologis tertentu, dengan keunggulan ekologi, ekonomi, dan sosial budaya yang terpadu.' },
+      { key: 'Agroforestri', desc: 'Sistem pengelolaan lahan pertanian berkelanjutan yang memadukan tanaman pertanian dengan pepohonan hutan serta mengurangi penggunaan pupuk berbahan kimia sintetis.' },
+      { key: 'Bioprospeksi', desc: 'Upaya pencarian, penelitian, dan pemanfaatan sumber daya genetik keanekaragaman hayati secara ilmiah untuk penemuan obat-obatan baru dan energi terbarukan.' },
+      { key: 'Siklosporin & Vitamin B1', desc: 'Dua terobosan medis dari keanekaragaman hayati: Siklosporin dari kapang tanah untuk transplantasi jantung/ginjal, dan Vitamin B1 (anti beri-beri) dari kulit ari beras temuan Christiaan Eijkman (1929).' },
+      { key: 'Daerah Aliran Sungai (DAS)', desc: 'Kawasan dari mata air pegunungan yang mengalir menuju laut, melintasi berbagai tata guna lahan mulai hutan lindung di hulu hingga perikanan tambak di muara sungai.' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI SUB-TAB */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    /* 5. PAPAN EKSPLORASI 8 ELEMEN BIOREGIONAL + MISI TANTANGAN */
+    const bioElements = [
+      {
+        id: 1, icon: '🏔️', short: '1. Kawasan Lindung', zone: 'Inti Bioregion (Hulu)',
+        title: '1. Kawasan Lindung / Konservasi Inti',
+        x: 132, y: 122, color: '#166534',
+        desc: 'Bioregional development plan berpusat pada kawasan-kawasan lindung atau konservasi yang sudah ada sebagai inti dari bioregion.',
+        impact: 'Menjaga fungsi-fungsi ekologis utama, sumber plasma nutfah, serta pengawetan keanekaragaman hayati jangka panjang.',
+        example: 'Hutan lindung pegunungan, taman nasional, dan cagar alam sebagai zona inti penyangga kehidupan.'
+      },
+      {
+        id: 2, icon: '🌊', short: '2. Aliran Sungai (DAS)', zone: 'Koridor Hulu → Hilir',
+        title: '2. Daerah Aliran Sungai (DAS)',
+        x: 248, y: 236, color: '#0284c7',
+        desc: 'Tempat mata air di pegunungan yang mengalir menuju laut, melintasi berbagai tata guna lahan dari hutan lindung hingga muara sungai.',
+        impact: 'Menghubungkan ekosistem darat dan perairan serta menjamin pasokan air bersih bagi pertanian, masyarakat, dan tambak.',
+        example: 'Pengelolaan terpadu sungai dari mata air pegunungan hingga wilayah perikanan tambak di muara sungai.'
+      },
+      {
+        id: 3, icon: '🌱', short: '3. Rehabilitasi Kritis', zone: 'Lereng & Penyangga',
+        title: '3. Rehabilitasi Lahan-Lahan Kritis',
+        x: 295, y: 175, color: '#a16207',
+        desc: 'Lahan-lahan kritis yang mengalami kerusakan direhabilitasi dan dipulihkan kembali fungsinya sebagai daerah konservasi.',
+        impact: 'Mencegah erosi dan tanah longsor, memulihkan kesuburan tanah, serta memperluas kembali habitat flora dan fauna.',
+        example: 'Reboisasi lereng gundul dan pemulihan lahan bekas tambang menjadi kawasan hijau konservasi.'
+      },
+      {
+        id: 4, icon: '🪸', short: '4. Pesisir & Lautan', zone: 'Zona Hilir & Bahari',
+        title: '4. Kawasan Pesisir dan Lautan',
+        x: 705, y: 285, color: '#0369a1',
+        desc: 'Kawasan pesisir dan lautan dikelola secara terpadu untuk kegiatan konservasi berbagai keanekaragaman hayati pesisir dan bahari.',
+        impact: 'Melindungi 7.000 jenis ikan laut/tawar, terumbu karang, dan mangrove sebagai benteng abrasi serta sumber protein utama.',
+        example: 'Konservasi hutan bakau (mangrove), terumbu karang, dan kawasan perlindungan laut berkelanjutan.'
+      },
+      {
+        id: 5, icon: '🐄', short: '5. Penggembalaan', zone: 'Dataran Menengah',
+        title: '5. Dataran Penggembalaan Terkelola',
+        x: 112, y: 278, color: '#65a30d',
+        desc: 'Dataran penggembalaan dikelola untuk mendukung pemeliharaan flora dan fauna asli sekaligus pengembangan ternak masyarakat.',
+        impact: 'Menjamin kebutuhan hidup dan ekonomi peternak tanpa merusak keseimbangan padang rumput dan satwa asli.',
+        example: 'Pengelolaan padang penggembalaan rotasi yang menjaga rumput alami dan pakan ternak lokal.'
+      },
+      {
+        id: 6, icon: '🌾', short: '6. Agroforestri', zone: 'Zona Budidaya Lestari',
+        title: '6. Lahan Pertanian & Agroforestri',
+        x: 342, y: 318, color: '#4d7c0f',
+        desc: 'Lahan pertanian dikelola untuk mengoptimalkan hasil jangka panjang sekaligus melestarikan keanekaragaman hayati.',
+        impact: 'Menjaga kesehatan tanah & mikroorganisme pengurai dengan mengurangi ketergantungan pada bahan kimia sintetis.',
+        example: 'Pengurangan pupuk kimia sintetis, pertanian organik, dan pengembangan sistem agroforestri (tani + pohon hutan).'
+      },
+      {
+        id: 7, icon: '🏫', short: '7. Lembaga Warga', zone: 'Pusat Komunitas',
+        title: '7. Kelembagaan Berbasis Masyarakat',
+        x: 422, y: 215, color: '#ca8a04',
+        desc: 'Rangkaian kelembagaan berbasis masyarakat sebagai pendukung nyata kegiatan konservasi dan pemantauan di dalam bioregion.',
+        impact: 'Memperkuat kemandirian warga dalam menjaga benih lokal, mencatat spesies, dan menerapkan pertanian ramah alam.',
+        example: 'Bank/penyimpanan benih lokal, penyuluhan pertanian, pusat penelitian, inventarisasi, dan pemantauan biodiversitas.'
+      },
+      {
+        id: 8, icon: '🏙️', short: '8. Perkotaan Besar', zone: 'Lembaga Pendukung',
+        title: '8. Kawasan Perkotaan Besar Pendukung',
+        x: 530, y: 196, color: '#334155',
+        desc: 'Kawasan perkotaan besar dalam bioregion berperan menyediakan lembaga pendukung edukasi dan kampanye pelestarian.',
+        impact: 'Meningkatkan kesadaran, pengetahuan, dan kepedulian masyarakat luas terhadap kelestarian keanekaragaman hayati.',
+        example: 'Kebun binatang, kebun raya, sekolah, tempat ibadah, dan media massa sebagai pusat edukasi konservasi.'
+      }
+    ];
+
+    let activeBioId = 1;
+    let bioMode = 'explore';
+    let bqIdx = 0;
+    let bqScore = 0;
+
+    const bioQuizItems = [
+      { target: 1, prompt: 'Klik elemen yang menjadi INTI dari bioregion (kawasan lindung/konservasi utama)!' },
+      { target: 6, prompt: 'Klik elemen yang mengembangkan AGROFORESTRI & pengurangan pupuk kimia sintetis!' },
+      { target: 7, prompt: 'Klik elemen KELEMBAGAAN MASYARAKAT tempat penyimpanan benih & penyuluhan pertanian!' },
+      { target: 2, prompt: 'Klik elemen aliran air dari pegunungan hingga perikanan tambak di muara sungai (DAS)!' },
+      { target: 8, prompt: 'Klik elemen PERKOTAAN penyedia kebun raya, sekolah, tempat ibadah, & media massa!' },
+      { target: 3, prompt: 'Klik elemen REHABILITASI LAHAN KRITIS yang dipulihkan kembali menjadi area konservasi!' },
+      { target: 5, prompt: 'Klik elemen DATARAN PENGGEMBALAAN yang mendukung flora-fauna asli & ternak warga!' },
+      { target: 4, prompt: 'Klik elemen PESISIR & LAUTAN untuk konservasi keanekaragaman hayati bahari!' }
+    ];
+
+    function renderBioPins() {
+      const layer = document.getElementById('bio-pins-layer');
+      layer.innerHTML = '';
+      bioElements.forEach(el => {
+        const isAct = el.id === activeBioId && bioMode === 'explore';
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', `bio-pin ${isAct ? 'pin-active' : ''}`);
+        g.setAttribute('transform', `translate(${el.x}, ${el.y})`);
+        g.onclick = () => handleBioClick(el.id);
+
+        g.innerHTML = `
+          ${isAct ? `<circle class="pin-halo-anim" cx="0" cy="0" r="20" fill="none" stroke="#fef08a" stroke-width="3.5" />` : ''}
+          <circle class="pin-ring" cx="0" cy="0" r="21" fill="none" stroke="#fef08a" stroke-width="${isAct ? 3.5 : 0}" opacity="${isAct ? 1 : 0}" />
+          <circle class="pin-bg" cx="0" cy="0" r="17" fill="${el.color}" stroke="#ffffff" stroke-width="2.8" />
+          <text x="0" y="5.5" font-size="15.5" font-weight="900" fill="#ffffff" text-anchor="middle">${el.id}</text>
+        `;
+        layer.appendChild(g);
+      });
+    }
+
+    function renderBioQuickBtns() {
+      const box = document.getElementById('bio-quick-btns');
+      box.innerHTML = '';
+      bioElements.forEach(el => {
+        const isAct = el.id === activeBioId && bioMode === 'explore';
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl border-2 text-[13px] font-extrabold transition cursor-pointer truncate flex items-center justify-center gap-1 ${
+          isAct ? 'bg-moss-700 text-white border-moss-800 shadow' : 'bg-moss-50 text-moss-950 border-moss-200 hover:bg-moss-200'
+        }`;
+        btn.innerHTML = `<span>${el.icon}</span><span class="truncate">${el.short}</span>`;
+        btn.onclick = () => handleBioClick(el.id);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectBioElement(id) {
+      activeBioId = id;
+      const el = bioElements.find(x => x.id === id);
+      document.getElementById('bd-badge').textContent = `Elemen #${el.id} dari 8`;
+      document.getElementById('bd-zone').textContent = el.zone;
+      document.getElementById('bd-icon').textContent = el.icon;
+      document.getElementById('bd-title').textContent = el.title;
+      document.getElementById('bd-desc').textContent = el.desc;
+      document.getElementById('bd-impact').textContent = el.impact;
+      document.getElementById('bd-example').textContent = el.example;
+
+      renderBioPins();
+      renderBioQuickBtns();
+    }
+
+    function handleBioClick(id) {
+      if (bioMode === 'explore') {
+        SoundFX.click();
+        selectBioElement(id);
+        return;
+      }
+
+      if (bqIdx >= bioQuizItems.length) return;
+      const fb = document.getElementById('bq-feedback');
+      if (id === bioQuizItems[bqIdx].target) {
+        selectBioElement(id);
+        bqScore++;
+        document.getElementById('bio-quiz-score').textContent = bqScore;
+        bqIdx++;
+        if (bqIdx === bioQuizItems.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        fb.textContent = '✅ Tepat Sekali!';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        setTimeout(renderBioQuizPrompt, 750);
+      } else {
+        SoundFX.wrong();
+        const picked = bioElements.find(x => x.id === id);
+        fb.textContent = `❌ Itu ${picked.short}, coba klik elemen lain!`;
+        fb.className = 'text-[17px] font-extrabold text-red-700';
+      }
+    }
+
+    function setBioMode(mode) {
+      SoundFX.click();
+      bioMode = mode;
+      const btnExp = document.getElementById('btn-bio-explore');
+      const btnQuiz = document.getElementById('btn-bio-quiz');
+      const bar = document.getElementById('bio-quiz-bar');
+
+      if (mode === 'quiz') {
+        btnQuiz.className = 'px-5 py-2.5 rounded-2xl bg-olivegold-500 text-moss-950 text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        bar.classList.remove('hidden');
+        renderBioQuizPrompt();
+      } else {
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnQuiz.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        bar.classList.add('hidden');
+      }
+      renderBioPins();
+      renderBioQuickBtns();
+    }
+
+    function renderBioQuizPrompt() {
+      const fb = document.getElementById('bq-feedback');
+      if (bqIdx >= bioQuizItems.length) {
+        document.getElementById('bq-step').textContent = '🎉 Semua 8 Elemen Bioregional Berhasil Dikuasai!';
+        document.getElementById('bq-prompt').textContent = 'Hebat! Kamu memahami pengelolaan kawasan bioregional secara terpadu.';
+        fb.textContent = '🏆 8/8 Tuntas';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        return;
+      }
+      document.getElementById('bq-step').textContent = `Misi Bioregional ${bqIdx + 1} dari ${bioQuizItems.length}`;
+      document.getElementById('bq-prompt').textContent = bioQuizItems[bqIdx].prompt;
+      fb.textContent = '';
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 7 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Pada tahun 1929, Christiaan Eijkman (Direktur Sekolah Dokter Jawa / kini FK UI) menemukan manfaat keanekaragaman hayati bagi kesehatan, yaitu kulit ari beras sebagai anti beri-beri yang dikenal sebagai...',
+        opts: ['A. Siklosporin', 'B. Penisilin', 'C. Vitamin B1', 'D. Tetrasiklin', 'E. Vitamin D'],
+        ans: 2
+      },
+      {
+        q: 'Penemuan revolusioner untuk mendukung transplantasi jaringan/organ manusia (jantung dan ginjal) diperoleh dari senyawa siklosporin yang dikembangkan dari...',
+        opts: ['A. Kapang tanah', 'B. Kayu Dipterocarp', 'C. Kupu-kupu swallowtail', 'D. Ikan air tawar', 'E. Kulit pohon jati'],
+        ans: 0
+      },
+      {
+        q: 'Dalam 8 elemen pembangunan kawasan bioregional, pengelolaan lahan pertanian agar optimal jangka panjang sekaligus melestarikan biodiversitas dilakukan melalui...',
+        opts: [
+          'A. Pembukaan seluruh hutan lindung menjadi perkotaan',
+          'B. Peningkatan penggunaan pupuk kimia sintetis secara maksimal',
+          'C. Pengurangan penggunaan pupuk kimia sintetis dan pengembangan agroforestri',
+          'D. Penghapusan kawasan pesisir dan dataran penggembalaan',
+          'E. Penghentian seluruh kegiatan penyuluhan pertanian'
+        ],
+        ans: 2
+      },
+      {
+        q: 'Upaya memprioritaskan investasi nasional biodiversitas melalui pencarian sumber daya hayati untuk penemuan obat dan energi terbarukan disebut...',
+        opts: ['A. Overeksploitasi', 'B. Bioprospeksi', 'C. Urbanisasi', 'D. Deforestasi', 'E. Monokultur'],
+        ans: 1
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Indonesia merupakan negara dengan kekayaan jenis mamalia dan kupu-kupu swallowtail terbanyak di dunia serta memiliki 7.000 jenis ikan laut dan ikan tawar sebagai sumber protein utama.',
+        ans: true
+      },
+      {
+        q: 'Keberadaan mikroorganisme di dalam tanah memiliki fungsi ekologis penting, yakni memperbaiki struktur, kesuburan, serta kondisi kimiawi dan biologis tanah.',
+        ans: true
+      },
+      {
+        q: 'Dalam konsep pembangunan kawasan bioregional, kawasan perkotaan besar tidak memiliki peran apa pun dalam mendukung konservasi keanekaragaman hayati.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Fungsi Ekonomi', right: 'Menyumbang ±32% GDP negara berkembang & 2–12 miliar USD pariwisata alam' },
+      { id: 'm2', left: 'Fungsi Ekologis', right: 'Penghasil oksigen, penyaring polutan udara, & penyubur tanah' },
+      { id: 'm3', left: 'Kelembagaan Masyarakat', right: 'Penyimpanan benih, penyuluhan pertanian, inventarisasi & pemantauan' },
+      { id: 'm4', left: 'Perkotaan Besar Bioregion', right: 'Penyedia kebun binatang, kebun raya, sekolah, tempat ibadah & media massa' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu konsep di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN ALIRAN LANSKAP BIOREGIONAL (HULU KE HILIR)
+    const correctOrder = [
+      { id: 1, text: '🏔️ Hulu Pegunungan: Kawasan Hutan Lindung & Mata Air Inti Bioregion' },
+      { id: 2, text: '🌱 Lereng Menengah: Rehabilitasi Lahan Kritis sebagai Area Konservasi' },
+      { id: 3, text: '🌾 Dataran Aliran Tengah: Lahan Pertanian Agroforestri & Permukiman' },
+      { id: 4, text: '🪸 Hilir Muara & Pesisir: Perikanan Tambak & Konservasi Lautan' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan aliran bioregional dari Hulu ke Hilir tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 zona berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo eksplorasi kembali Papan 8 Elemen Bioregional dan pelajari materinya!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu menguasai manfaat hayati dan konsep pengelolaan bioregional.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan pemahamanmu tentang pembangunan berkelanjutan.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali bagian yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      selectBioElement(1);
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>

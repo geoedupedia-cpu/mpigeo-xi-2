@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 2 — Ragam &amp; Permasalahan Flora Fauna</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-pulse-badge {
+      animation: pulseBadge 2.2s ease-in-out infinite;
+    }
+
+    /* Tipografi Ramah Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara di Splash -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Game Edukasi &amp; Media Interaktif • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 2: Ragam, Dinamika, &amp; Permasalahan Flora Fauna
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Eksplorasi data kekayaan spesies Nusantara, analisis ancaman eksploitasi berlebihan serta kepunahan, lalu pecahkan 4 kasus satwa langka dalam misi <strong>Eco-Detective</strong>!
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Mulai Misi Belajar</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Eco-Detective (Kaca Pembesar & Daun Nusantara) -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="badgeGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#84cc16" />
+              <stop offset="60%" stop-color="#4d7c0f" />
+              <stop offset="100%" stop-color="#1a2e05" />
+            </linearGradient>
+            <linearGradient id="lensGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="100%" stop-color="#eab308" />
+            </linearGradient>
+          </defs>
+          <!-- Cincin Radar Alam -->
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <circle cx="160" cy="160" r="118" fill="url(#badgeGrad)" stroke="#fef08a" stroke-width="4" />
+          <!-- Daun di Latar -->
+          <path d="M88 214 C78 145 120 90 192 78 C206 144 168 202 88 214 Z" fill="#bef264" opacity="0.85" stroke="#1a2e05" stroke-width="3" />
+          <path d="M88 214 Q140 146 188 84" fill="none" stroke="#3f6212" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Kaca Pembesar Detektif -->
+          <circle cx="152" cy="148" r="54" fill="rgba(254,252,232,0.28)" stroke="url(#lensGold)" stroke-width="11" />
+          <line x1="192" y1="188" x2="246" y2="242" stroke="url(#lensGold)" stroke-width="16" stroke-linecap="round" />
+          <line x1="192" y1="188" x2="246" y2="242" stroke="#854d0e" stroke-width="4" stroke-linecap="round" />
+          <!-- Jejak Kaki Satwa di Dalam Lensa -->
+          <circle cx="152" cy="158" r="14" fill="#1a2e05" opacity="0.85" />
+          <circle cx="132" cy="138" r="7" fill="#1a2e05" opacity="0.85" />
+          <circle cx="146" cy="128" r="7" fill="#1a2e05" opacity="0.85" />
+          <circle cx="162" cy="130" r="7" fill="#1a2e05" opacity="0.85" />
+          <circle cx="174" cy="142" r="6.5" fill="#1a2e05" opacity="0.85" />
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          ECO-DETECTIVE • P2
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🕵️
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Agen Eco-Detective</h2>
+            <p class="text-[17px] text-moss-700">Masukkan identitas siswa untuk memulai eksplorasi materi, game misi, dan evaluasi.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Masuk ke Media →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🕵️
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 2</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Ragam, Dinamika, &amp; Permasalahan Flora Fauna Indonesia</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📊</span> <span>Materi</span>
+          </button>
+          <button onclick="switchMenu('game')" id="nav-game"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🕵️</span> <span>Game Eco-Detective</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 2
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Fokus Pertemuan 2</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 2</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🌱</span> Indikator Pencapaian Pertemuan 2
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Mendeskripsikan</strong> faktor geografis Indonesia dan data kekayaan ragam spesies flora serta fauna (LIPI, 2014).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Menganalisis</strong> permasalahan utama flora dan fauna di Indonesia, meliputi <em>eksploitasi berlebihan</em> dan <em>ancaman kepunahan</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Menyelidiki</strong> studi kasus penurunan populasi satwa langka (Kakatua Jambul Kuning, Harimau Sumatra, Pesut Mahakam, dan Gajah Kalimantan) serta merumuskan solusi pelestariannya.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Karakter yang diasah melalui investigasi kasus lingkungan:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💡</span> Kreatif (Solusi Masalah)
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif Pertemuan 2 -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Konsep Kunci Pertemuan 2 (Klik untuk Melihat Makna)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Cepat</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI PEMBELAJARAN (3 SUB-TAB)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📊 Materi: Ragam, Dinamika, &amp; Permasalahan Flora Fauna</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 77–82</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('ragam')" id="subtab-ragam"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Ragam &amp; Data Kekayaan Hayati
+            </button>
+            <button onclick="switchSubTab('eksploitasi')" id="subtab-eksploitasi"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. Eksploitasi Berlebihan
+            </button>
+            <button onclick="switchSubTab('kepunahan')" id="subtab-kepunahan"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. Kepunahan &amp; Daftar Merah
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: RAGAM & DATA KEKAYAAN HAYATI -->
+          <div id="subview-ragam" class="subtab-view space-y-5">
+            <!-- Kartu Kondisi Geografis Indonesia -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🗺️ Mengapa Keragaman Hayati Indonesia Sangat Tinggi?</h3>
+              <p class="text-body-pid text-moss-950">
+                Keragaman flora dan fauna Indonesia jauh lebih tinggi dibanding Amerika Selatan dan Afrika yang sama-sama beriklim tropis. Jenis flora Indonesia mencakup <strong>lebih dari 10% jenis tumbuhan di seluruh dunia</strong> (Aryani, 2017) dengan penyebaran <strong>anggrek (<em>Orchidaceae</em>) terbesar</strong>.
+              </p>
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 text-center">
+                  <div class="text-[24px] font-extrabold text-moss-700">±9 Juta km²</div>
+                  <div class="text-[15px] font-bold text-moss-900">Luas Wilayah (2 jt Darat, 7 jt Laut)</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200 text-center">
+                  <div class="text-[24px] font-extrabold text-moss-700">&gt;17.000</div>
+                  <div class="text-[15px] font-bold text-moss-900">Pulau &amp; Garis Pantai 95.181 km</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-center">
+                  <div class="text-[24px] font-extrabold text-olivegold-700">2 Benua &amp; 2 Samudra</div>
+                  <div class="text-[15px] font-bold text-moss-900">Asia–Australia &amp; Hindia–Pasifik</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-center">
+                  <div class="text-[24px] font-extrabold text-olivegold-700">Variasi Iklim</div>
+                  <div class="text-[15px] font-bold text-moss-900">Barat Basah vs Timur Kering + Gunung Api</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Tabel 2.1 & 2.2 (LIPI, 2014) Interaktif -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- Tabel 2.1 Flora -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sub-pid font-extrabold text-moss-900">🌿 Tabel 2.1 Jumlah Spesies Tanaman</h3>
+                  <span class="text-[14px] font-bold px-3 py-1 rounded-full bg-moss-100 text-moss-800">LIPI, 2014</span>
+                </div>
+                <div class="space-y-3" id="chart-flora"></div>
+              </div>
+
+              <!-- Tabel 2.2 Fauna -->
+              <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sub-pid font-extrabold text-moss-900">🦜 Tabel 2.2 Jumlah Jenis Fauna</h3>
+                  <span class="text-[14px] font-bold px-3 py-1 rounded-full bg-olivegold-100 text-olivegold-800">LIPI, 2014</span>
+                </div>
+                <div class="space-y-3" id="chart-fauna"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: EKSPLOITASI BERLEBIHAN -->
+          <div id="subview-eksploitasi" class="subtab-view hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">⚠️ Apa Itu Eksploitasi Berlebihan (<em>Overexploitation</em>)?</h3>
+                <p class="text-body-pid text-moss-950">
+                  <strong>Eksploitasi berlebihan</strong> adalah proses pengambilan sumber daya terbarukan (tanaman obat liar, padang rumput, cadangan ikan, hutan, dan cadangan air) sampai sumber daya tersebut berkurang hingga <strong>keberlanjutannya terganggu</strong>.
+                </p>
+                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 text-[17px] text-amber-950 leading-relaxed">
+                  <strong>📌 Fakta Ekologi (Sumarto, 2012):</strong> Eksploitasi berlebihan merupakan <strong>satu dari lima kegiatan utama yang mengancam keanekaragaman hayati global</strong> dan dapat memicu kepunahan populasi hingga seluruh spesies.
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-300 text-[17px] text-moss-950 leading-relaxed">
+                  <strong>🪵 Contoh Flora — Kayu Ulin:</strong> Nilai ekonomi dan kualitas kayu yang sangat tinggi membuat tanaman hutan <strong>Kayu Ulin</strong> semakin langka akibat penebangan tak terkendali.
+                </div>
+              </div>
+
+              <!-- Studi Kasus Penyelundupan Kakatua Jambul Kuning -->
+              <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-red-300 shadow-sm overflow-hidden flex flex-col">
+                <div class="relative h-52 bg-moss-200 overflow-hidden group">
+                  <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Cacatua_sulphurea_-Jurong_Bird_Park-8a.jpg?width=800"
+                    alt="Kakatua Jambul Kuning (Cacatua sulphurea)"
+                    loading="lazy"
+                    onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Kakatua+Jambul+Kuning';"
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-red-700/90 text-white text-[13px] font-extrabold shadow">
+                    🚨 Kasus Nyata Penyelundupan
+                  </span>
+                  <button type="button" onclick="openLightbox('kakatua')"
+                    class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">
+                    🔍 Perbesar
+                  </button>
+                </div>
+                <div class="p-5 space-y-2 flex-1">
+                  <h4 class="text-[20px] font-extrabold text-red-900">Penyelundupan Kakatua Jambul Kuning</h4>
+                  <p class="text-[16px] text-moss-950 leading-relaxed">
+                    Karena nilai estetika dan harga jual kolektor yang mahal, aparat pernah menggagalkan penyelundupan <strong>24 ekor</strong> kakatua jambul kuning (ditambah <strong>22 ekor</strong> lainnya di atas kapal yang dimasukkan ke dalam <strong>botol air mineral</strong>) dalam perjalanan dari <strong>Papua ke Surabaya</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: KEPUNAHAN & DAFTAR MERAH -->
+          <div id="subview-kepunahan" class="subtab-view hidden space-y-5">
+            <!-- Penyebab & Daftar Merah Flora -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-3">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">📉 Pemicu Kepunahan Flora &amp; Fauna</h3>
+                <ul class="space-y-2 text-[17px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Pertumbuhan penduduk cepat</strong> (Indrawan, 2012) &amp; pemanfaatan tak terkendali.</li>
+                  <li><strong>Pembangunan permukiman &amp; industri</strong> yang merusak habitat alami.</li>
+                  <li><strong>Penebangan hutan tanpa perhitungan</strong> hingga hutan gundul.</li>
+                  <li><strong>Perburuan liar</strong> tanpa sanksi tegas &amp; sikap masyarakat yang kurang peduli kelestarian.</li>
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6 border-2 border-red-200 shadow-sm space-y-3">
+                <h3 class="text-sub-pid font-extrabold text-red-900">🌺 Daftar Merah Flora Indonesia</h3>
+                <p class="text-[17px] text-moss-950 leading-relaxed">
+                  Sebanyak <strong>1.252 jenis tumbuhan Indonesia</strong> masuk dalam daftar merah ancaman kepunahan (Herliyanto, 2019).
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[14px] font-extrabold">Kritis</span>
+                  <span class="px-3 py-1 rounded-full bg-orange-500 text-white text-[14px] font-extrabold">Genting</span>
+                  <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-[14px] font-extrabold">Rawan</span>
+                  <span class="px-3 py-1 rounded-full bg-yellow-400 text-moss-950 text-[14px] font-extrabold">Hampir Terancam</span>
+                  <span class="px-3 py-1 rounded-full bg-moss-200 text-moss-950 text-[14px] font-extrabold">Kurang Perhatian</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-[16px] text-red-950 font-semibold">
+                  Contoh flora berstatus <strong>kritis</strong>: <strong>Tengkawang, Plalar, dan Ulin/Ulir</strong>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Galeri Real Fauna Terancam Punah -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="text-sub-pid font-extrabold text-moss-900">🐾 Fauna Indonesia di Ambang Kepunahan (Klik Perbesar untuk Proyektor)</h3>
+                <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">📷 Foto Real • Wikimedia Commons</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Harimau Sumatra -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-44 bg-moss-200 overflow-hidden">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Sumatran_Tiger_Berlin_Tierpark.jpg?width=800"
+                      alt="Harimau Sumatra"
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Harimau+Sumatra';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-red-700/90 text-white text-[13px] font-extrabold">&lt;400 Ekor</span>
+                    <button type="button" onclick="openLightbox('harimau')"
+                      class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">
+                      🔍 Perbesar
+                    </button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">Harimau Sumatra</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Tersisa &lt;400 ekor (DLHK DIY, 2019). Sekitar <strong>14 ekor/bulan</strong> mati diburu demi kulitnya yang bernilai mahal.</p>
+                  </div>
+                </div>
+
+                <!-- Pesut Mahakam -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-44 bg-moss-200 overflow-hidden">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Irrawaddy_dolphin_at_the_Mekong_River.jpg?width=800"
+                      alt="Pesut Mahakam"
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Pesut+Mahakam';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-red-700/90 text-white text-[13px] font-extrabold">±50 Ekor</span>
+                    <button type="button" onclick="openLightbox('pesut')"
+                      class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">
+                      🔍 Perbesar
+                    </button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">Pesut Mahakam</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Tersisa sekitar <strong>50 ekor</strong> di Sungai Mahakam (serta Badak Ujung Kulon ±50 ekor). Kepunahannya mematikan wisata alam.</p>
+                  </div>
+                </div>
+
+                <!-- Gajah Kalimantan (Aktivitas 2.2) -->
+                <div class="rounded-2xl border-2 border-moss-200 bg-moss-50 overflow-hidden flex flex-col group">
+                  <div class="relative h-44 bg-moss-200 overflow-hidden">
+                    <img
+                      src="https://commons.wikimedia.org/wiki/Special:FilePath/Borneo_pygmy_elephant.jpg?width=800"
+                      alt="Gajah Endemis Kalimantan"
+                      loading="lazy"
+                      onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Gajah+Kalimantan';"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                    <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-red-700/90 text-white text-[13px] font-extrabold">30–80 Ekor (IUCN)</span>
+                    <button type="button" onclick="openLightbox('gajah')"
+                      class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">
+                      🔍 Perbesar
+                    </button>
+                  </div>
+                  <div class="p-4">
+                    <div class="text-[19px] font-extrabold text-moss-950">Gajah Endemis Kalimantan</div>
+                    <p class="text-[15px] text-moss-900 mt-1">Tersisa hanya <strong>30–80 ekor</strong>. Ditetapkan <strong>IUCN</strong> dalam status <strong>terancam punah / genting</strong> (Aktivitas 2.2).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: GAME EDUKASI — ECO-DETECTIVE (4 MISI KASUS)
+        ====================================================== -->
+        <div id="view-game" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Game & HUD Skor -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🕵️ Game Investigasi: Eco-Detective Nusantara</h2>
+              <p class="text-[16px] text-moss-800">Kumpulkan bukti lapangan, analisis penyebab utama, lalu tentukan solusi terbaik untuk menyelamatkan satwa langka!</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-2 rounded-2xl bg-moss-900 text-olivegold-300 text-[17px] font-extrabold shadow">
+                ⭐ Skor Misi: <span id="game-score">0</span> / 100
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-olivegold-100 border-2 border-olivegold-400 text-moss-950 text-[17px] font-extrabold">
+                🏅 Kasus Selesai: <span id="game-solved">0</span> / 4
+              </div>
+              <button onclick="resetGame()"
+                class="px-4 py-2 rounded-2xl bg-moss-200 hover:bg-moss-300 text-moss-950 text-[16px] font-extrabold cursor-pointer transition">
+                ↺ Ulangi Game
+              </button>
+            </div>
+          </div>
+
+          <!-- Pemilih 4 Misi Kasus -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" id="mission-selector"></div>
+
+          <!-- Papan Investigasi Kasus Aktif -->
+          <div id="mission-board" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri: Profil Kasus & Pengumpulan Bukti (5 Kolom) -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span id="m-badge" class="px-3.5 py-1 rounded-full bg-red-600 text-white text-[14px] font-extrabold">KASUS #1</span>
+                  <span id="m-status" class="text-[15px] font-extrabold text-amber-700">🔍 Sedang Diselidiki</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div id="m-icon" class="w-14 h-14 rounded-2xl bg-moss-100 border-2 border-moss-300 flex items-center justify-center text-3xl shrink-0">🦜</div>
+                  <div>
+                    <h3 id="m-title" class="text-[22px] font-extrabold text-moss-950 leading-tight">Judul Kasus</h3>
+                    <div id="m-loc" class="text-[15px] font-bold text-moss-700">📍 Lokasi</div>
+                  </div>
+                </div>
+                <p id="m-brief" class="text-[17px] text-moss-950 bg-moss-50 p-4 rounded-2xl border border-moss-200 leading-relaxed"></p>
+              </div>
+
+              <!-- Bukti Lapangan Interaktif -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[16px] font-extrabold text-moss-900 uppercase">🔎 Klik 3 Bukti Lapangan untuk Analisis:</span>
+                  <span id="clue-counter" class="text-[14px] font-extrabold text-moss-700">0/3 Terbuka</span>
+                </div>
+                <div id="m-clues" class="space-y-2"></div>
+              </div>
+            </div>
+
+            <!-- Panel Kanan: Keputusan Investigasi (7 Kolom) -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-4">
+              <div class="space-y-5">
+                <!-- Langkah 1: Analisis Penyebab -->
+                <div>
+                  <h4 class="text-[19px] font-extrabold text-moss-950 mb-2.5 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-moss-700 text-white text-[15px] flex items-center justify-center">1</span>
+                    <span>Apa faktor penyebab utama masalah pada kasus ini?</span>
+                  </h4>
+                  <div id="m-cause-opts" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Langkah 2: Solusi Terbaik -->
+                <div>
+                  <h4 class="text-[19px] font-extrabold text-moss-950 mb-2.5 flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-olivegold-600 text-white text-[15px] flex items-center justify-center">2</span>
+                    <span>Pilih solusi penanganan paling tepat &amp; berkelanjutan!</span>
+                  </h4>
+                  <div id="m-sol-opts" class="space-y-2.5"></div>
+                </div>
+              </div>
+
+              <!-- Umpan Balik & Tombol Lanjut -->
+              <div class="pt-2 border-t-2 border-moss-100 flex flex-wrap items-center justify-between gap-3">
+                <div id="m-feedback" class="text-[17px] font-extrabold text-moss-800 flex-1">
+                  💡 Buka bukti di sebelah kiri terlebih dahulu, lalu pilih analisis penyebab &amp; solusi.
+                </div>
+                <button id="btn-submit-mission" onclick="submitMission()"
+                  class="px-7 py-3 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+                  ✓ Kirim Laporan Investigasi
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner Kemenangan Game -->
+          <div id="game-complete-banner" class="hidden p-6 rounded-3xl bg-gradient-to-r from-moss-800 via-moss-700 to-olivegold-600 text-white shadow-xl flex flex-wrap items-center justify-between gap-4 animate-fade-up">
+            <div class="flex items-center gap-4">
+              <div class="text-5xl animate-pulse-badge">🎖️</div>
+              <div>
+                <h3 class="text-[24px] font-extrabold">Selamat, Agen Eco-Detective!</h3>
+                <p class="text-[17px] text-moss-100">Semua 4 kasus satwa langka berhasil diinvestigasi. Lanjutkan ke menu <strong>Evaluasi</strong> untuk mengukur pemahaman akhir!</p>
+              </div>
+            </div>
+            <button onclick="switchMenu('evaluasi')"
+              class="px-7 py-3.5 rounded-2xl bg-white text-moss-950 hover:bg-olivegold-100 text-[18px] font-extrabold shadow cursor-pointer">
+              Menuju Evaluasi →
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 2 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Urutan (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA (A-E) -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran setiap pernyataan sesuai data Buku Siswa! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Klik spesies/konsep di kolom kiri, lalu klik data/kasus yang sesuai di kolom kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Urutan:</strong> Urutkan 4 kategori status <strong>Daftar Merah</strong> dari ancaman <em>paling berat/parah</em> ke yang <em>lebih ringan</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 2</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia (Halaman 77–82) — Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX: PERBESAR FOTO SATWA LANGKA
+    ========================================================== -->
+    <div id="image-lightbox" onclick="closeLightbox()"
+      class="hidden absolute inset-0 z-50 bg-moss-950/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-up">
+      <div onclick="event.stopPropagation()"
+        class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-olivegold-400 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-moss-900 text-white">
+          <div>
+            <div id="lb-category" class="text-[13px] font-extrabold uppercase tracking-wider text-olivegold-300">Satwa Langka</div>
+            <h3 id="lb-title" class="text-[24px] font-extrabold leading-tight">Judul</h3>
+          </div>
+          <button onclick="closeLightbox()"
+            class="px-5 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[16px] font-extrabold shadow transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div class="bg-moss-950 flex items-center justify-center" style="max-height: 58vh;">
+          <img id="lb-img" src="" alt="Foto Satwa Langka" class="w-full h-full max-h-[58vh] object-contain" />
+        </div>
+        <div class="p-5 bg-moss-50 border-t-2 border-moss-200">
+          <p id="lb-desc" class="text-[18px] text-moss-950 leading-relaxed"></p>
+          <div id="lb-source" class="text-[14px] text-moss-700 font-semibold mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, GRAFIK, GAME ECO-DETECTIVE, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      clue: () => {
+        playTone(660, 'sine', 0.09, 0.11, 0);
+        playTone(990, 'sine', 0.12, 0.11, 0.08);
+      },
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Overeksploitasi', desc: 'Proses pengambilan sumber daya alam terbarukan secara berlebihan hingga jumlahnya berkurang drastis dan mengganggu keberlanjutan populasi maupun spesies.' },
+      { key: 'Daftar Merah (Red List)', desc: 'Daftar status keterancaman spesies (Kritis, Genting, Rawan, Hampir Terancam, Kurang Perhatian). Di Indonesia tercatat 1.252 jenis tumbuhan masuk daftar merah (Herliyanto, 2019).' },
+      { key: 'IUCN', desc: 'International Union for Conservation of Nature — organisasi internasional yang memantau dan menetapkan status konservasi spesies dunia, termasuk status genting Gajah Kalimantan.' },
+      { key: 'Megabiodiversitas', desc: 'Tingkat keanekaragaman hayati yang sangat tinggi. Indonesia memiliki lebih dari 10% jenis flora dunia dan ratusan ribu spesies fauna.' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI: SUB-TAB, GRAFIK LIPI 2014 & LIGHTBOX */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    function renderLIPICharts() {
+      const floraData = [
+        { name: 'Paku-pakuan', count: 4000, pct: 100, color: 'bg-moss-700' },
+        { name: 'Tanaman Anggrek (Orchidaceae)', count: 4000, pct: 100, color: 'bg-moss-600' },
+        { name: 'Spesies Pohon Meranti', count: 400, pct: 24, color: 'bg-olivegold-600' },
+        { name: 'Rotan', count: 322, pct: 19, color: 'bg-olivegold-500' },
+        { name: 'Jenis Pohon Bambu', count: 122, pct: 12, color: 'bg-moss-500' }
+      ];
+      const faunaData = [
+        { name: 'Insecta (Serangga)', count: 200000, pct: 100, color: 'bg-moss-800' },
+        { name: 'Pisces (Ikan)', count: 4000, pct: 55, color: 'bg-moss-600' },
+        { name: 'Aves (Burung)', count: 1600, pct: 35, color: 'bg-olivegold-600' },
+        { name: 'Reptilia dan Amfibi', count: 1000, pct: 25, color: 'bg-olivegold-500' },
+        { name: 'Mamalia', count: 500, pct: 16, color: 'bg-moss-500' }
+      ];
+
+      const buildRows = (arr) => arr.map(d => `
+        <div>
+          <div class="flex justify-between text-[16px] font-extrabold text-moss-950 mb-1">
+            <span>${d.name}</span>
+            <span>${d.count.toLocaleString('id-ID')} spesies</span>
+          </div>
+          <div class="w-full h-4 bg-moss-100 rounded-full overflow-hidden">
+            <div class="h-full ${d.color} rounded-full" style="width: ${d.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('chart-flora').innerHTML = buildRows(floraData);
+      document.getElementById('chart-fauna').innerHTML = buildRows(faunaData);
+    }
+
+    const galleryData = {
+      kakatua: {
+        title: 'Kakatua Jambul Kuning (Cacatua sulphurea)',
+        category: '🚨 Kasus Eksploitasi & Penyelundupan',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cacatua_sulphurea_-Jurong_Bird_Park-8a.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Kakatua+Jambul+Kuning',
+        desc: 'Burung bernilai estetika tinggi yang kerap diburu untuk perdagangan ilegal. Aparat pernah menggagalkan penyelundupan 24 ekor dan 22 ekor lainnya yang dimasukkan dalam botol air mineral di kapal rute Papua–Surabaya.',
+        source: 'Sumber Foto: Wikimedia Commons (Cacatua sulphurea)'
+      },
+      harimau: {
+        title: 'Harimau Sumatra (Panthera tigris sumatrae)',
+        category: '🔴 Satwa Kritis • Populasi <400 Ekor',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Sumatran_Tiger_Berlin_Tierpark.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Harimau+Sumatra',
+        desc: 'Populasinya diperkirakan kurang dari 400 ekor (DLHK DIY, 2019). Sekitar 14 ekor mati diburu setiap bulan untuk diambil kulitnya yang berharga mahal.',
+        source: 'Sumber Foto: Wikimedia Commons (Panthera tigris sumatrae)'
+      },
+      pesut: {
+        title: 'Pesut Mahakam (Orcaella brevirostris)',
+        category: '🔴 Satwa Kritis • Populasi ±50 Ekor',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Irrawaddy_dolphin_at_the_Mekong_River.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Pesut+Mahakam',
+        desc: 'Lumba-lumba air tawar khas Sungai Mahakam yang tersisa sekitar 50 ekor. Kepunahannya akan menghilangkan daya tarik ekowisata Sungai Mahakam.',
+        source: 'Sumber Foto: Wikimedia Commons (Orcaella brevirostris)'
+      },
+      gajah: {
+        title: 'Gajah Endemis Kalimantan (Elephas maximus borneensis)',
+        category: '🔴 Aktivitas 2.2 • Status Genting (IUCN)',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Borneo_pygmy_elephant.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Gajah+Kalimantan',
+        desc: 'Jumlahnya diperkirakan hanya tersisa 30–80 ekor sehingga ditetapkan IUCN dalam status terancam punah atau genting.',
+        source: 'Sumber Foto: Wikimedia Commons (Borneo Pygmy Elephant)'
+      }
+    };
+
+    function openLightbox(key) {
+      SoundFX.click();
+      const data = galleryData[key];
+      const imgEl = document.getElementById('lb-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = data.fallback; };
+      imgEl.src = data.img;
+      document.getElementById('lb-category').textContent = data.category;
+      document.getElementById('lb-title').textContent = data.title;
+      document.getElementById('lb-desc').textContent = data.desc;
+      document.getElementById('lb-source').textContent = data.source;
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      SoundFX.click();
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    /* 5. GAME EDUKASI: ECO-DETECTIVE (4 MISI STUDI KASUS) */
+    const missions = [
+      {
+        id: 0,
+        badge: 'KASUS #1 • PENYELUNDUPAN',
+        icon: '🦜',
+        title: 'Kakatua Jambul Kuning',
+        loc: 'Jalur Kapal Papua → Surabaya',
+        brief: 'Aparat pelabuhan menemukan 24 ekor Kakatua Jambul Kuning dan 22 ekor lainnya disembunyikan di dalam botol air mineral di atas kapal.',
+        clues: [
+          'Bukti 1: Nilai estetika burung sangat indah sehingga dibayar mahal oleh kolektor satwa.',
+          'Bukti 2: Pengiriman dilakukan sembunyi-sembunyi tanpa dokumen konservasi resmi.',
+          'Bukti 3: Pengambilan satwa liar terus-menerus mengancam keberlanjutan populasinya di alam.'
+        ],
+        causes: [
+          'Perubahan musim hujan di wilayah timur Indonesia',
+          'Eksploitasi berlebihan & perdagangan satwa ilegal demi keuntungan pribadi',
+          'Kurangnya pohon bambu sebagai tempat bersarang'
+        ],
+        correctCause: 1,
+        solutions: [
+          'Memperketat pengawasan jalur laut, memberi sanksi hukum tegas, dan edukasi larangan memelihara satwa dilindungi',
+          'Membiarkan perdagangan berjalan agar harga burung semakin murah',
+          'Memindahkan seluruh burung Papua ke luar negeri'
+        ],
+        correctSol: 0
+      },
+      {
+        id: 1,
+        badge: 'KASUS #2 • PERBURUAN LIAR',
+        icon: '🐅',
+        title: 'Harimau Sumatra',
+        loc: 'Hutan Hujan Sumatra',
+        brief: 'Populasi Harimau Sumatra kini diperkirakan kurang dari 400 ekor (DLHK DIY, 2019), dan tidak kurang dari 14 ekor mati terbunuh setiap bulannya.',
+        clues: [
+          'Bukti 1: Ditemukan jerat pemburu liar di kawasan hutan habitat harimau.',
+          'Bukti 2: Kulit harimau diperjualbelikan dengan harga mahal sebagai hiasan rumah.',
+          'Bukti 3: Luas tutupan hutan menyusut akibat penebangan dan alih fungsi lahan.'
+        ],
+        causes: [
+          'Perburuan liar demi keuntungan ekonomi kulit & penyusutan habitat hutan',
+          'Harimau tidak mampu beradaptasi dengan curah hujan tinggi',
+          'Kelebihan populasi predator lain di Pulau Jawa'
+        ],
+        correctCause: 0,
+        solutions: [
+          'Menegakkan hukum tegas anti-perburuan, patroli hutan rutin, dan melindungi habitat hutan Sumatra',
+          'Menjadikan kulit harimau sebagai komoditas ekspor resmi',
+          'Mengurangi populasi seluruh hewan herbivora di hutan'
+        ],
+        correctSol: 0
+      },
+      {
+        id: 2,
+        badge: 'KASUS #3 • HABITAT PERAIRAN',
+        icon: '🐬',
+        title: 'Pesut Mahakam',
+        loc: 'Sungai Mahakam, Kalimantan Timur',
+        brief: 'Populasi Pesut Mahakam kini hanya tersisa sekitar 50 ekor. Jika punah, daya tarik wisata alam Sungai Mahakam pun akan hilang selamanya.',
+        clues: [
+          'Bukti 1: Aktivitas kapal dan pencemaran sungai mengganggu ruang hidup pesut.',
+          'Bukti 2: Penangkapan ikan yang tidak ramah lingkungan menjerat pesut secara tidak sengaja.',
+          'Bukti 3: Sikap kurang peduli terhadap kelestarian ekosistem sungai mempercepat penurunan populasi.'
+        ],
+        causes: [
+          'Kerusakan habitat perairan sungai, aktivitas manusia tak terkendali, dan rendahnya kepedulian lingkungan',
+          'Pesut bermigrasi secara alami ke Samudra Pasifik',
+          'Suhu air sungai yang terlalu dingin seperti kutub'
+        ],
+        correctCause: 0,
+        solutions: [
+          'Menetapkan zona konservasi Sungai Mahakam, mengatur lalu lintas sungai, dan melibatkan warga dalam ekowisata berkelanjutan',
+          'Menghentikan seluruh aliran Sungai Mahakam',
+          'Memindahkan pesut ke daerah gurun pasir'
+        ],
+        correctSol: 0
+      },
+      {
+        id: 3,
+        badge: 'KASUS #4 • AKTIVITAS 2.2 (IUCN)',
+        icon: '🐘',
+        title: 'Gajah Endemis Kalimantan',
+        loc: 'Hutan Kalimantan (Status Genting IUCN)',
+        brief: 'Jumlah Gajah Endemis Kalimantan tersisa sangat sedikit, diperkirakan hanya 30–80 ekor, sehingga ditetapkan IUCN sebagai spesies terancam punah/genting.',
+        clues: [
+          'Bukti 1: Pertumbuhan penduduk cepat memicu pembukaan lahan permukiman dan industri.',
+          'Bukti 2: Hutan habitat gajah terfragmentasi oleh penebangan pohon tanpa perhitungan.',
+          'Bukti 3: Menyempitnya koridor jelajah memicu konflik antara gajah dan manusia.'
+        ],
+        causes: [
+          'Penyempitan & kerusakan habitat hutan akibat alih fungsi lahan serta penebangan tanpa perhitungan',
+          'Gajah tidak menyukai tanaman hutan tropis',
+          'Tidak adanya curah hujan di Pulau Kalimantan'
+        ],
+        correctCause: 0,
+        solutions: [
+          'Melindungi koridor habitat hutan, melakukan rehabilitasi hutan, serta melibatkan masyarakat lokal dalam konservasi',
+          'Membuka lebih banyak lahan industri di tengah kawasan lindung',
+          'Membiarkan populasi berkurang secara alami tanpa perlindungan'
+        ],
+        correctSol: 0
+      }
+    ];
+
+    let activeMissionIdx = 0;
+    let missionState = missions.map(() => ({
+      cluesOpened: [false, false, false],
+      selectedCause: null,
+      selectedSol: null,
+      solved: false
+    }));
+
+    function renderMissionSelector() {
+      const box = document.getElementById('mission-selector');
+      box.innerHTML = '';
+      missions.forEach((m, idx) => {
+        const st = missionState[idx];
+        const isActive = idx === activeMissionIdx;
+        const btn = document.createElement('button');
+        btn.className = `px-4 py-3 rounded-2xl border-2 text-left transition cursor-pointer flex items-center justify-between gap-2 ${
+          isActive
+            ? 'bg-moss-700 text-white border-moss-800 shadow-md'
+            : st.solved
+              ? 'bg-emerald-50 text-emerald-950 border-emerald-400 hover:bg-emerald-100'
+              : 'bg-white text-moss-950 border-moss-300 hover:bg-moss-100'
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-2.5 truncate">
+            <span class="text-2xl">${m.icon}</span>
+            <div class="truncate">
+              <div class="text-[13px] font-bold opacity-80">Misi ${idx + 1}</div>
+              <div class="text-[16px] font-extrabold truncate">${m.title}</div>
+            </div>
+          </div>
+          <span class="text-xl shrink-0">${st.solved ? '✅' : isActive ? '🔎' : '🔒'}</span>
+        `;
+        btn.onclick = () => {
+          SoundFX.click();
+          activeMissionIdx = idx;
+          renderMission();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderMission() {
+      renderMissionSelector();
+      const m = missions[activeMissionIdx];
+      const st = missionState[activeMissionIdx];
+
+      document.getElementById('m-badge').textContent = m.badge;
+      document.getElementById('m-icon').textContent = m.icon;
+      document.getElementById('m-title').textContent = m.title;
+      document.getElementById('m-loc').textContent = '📍 ' + m.loc;
+      document.getElementById('m-brief').textContent = m.brief;
+
+      const statusEl = document.getElementById('m-status');
+      if (st.solved) {
+        statusEl.textContent = '✅ Kasus Terpecahkan (+25 Poin)';
+        statusEl.className = 'text-[15px] font-extrabold text-emerald-700';
+      } else {
+        statusEl.textContent = '🔍 Sedang Diselidiki';
+        statusEl.className = 'text-[15px] font-extrabold text-amber-700';
+      }
+
+      // Render Clues
+      const cluesBox = document.getElementById('m-clues');
+      cluesBox.innerHTML = '';
+      const openCount = st.cluesOpened.filter(Boolean).length;
+      document.getElementById('clue-counter').textContent = `${openCount}/3 Terbuka`;
+
+      m.clues.forEach((clueText, cIdx) => {
+        const opened = st.cluesOpened[cIdx];
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-4 py-3 rounded-2xl border-2 text-[15px] font-bold transition cursor-pointer ${
+          opened
+            ? 'bg-olivegold-50 border-olivegold-400 text-moss-950'
+            : 'bg-moss-100 border-moss-300 text-moss-900 hover:bg-moss-200'
+        }`;
+        btn.innerHTML = opened ? `📌 ${clueText}` : `🔎 Klik untuk memeriksa Bukti Lapangan #${cIdx + 1}`;
+        btn.onclick = () => {
+          if (!st.cluesOpened[cIdx]) {
+            st.cluesOpened[cIdx] = true;
+            SoundFX.clue();
+            renderMission();
+          }
+        };
+        cluesBox.appendChild(btn);
+      });
+
+      // Render Cause Options
+      const causeBox = document.getElementById('m-cause-opts');
+      causeBox.innerHTML = '';
+      m.causes.forEach((opt, oIdx) => {
+        const isSel = st.selectedCause === oIdx;
+        const btn = document.createElement('button');
+        btn.disabled = st.solved;
+        btn.className = `w-full text-left px-4 py-3 rounded-2xl border-2 text-[16px] font-bold transition ${
+          st.solved && oIdx === m.correctCause
+            ? 'bg-emerald-100 border-emerald-600 text-emerald-950'
+            : isSel
+              ? 'bg-moss-700 border-moss-800 text-white shadow'
+              : 'bg-moss-50 border-moss-200 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${opt}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          st.selectedCause = oIdx;
+          renderMission();
+        };
+        causeBox.appendChild(btn);
+      });
+
+      // Render Solution Options
+      const solBox = document.getElementById('m-sol-opts');
+      solBox.innerHTML = '';
+      m.solutions.forEach((opt, oIdx) => {
+        const isSel = st.selectedSol === oIdx;
+        const btn = document.createElement('button');
+        btn.disabled = st.solved;
+        btn.className = `w-full text-left px-4 py-3 rounded-2xl border-2 text-[16px] font-bold transition ${
+          st.solved && oIdx === m.correctSol
+            ? 'bg-emerald-100 border-emerald-600 text-emerald-950'
+            : isSel
+              ? 'bg-olivegold-500 border-olivegold-700 text-moss-950 shadow'
+              : 'bg-moss-50 border-moss-200 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${opt}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          st.selectedSol = oIdx;
+          renderMission();
+        };
+        solBox.appendChild(btn);
+      });
+
+      const fb = document.getElementById('m-feedback');
+      const submitBtn = document.getElementById('btn-submit-mission');
+      if (st.solved) {
+        fb.className = 'text-[17px] font-extrabold text-emerald-700 flex-1';
+        fb.textContent = '✅ Laporan investigasi diterima! Kasus ini telah terpecahkan.';
+        submitBtn.textContent = activeMissionIdx < missions.length - 1 ? 'Lanjut Kasus Berikutnya →' : 'Semua Kasus Ditinjau ✓';
+      } else {
+        fb.className = 'text-[17px] font-bold text-moss-800 flex-1';
+        fb.textContent = '💡 Buka bukti lapangan di kiri, lalu pilih analisis penyebab & solusi terbaik.';
+        submitBtn.textContent = '✓ Kirim Laporan Investigasi';
+      }
+
+      updateGameHUD();
+    }
+
+    function submitMission() {
+      const m = missions[activeMissionIdx];
+      const st = missionState[activeMissionIdx];
+      const fb = document.getElementById('m-feedback');
+
+      if (st.solved) {
+        if (activeMissionIdx < missions.length - 1) {
+          SoundFX.click();
+          activeMissionIdx++;
+          renderMission();
+        }
+        return;
+      }
+
+      if (st.selectedCause === null || st.selectedSol === null) {
+        SoundFX.wrong();
+        fb.className = 'text-[17px] font-extrabold text-amber-700 flex-1';
+        fb.textContent = '⚠️ Pilih jawaban untuk Langkah 1 (Penyebab) dan Langkah 2 (Solusi) terlebih dahulu!';
+        return;
+      }
+
+      if (st.selectedCause === m.correctCause && st.selectedSol === m.correctSol) {
+        st.solved = true;
+        st.cluesOpened = [true, true, true];
+        const totalSolved = missionState.filter(x => x.solved).length;
+        if (totalSolved === missions.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        renderMission();
+      } else {
+        SoundFX.wrong();
+        fb.className = 'text-[17px] font-extrabold text-red-700 flex-1';
+        fb.textContent = '❌ Analisis penyebab atau solusi belum tepat. Periksa kembali bukti lapangan di sebelah kiri!';
+      }
+    }
+
+    function updateGameHUD() {
+      const solvedCount = missionState.filter(s => s.solved).length;
+      document.getElementById('game-solved').textContent = solvedCount;
+      document.getElementById('game-score').textContent = solvedCount * 25;
+      if (solvedCount === missions.length) {
+        document.getElementById('game-complete-banner').classList.remove('hidden');
+      } else {
+        document.getElementById('game-complete-banner').classList.add('hidden');
+      }
+    }
+
+    function resetGame() {
+      SoundFX.click();
+      activeMissionIdx = 0;
+      missionState = missions.map(() => ({
+        cluesOpened: [false, false, false],
+        selectedCause: null,
+        selectedSol: null,
+        solved: false
+      }));
+      renderMission();
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 2 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Berdasarkan data Lembaga Ilmu Pengetahuan Indonesia (LIPI, 2014), jenis fauna dengan jumlah spesies terbanyak di Indonesia adalah...',
+        opts: ['A. Mamalia (500 spesies)', 'B. Reptilia dan amfibi (1.000 spesies)', 'C. Aves / burung (1.600 spesies)', 'D. Pisces / ikan (4.000 spesies)', 'E. Insecta / serangga (200.000 spesies)'],
+        ans: 4
+      },
+      {
+        q: 'Proses pengambilan sumber daya alam terbarukan secara terus-menerus sampai jumlahnya berkurang drastis dan keberlanjutannya terganggu disebut...',
+        opts: ['A. Konservasi in situ', 'B. Reboisasi hutan', 'C. Eksploitasi berlebihan (overexploitation)', 'D. Diversifikasi pangan', 'E. Regenerasi alami'],
+        ans: 2
+      },
+      {
+        q: 'Sebanyak 1.252 jenis tumbuhan Indonesia masuk dalam daftar merah ancaman kepunahan (Herliyanto, 2019). Manakah kelompok flora yang berstatus kritis akan habis?',
+        opts: ['A. Padi, jagung, dan singkong', 'B. Tengkawang, plalar, dan ulin/ulir', 'C. Jahe, kunyit, dan temulawak', 'D. Kelapa, sagu, dan tebu', 'E. Melati, mawar, dan kaktus'],
+        ans: 1
+      },
+      {
+        q: 'Berdasarkan Aktivitas 2.2 pada Buku Siswa, berapakah perkiraan jumlah Gajah Endemis Kalimantan yang tersisa hingga ditetapkan IUCN berstatus terancam punah/genting?',
+        opts: ['A. 30–80 ekor', 'B. 150–250 ekor', 'C. 400–500 ekor', 'D. 1.000–1.200 ekor', 'E. Lebih dari 2.500 ekor'],
+        ans: 0
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Keragaman flora dan fauna Indonesia jauh lebih tinggi dibanding Amerika Selatan dan Afrika yang sama-sama memiliki iklim tropis, dengan lebih dari 10% jenis flora dunia.',
+        ans: true
+      },
+      {
+        q: 'Dalam kasus penyelundupan satwa liar rute Papua–Surabaya, burung Kakatua Jambul Kuning diselundupkan di atas kapal dengan cara dimasukkan ke dalam botol air mineral.',
+        ans: true
+      },
+      {
+        q: 'Wilayah Indonesia bagian timur umumnya memiliki curah hujan lebih tinggi dan beriklim lebih basah dibandingkan wilayah Indonesia bagian barat.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Harimau Sumatra', right: 'Populasi <400 ekor; ±14 ekor/bulan mati diburu demi kulit' },
+      { id: 'm2', left: 'Pesut Mahakam', right: 'Tersisa ±50 ekor; kepunahannya mematikan wisata sungai' },
+      { id: 'm3', left: 'Tanaman Anggrek & Paku', right: 'Masing-masing berjumlah 4.000 spesies di Indonesia (LIPI)' },
+      { id: 'm4', left: 'Kayu Ulin', right: 'Tanaman hutan bernilai tinggi yang kian langka akibat eksploitasi' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu kartu di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN URUTAN STATUS DAFTAR MERAH
+    const correctOrder = [
+      { id: 1, text: 'Kritis (Ancaman kepunahan paling parah / segera habis)' },
+      { id: 2, text: 'Genting (Risiko kepunahan sangat tinggi di alam liar)' },
+      { id: 3, text: 'Rawan (Menghadapi risiko kepunahan tinggi di masa depan)' },
+      { id: 4, text: 'Hampir Terancam (Mendekati kriteria terancam punah)' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan kriteria Daftar Merah tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 status berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo pelajari kembali materi dan misi Eco-Detective!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu sangat memahami dinamika & masalah flora fauna Indonesia.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan ketelitianmu dalam menganalisis kasus lingkungan.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali bagian yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      renderLIPICharts();
+      renderMission();
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>

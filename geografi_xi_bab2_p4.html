@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geografi Kelas XI • Bab II Pertemuan 4 — Atlas Digital Fauna Dunia (Wallace)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- D3.js & TopoJSON untuk Peta Dunia Realistis (Natural Earth Projection) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'Segoe UI', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            moss: {
+              50: '#f8faef',
+              100: '#eff6d8',
+              200: '#d9f99d',
+              300: '#bef264',
+              400: '#a3e635',
+              500: '#84cc16',
+              600: '#65a30d',
+              700: '#4d7c0f',
+              800: '#3f6212',
+              900: '#2d4a0c',
+              950: '#1a2e05',
+            },
+            olivegold: {
+              50: '#fefce8',
+              100: '#fef9c3',
+              200: '#fef08a',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+              700: '#a16207',
+              800: '#854d0e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 25% 20%, #26400a 0%, #162806 58%, #0d1904 100%);
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #1a2e05;
+    }
+
+    /* Kontainer Utama 16:9 Landscape */
+    #stage {
+      width: min(99vw, calc(99vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      max-width: 100vw;
+      max-height: 100vh;
+      background-color: #f8faef;
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(163, 230, 53, 0.4);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Tekstur Organik Halus */
+    .bg-organic {
+      background-image:
+        radial-gradient(rgba(77, 124, 15, 0.06) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(202, 138, 4, 0.05) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Scrollbar Nyaman untuk Proyektor & PID */
+    .custom-scroll::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(77, 124, 15, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(77, 124, 15, 0.42);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(77, 124, 15, 0.72);
+      background-clip: content-box;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.2deg); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Interaksi Zona Peta SVG Atlas Dunia */
+    .map-zone {
+      cursor: pointer;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+    .map-zone:hover {
+      filter: brightness(1.14);
+    }
+    .map-zone.zone-active {
+      filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.92)) brightness(1.12);
+    }
+    .map-zone.zone-active path,
+    .map-zone.zone-active ellipse {
+      stroke: #fef08a !important;
+      stroke-width: 1.8px !important;
+    }
+
+    /* Tipografi Proyektor & PID */
+    .text-body-pid {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    .text-sub-pid {
+      font-size: 22px;
+      line-height: 1.35;
+    }
+    .text-title-pid {
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        overflow: auto;
+        height: auto;
+        min-height: 100vh;
+        padding: 8px;
+      }
+      #stage {
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 94vh;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE UTAMA 16:9 LANDSCAPE
+  ========================================================== -->
+  <div id="stage" class="bg-organic select-none">
+
+    <!-- =========================================================
+         LAYAR 1: SPLASH SCREEN (16:9)
+    ========================================================== -->
+    <section id="screen-splash" class="w-full h-full relative flex items-center justify-between px-12 py-10 bg-gradient-to-br from-moss-950 via-moss-900 to-moss-800 text-moss-50 overflow-hidden">
+      <!-- Ornamen Daun SVG -->
+      <svg class="absolute -top-14 -left-14 w-80 h-80 text-moss-400/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+        <path d="M10,190 L190,10" stroke="#facc15" stroke-width="2" stroke-opacity="0.3" />
+      </svg>
+      <svg class="absolute -bottom-16 -right-16 w-96 h-96 text-olivegold-400/10 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M10,190 C10,90 90,10 190,10 C190,110 110,190 10,190 Z" />
+      </svg>
+
+      <!-- Tombol Suara -->
+      <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+        class="sound-toggle-btn absolute top-5 right-6 z-30 flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white border border-moss-300/40 text-[15px] font-bold transition cursor-pointer">
+        <span class="sound-icon">🔊</span>
+        <span class="sound-label">Suara Aktif</span>
+      </button>
+
+      <!-- Konten Kiri Splash -->
+      <div class="relative z-10 max-w-3xl animate-fade-up">
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-olivegold-500/20 border border-olivegold-400/50 text-olivegold-200 text-[15px] font-bold tracking-wider uppercase mb-5">
+          <span class="w-2.5 h-2.5 rounded-full bg-olivegold-400 animate-ping"></span>
+          Atlas Digital Interaktif • Geografi Kelas XI
+        </div>
+
+        <h1 class="text-[32px] md:text-[38px] font-extrabold leading-tight text-white mb-4">
+          Keragaman Hayati Indonesia &amp; Dunia
+          <span class="block text-moss-300 text-[24px] md:text-[28px] mt-1">
+            Pertemuan 4: Persebaran Fauna Dunia (Alfred Russel Wallace)
+          </span>
+        </h1>
+
+        <p class="text-[18px] leading-relaxed text-moss-100/90 mb-8 max-w-2xl">
+          Jelajahi <strong>8 Zona Biogeografis Dunia</strong> menurut Alfred Russel Wallace (1876) melalui <strong>Atlas Digital Interaktif</strong>! Pelajari batas alam, iklim, dan galeri fauna khas tiap benua.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <button onclick="goToLogin()"
+            class="group inline-flex items-center gap-3 px-9 py-4 rounded-2xl bg-gradient-to-r from-olivegold-400 via-olivegold-500 to-moss-400 hover:from-olivegold-300 hover:to-moss-300 text-moss-950 font-extrabold text-[20px] shadow-xl shadow-black/30 transition transform hover:-translate-y-0.5 cursor-pointer">
+            <span>Buka Atlas Digital</span>
+            <svg class="w-6 h-6 transition-transform group-hover:translate-x-1.5" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </button>
+
+          <div class="border-l-2 border-moss-400/50 pl-4 text-[16px] text-moss-100 leading-snug">
+            <div class="font-extrabold text-olivegold-200">Wahyu Wardani, M.Pd.</div>
+            <div class="text-moss-200">SMAN 1 Mataraman • Geoedupedia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Globe Kompas Atlas Wallace -->
+      <div class="relative z-10 hidden lg:flex flex-col items-center justify-center w-80 animate-float">
+        <div class="absolute inset-0 rounded-full bg-olivegold-400/15 blur-2xl"></div>
+        <svg viewBox="0 0 320 320" class="w-72 h-72 drop-shadow-2xl">
+          <defs>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#1e3a8a" />
+            </linearGradient>
+            <linearGradient id="landGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#bef264" />
+              <stop offset="100%" stop-color="#4d7c0f" />
+            </linearGradient>
+          </defs>
+          <circle cx="160" cy="160" r="142" fill="none" stroke="#bef264" stroke-width="3" stroke-dasharray="10 7" opacity="0.7" />
+          <circle cx="160" cy="160" r="118" fill="url(#seaGrad)" stroke="#fef08a" stroke-width="4" />
+          <!-- Siluet Benua -->
+          <path d="M88,100 Q110,85 130,108 Q125,135 102,148 Q84,132 88,100 Z" fill="url(#landGrad)" />
+          <path d="M110,162 Q132,165 138,205 Q122,235 106,210 Q100,185 110,162 Z" fill="url(#landGrad)" />
+          <path d="M155,88 Q210,80 245,112 Q232,145 198,142 Q165,136 155,88 Z" fill="url(#landGrad)" />
+          <path d="M162,150 Q192,152 196,195 Q176,225 160,192 Z" fill="url(#landGrad)" />
+          <path d="M222,190 Q248,188 252,212 Q232,222 220,206 Z" fill="#facc15" />
+          <!-- Garis Lintang & Bujur -->
+          <ellipse cx="160" cy="160" rx="58" ry="118" fill="none" stroke="#fef08a" stroke-width="1.5" opacity="0.4" />
+          <line x1="42" y1="160" x2="278" y2="160" stroke="#fef08a" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.6" />
+          <!-- Pin Kompas -->
+          <polygon points="160,126 168,154 196,160 168,166 160,194 152,166 124,160 152,154" fill="#fef08a" stroke="#1a2e05" stroke-width="2" />
+        </svg>
+        <div class="mt-2 px-5 py-1.5 rounded-full bg-moss-950/80 border border-olivegold-400/60 text-olivegold-200 font-extrabold tracking-widest text-[16px] uppercase">
+          ATLAS WALLACE • P4
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: HALAMAN LOGIN SISWA (16:9)
+    ========================================================== -->
+    <section id="screen-login" class="hidden w-full h-full relative flex items-center justify-center p-8 bg-gradient-to-br from-moss-100 via-olivegold-50 to-moss-200">
+      <svg class="absolute top-0 left-0 w-56 h-56 text-moss-600/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+      <svg class="absolute bottom-0 right-0 w-64 h-64 text-olivegold-600/15 pointer-events-none rotate-180" viewBox="0 0 200 200" fill="currentColor">
+        <path d="M0,0 L180,0 C130,90 70,145 0,180 Z" />
+      </svg>
+
+      <div class="relative z-10 w-full max-w-2xl bg-white/95 rounded-3xl shadow-2xl border-2 border-moss-300 p-9 animate-fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-moss-600 to-moss-800 flex items-center justify-center text-3xl text-white shadow-md shrink-0">
+            🗺️
+          </div>
+          <div>
+            <h2 class="text-[28px] font-extrabold text-moss-950 leading-tight">Registrasi Penjelajah Atlas Dunia</h2>
+            <p class="text-[17px] text-moss-700">Lengkapi identitas siswa untuk menjelajahi 8 zona fauna Wallace dan mengikuti evaluasi.</p>
+          </div>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+          <div>
+            <label for="input-nama" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Nama Lengkap Siswa</label>
+            <input type="text" id="input-nama" placeholder="Ketik nama lengkap Anda di sini..."
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+          <div>
+            <label for="input-sekolah" class="block text-[16px] font-extrabold text-moss-900 uppercase tracking-wide mb-2">Asal Sekolah</label>
+            <input type="text" id="input-sekolah" placeholder="Contoh: SMAN 1 Mataraman"
+              class="w-full px-5 py-4 rounded-2xl border-2 border-moss-300 bg-moss-50 focus:bg-white focus:outline-none focus:ring-4 focus:ring-moss-400/40 focus:border-moss-600 text-[19px] font-semibold text-moss-950" />
+          </div>
+
+          <div id="login-error" class="hidden text-[16px] font-bold text-red-700 bg-red-50 border-2 border-red-300 rounded-2xl px-4 py-3">
+            ⚠️ Mohon lengkapi Nama Lengkap Siswa dan Asal Sekolah terlebih dahulu.
+          </div>
+
+          <div class="flex items-center gap-4 pt-2">
+            <button type="button" onclick="backToSplash()"
+              class="px-7 py-4 rounded-2xl border-2 border-moss-400 text-moss-900 hover:bg-moss-100 text-[18px] font-bold transition cursor-pointer">
+              ← Kembali
+            </button>
+            <button type="submit"
+              class="flex-1 py-4 px-7 rounded-2xl bg-gradient-to-r from-moss-700 to-moss-600 hover:from-moss-800 hover:to-moss-700 text-white font-extrabold text-[19px] shadow-lg transition cursor-pointer">
+              Buka Atlas Digital →
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: DASHBOARD UTAMA (TOP HORIZONTAL NAVBAR + WIDE CONTENT)
+    ========================================================== -->
+    <section id="screen-main" class="hidden w-full h-full flex flex-col">
+
+      <!-- HEADER ATAS + TOP HORIZONTAL NAVBAR -->
+      <header class="shrink-0 bg-gradient-to-r from-moss-950 via-moss-900 to-moss-800 text-white shadow-md z-30">
+        <!-- Baris 1: Identitas Mapel, Profil Siswa & Tombol Suara -->
+        <div class="px-6 py-2.5 flex items-center justify-between border-b border-moss-700/80 gap-4">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-olivegold-400/20 border border-olivegold-400/50 flex items-center justify-center text-xl shrink-0">
+              🗺️
+            </div>
+            <div class="truncate">
+              <div class="text-[14px] font-bold text-olivegold-300 tracking-wide uppercase">Geografi Kelas XI • Bab II Pertemuan 4</div>
+              <div class="text-[18px] font-extrabold text-white leading-tight truncate">Persebaran Fauna Dunia Menurut Alfred Russel Wallace</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="flex items-center gap-2.5 bg-moss-950/60 px-4 py-1.5 rounded-full border border-moss-500/50">
+              <div id="avatar-initial" class="w-8 h-8 rounded-full bg-olivegold-400 text-moss-950 font-extrabold text-[15px] flex items-center justify-center">S</div>
+              <div class="leading-tight">
+                <div id="display-nama" class="text-[15px] font-extrabold text-white">Nama Siswa</div>
+                <div id="display-sekolah" class="text-[14px] text-moss-200">Asal Sekolah</div>
+              </div>
+            </div>
+
+            <button onclick="logoutStudent()" title="Ganti Siswa"
+              class="px-3.5 py-2 rounded-xl bg-moss-800 hover:bg-red-800/80 border border-moss-600 text-[15px] font-bold text-moss-100 transition cursor-pointer">
+              🚪 Keluar
+            </button>
+
+            <button onclick="toggleSound()" title="Aktifkan/Matikan Suara"
+              class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-olivegold-500/20 hover:bg-olivegold-500/35 border border-olivegold-400/50 text-olivegold-100 text-[15px] font-bold transition cursor-pointer">
+              <span class="sound-icon">🔊</span>
+              <span class="sound-label hidden xl:inline">Suara</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Baris 2: MENU UTAMA HORIZONTAL (5 TOMBOL BESAR RAMAH PID) -->
+        <nav class="px-6 py-2 bg-moss-900/95 flex items-center justify-between gap-2.5 overflow-x-auto">
+          <button onclick="switchMenu('tujuan')" id="nav-tujuan"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-olivegold-400 text-moss-950 shadow">
+            <span>🎯</span> <span>Tujuan</span>
+          </button>
+          <button onclick="switchMenu('materi')" id="nav-materi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📚</span> <span>Materi Wallace</span>
+          </button>
+          <button onclick="switchMenu('atlas')" id="nav-atlas"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>🗺️</span> <span>Atlas Digital Dunia</span>
+          </button>
+          <button onclick="switchMenu('evaluasi')" id="nav-evaluasi"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>📝</span> <span>Evaluasi</span>
+          </button>
+          <button onclick="switchMenu('pengembang')" id="nav-pengembang"
+            class="nav-btn flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-[17px] font-extrabold transition cursor-pointer whitespace-nowrap bg-moss-800/80 text-moss-100 hover:bg-moss-700">
+            <span>👤</span> <span>Pengembang</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- AREA KONTEN UTAMA 100% WIDE LAYOUT -->
+      <main class="flex-1 w-full px-8 py-5 overflow-y-auto custom-scroll relative">
+
+        <!-- =====================================================
+             MENU 1: TUJUAN PEMBELAJARAN PERTEMUAN 4
+        ====================================================== -->
+        <div id="view-tujuan" class="menu-view animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">🎯 Tujuan Pembelajaran &amp; Konsep Biogeografi Wallace</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Bab II • Pertemuan 4</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-8 bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm">
+              <h3 class="text-sub-pid font-extrabold text-moss-800 mb-4 flex items-center gap-2">
+                <span>🌍</span> Indikator Pencapaian Pertemuan 4
+              </h3>
+              <ul class="space-y-3 text-body-pid text-moss-950">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Mengidentifikasi</strong> 8 zona persebaran fauna dunia menurut <strong>Alfred Russel Wallace (1876)</strong>: <em>Ethiopian, Palearktik, Nearktik, Neotropikal, Oriental, Australian, Oceanik, dan Antartik</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Menganalisis</strong> cakupan wilayah geografis, batas alami (seperti Gurun Sahara), dan pengaruh iklim terhadap daya dukung fauna di tiap zona.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-moss-600 text-white text-[15px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Memetakan</strong> fauna khas dan endemik masing-masing zona biogeografis melalui <strong>Atlas Digital Interaktif Dunia</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="lg:col-span-4 bg-gradient-to-br from-moss-800 to-moss-950 text-white rounded-3xl p-6 shadow-md flex flex-col justify-between">
+              <div>
+                <h3 class="text-sub-pid font-extrabold text-olivegold-300 mb-2">🌟 Profil Pelajar Pancasila</h3>
+                <p class="text-[17px] text-moss-100 mb-4">Nilai yang dikembangkan melalui eksplorasi Atlas Digital:</p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🧠</span> Bernalar Kritis
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">🗺️</span> Literasi Spasial &amp; Kreatif
+                </div>
+                <div class="flex items-center gap-3 bg-white/15 px-4 py-3 rounded-2xl text-[18px] font-extrabold">
+                  <span class="text-2xl">💪</span> Kemandirian
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kata Kunci Interaktif -->
+          <div class="bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sub-pid font-extrabold text-moss-900">🔑 Konsep Kunci Biogeografi Dunia (Klik untuk Melihat Makna)</h3>
+              <span class="text-[14px] font-bold text-moss-700 bg-moss-100 px-3 py-1 rounded-full">Glosarium Wallace</span>
+            </div>
+            <div id="keyword-chips" class="flex flex-wrap gap-3"></div>
+            <div id="keyword-detail" class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-400/70 text-body-pid text-moss-950"></div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 2: MATERI 8 ZONA WALLACE (3 SUB-TAB + FOTO REAL)
+        ====================================================== -->
+        <div id="view-materi" class="menu-view hidden animate-fade-up space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📚 Materi: 8 Zona Biogeografis Fauna Dunia (Wallace, 1876)</h2>
+            <span class="px-4 py-1.5 rounded-full bg-moss-200 text-moss-950 text-[15px] font-extrabold">Buku Siswa Hal. 90–101</span>
+          </div>
+
+          <!-- 3 Sub-Tab Materi -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <button onclick="switchSubTab('barat')" id="subtab-barat"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow">
+              1. Ethiopian &amp; Palearktik
+            </button>
+            <button onclick="switchSubTab('amerika')" id="subtab-amerika"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              2. Nearktik &amp; Neotropikal
+            </button>
+            <button onclick="switchSubTab('timur')" id="subtab-timur"
+              class="subtab-btn px-4 py-3 rounded-2xl text-[17px] font-extrabold border-2 transition cursor-pointer bg-white text-moss-900 border-moss-300 hover:bg-moss-100">
+              3. Oriental, Australian, Oceanik &amp; Antartik
+            </button>
+          </div>
+
+          <!-- SUB-TAB 1: ETHIOPIAN & PALEARKTIK -->
+          <div id="subview-barat" class="subtab-view grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Ethiopian -->
+            <div class="bg-white rounded-3xl border-2 border-amber-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-48 bg-amber-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lion_waiting_in_Namibia.jpg?width=800" alt="Singa Afrika - Wilayah Ethiopian" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/ca8a04/fefce8?text=Fauna+Ethiopian+(Singa)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-800/90 text-white text-[13px] font-extrabold">🦁 1. Wilayah Ethiopian</span>
+                <button type="button" onclick="openLightbox('ethiopian')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-2.5 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-amber-950">Afrika, Madagaskar &amp; Arab Selatan</h3>
+                <ul class="space-y-1.5 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Batas Alami:</strong> <strong>Gurun Sahara</strong> (terluas di dunia) membatasi Ethiopian dengan Palearktik di utara.</li>
+                  <li><strong>Fauna Khas Afrika:</strong> Gajah Afrika, badak Afrika, singa, citah, hyena, jerapah, zebra, antelop, gorila, simpanse, babun, trenggiling.</li>
+                  <li><strong>Endemik Khusus:</strong> <strong>Lemur &amp; kuda nil kecil</strong> (Madagaskar); <strong>Kuda Nil</strong> (endemik Sungai Nil, Mesir).</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-amber-800 hover:text-amber-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (Lion in Namibia)
+                </a>
+              </div>
+            </div>
+
+            <!-- Palearktik -->
+            <div class="bg-white rounded-3xl border-2 border-moss-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-48 bg-moss-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Grosser_Panda.JPG?width=800" alt="Panda Cina - Wilayah Palearktik" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/4d7c0f/fefce8?text=Fauna+Palearktik+(Panda)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-moss-900/90 text-olivegold-200 text-[13px] font-extrabold">🐼 2. Wilayah Palearktik (Terluas)</span>
+                <button type="button" onclick="openLightbox('palearktik')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-2.5 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-moss-950">Eropa, Rusia, Himalaya, Jepang &amp; Afrika Utara</h3>
+                <ul class="space-y-1.5 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Zona Paling Luas:</strong> Meliputi hampir seluruh Eropa, Rusia, dekat Kutub Utara s.d. Himalaya, Inggris s.d. Jepang, Selat Bering, dan Afrika paling utara.</li>
+                  <li><strong>Fauna Bertahan di Habitat Asli:</strong> <strong>Panda</strong> (Cina), <strong>unta</strong> (Afrika Utara), rusa kutub, kucing kutub, dan beruang kutub.</li>
+                  <li><strong>Fauna Lainnya:</strong> Kelinci, tikus, berbagai spesies anjing, kelelawar, landak, bison, bajing, dan kijang (sebagian menyebar ke zona lain).</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (Giant Panda)
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 2: NEARKTIK & NEOTROPIKAL -->
+          <div id="subview-amerika" class="subtab-view hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Nearktik -->
+            <div class="bg-white rounded-3xl border-2 border-teal-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-48 bg-teal-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/American_bison_k5680-1.jpg?width=800" alt="Bison Amerika - Wilayah Nearktik" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/0f766e/f0fdfa?text=Fauna+Nearktik+(Bison)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-teal-800/90 text-white text-[13px] font-extrabold">🦬 3. Wilayah Nearktik</span>
+                <button type="button" onclick="openLightbox('nearktik')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-2.5 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-teal-950">Amerika Utara &amp; Greenland</h3>
+                <ul class="space-y-1.5 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Ragam Bioma:</strong> Utara (taiga/konifer), tengah (padang rumput), timur (hutan gugur), Greenland (salju).</li>
+                  <li><strong>Fauna Khas:</strong> Ayam kalkun liar, tikus berkantung, <strong>bison</strong>, muskox, karibu, domba gunung, beruang cokelat, berang-berang, salamander, <strong>rakun</strong>.</li>
+                  <li><strong>Fakta Unik Rakun:</strong> Omnivora berbulu abu-abu tebal yang sangat pintar; mampu mengingat solusi permasalahan hingga <strong>3 tahun</strong>.</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-teal-800 hover:text-teal-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (American Bison, USDA)
+                </a>
+              </div>
+            </div>
+
+            <!-- Neotropikal -->
+            <div class="bg-white rounded-3xl border-2 border-emerald-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-48 bg-emerald-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Llama_lying_down.jpg?width=800" alt="Llama - Wilayah Neotropikal" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/047857/ecfdf5?text=Fauna+Neotropikal+(Llama)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-emerald-800/90 text-white text-[13px] font-extrabold">🦙 4. Wilayah Neotropikal</span>
+                <button type="button" onclick="openLightbox('neotropikal')"
+                  class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[14px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-6 space-y-2.5 flex-1">
+                <h3 class="text-sub-pid font-extrabold text-emerald-950">Amerika Tengah, Amerika Selatan &amp; Meksiko</h3>
+                <ul class="space-y-1.5 text-[16px] text-moss-950 list-disc pl-5 leading-relaxed">
+                  <li><strong>Wilayah Fauna Vertebrata:</strong> Beriklim tropis &amp; selatan sedang; kaya monyet, reptil, kelelawar penghisap darah, armadilo, kungkang, anaconda, kura-kura Galapagos.</li>
+                  <li><strong>Fauna Endemik:</strong> <strong>Ikan piranha &amp; belut listrik</strong> (Sungai Amazon), <strong>Llama</strong> (Gurun Atacama, Peru), tapir, kera hidung merah.</li>
+                  <li><strong>Fakta Ilmiah Piranha (2003):</strong> Lebih menyukai ikan atau bangkai membusuk dibanding menyerang manusia hidup.</li>
+                </ul>
+                <a href="https://commons.wikimedia.org/wiki/File:Llama_lying_down.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 pt-1 text-[13px] font-bold text-emerald-800 hover:text-emerald-950 underline">
+                  🔗 Sumber Gambar: Wikimedia Commons (Llama)
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-TAB 3: ORIENTAL, AUSTRALIAN, OCEANIK, ANTARTIK -->
+          <div id="subview-timur" class="subtab-view hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Oriental -->
+            <div class="bg-white rounded-3xl border-2 border-moss-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-moss-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG?width=800" alt="Orangutan - Wilayah Oriental" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/3f6212/fefce8?text=Fauna+Oriental+(Orangutan)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-moss-900/90 text-olivegold-200 text-[12px] font-extrabold">🦧 5. Wilayah Oriental</span>
+                <button type="button" onclick="openLightbox('oriental')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-moss-950">Asia Selatan, Indochina &amp; Indomalayan</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Meliputi India, Indochina, serta Indonesia bagian barat (Sumatra, Jawa, Kalimantan). Fauna khas: <strong>harimau, orangutan, gibbon, badak bercula satu, gajah, bekantan, tapir</strong>. Kemiripan dengan Ethiopian menunjukkan Asia Selatan/Tenggara pernah satu daratan dengan Afrika.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-moss-700 hover:text-moss-950 underline">🔗 Sumber: Wikimedia Commons (Orangutan)</a>
+              </div>
+            </div>
+
+            <!-- Australian -->
+            <div class="bg-white rounded-3xl border-2 border-orange-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-orange-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Koala_climbing_tree.jpg?width=800" alt="Koala - Wilayah Australian" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/c2410c/fff7ed?text=Fauna+Australian+(Koala)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-orange-800/90 text-white text-[12px] font-extrabold">🐨 6. Wilayah Australian</span>
+                <button type="button" onclick="openLightbox('australian')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-orange-950">Australia, Selandia Baru, Papua &amp; Maluku</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Terpisah jauh dari benua lain sehingga sangat khas. Fauna: <strong>kanguru, koala, wallaby, cocor bebek (mamalia bertelur), oposum layang, nokdiak (landak Irian), burung cendrawasih, kasuari, kakatua, dan betet</strong>.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-orange-800 hover:text-orange-950 underline">🔗 Sumber: Wikimedia Commons (Koala)</a>
+              </div>
+            </div>
+
+            <!-- Oceanik -->
+            <div class="bg-white rounded-3xl border-2 border-cyan-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-cyan-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/TeTuatahianui.jpg?width=800" alt="Burung Kiwi - Wilayah Oceanik" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/0e7490/ecfeff?text=Fauna+Oceanik+(Kiwi)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-cyan-800/90 text-white text-[12px] font-extrabold">🥝 7. Wilayah Oceanik</span>
+                <button type="button" onclick="openLightbox('oceanik')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-cyan-950">Kepulauan Samudra Pasifik &amp; Selandia Baru</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Merupakan pengembangan dari wilayah Australian daratan dengan spesifikasi fauna kepulauan tertentu. Fauna endemik utamanya adalah <strong>burung Kiwi</strong> dan reptil purba <strong>Sphenodon (Tuatara)</strong>.
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:TeTuatahianui.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-cyan-800 hover:text-cyan-950 underline">🔗 Sumber: Wikimedia Commons (Kiwi)</a>
+              </div>
+            </div>
+
+            <!-- Antartik -->
+            <div class="bg-white rounded-3xl border-2 border-sky-300 shadow-sm overflow-hidden flex flex-col">
+              <div class="relative h-40 bg-sky-100 overflow-hidden group">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emperor_Penguin_Manchot_empereur.jpg?width=800" alt="Penguin Kaisar - Wilayah Antartik" loading="lazy"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x500/0369a1/f0f9ff?text=Fauna+Antartik+(Penguin)';"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-sky-900/90 text-white text-[12px] font-extrabold">🐧 8. Wilayah Antartik</span>
+                <button type="button" onclick="openLightbox('antartik')"
+                  class="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-xl bg-white/90 hover:bg-olivegold-400 text-moss-950 text-[13px] font-extrabold shadow cursor-pointer">🔍 Perbesar</button>
+              </div>
+              <div class="p-4 space-y-1.5 flex-1">
+                <h4 class="text-[19px] font-extrabold text-sky-950">Benua Antartika &amp; Kutub Selatan</h4>
+                <p class="text-[15px] text-moss-900 leading-relaxed">
+                  Fauna tahan dingin ekstrem: <strong>Penguin Kaisar &amp; Adelie</strong>, <strong>Petrel Salju</strong>, Skuas, <strong>Anjing Laut Weddell &amp; Leopard</strong>, <strong>Paus Biru</strong>, <strong>Ikan Es (Icefish)</strong>, dan <strong>Krill</strong> (makanan utama paus &amp; penguin).
+                </p>
+                <a href="https://commons.wikimedia.org/wiki/File:Emperor_Penguin_Manchot_empereur.jpg" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-[13px] font-bold text-sky-800 hover:text-sky-950 underline">🔗 Sumber: Wikimedia Commons (Emperor Penguin)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 3: ATLAS DIGITAL INTERAKTIF 8 ZONA WALLACE
+        ====================================================== -->
+        <div id="view-atlas" class="menu-view hidden animate-fade-up space-y-4">
+          <!-- Header Atlas + Toggle Mode Eksplorasi vs Tebak Zona -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <div>
+              <h2 class="text-title-pid font-extrabold text-moss-950">🗺️ Atlas Digital Interaktif: 8 Zona Fauna Wallace</h2>
+              <p class="text-[16px] text-moss-800">Klik langsung wilayah benua/zona pada peta dunia untuk menampilkan profil geografis, batas alam, dan fauna khasnya!</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button onclick="setAtlasMode('explore')" id="btn-atlas-explore"
+                class="px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition">
+                🧭 Mode Eksplorasi
+              </button>
+              <button onclick="setAtlasMode('quiz')" id="btn-atlas-quiz"
+                class="px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition">
+                🎯 Tantangan Peta (<span id="atlas-quiz-score">0</span>/8)
+              </button>
+            </div>
+          </div>
+
+          <!-- Bar Tantangan Peta (Tampil saat Mode Tantangan) -->
+          <div id="atlas-quiz-bar" class="hidden p-4 rounded-2xl bg-olivegold-100 border-2 border-olivegold-500 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-1">
+              <span class="text-3xl">🎯</span>
+              <div>
+                <div class="text-[14px] font-extrabold uppercase text-olivegold-800" id="aq-step">Tantangan Peta 1 dari 8</div>
+                <div class="text-[18px] font-extrabold text-moss-950" id="aq-prompt">Klik pada peta zona asal fauna...</div>
+              </div>
+            </div>
+            <div id="aq-feedback" class="text-[17px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- Grid Utama Atlas: Peta SVG Dunia (7 Kolom) + Panel Info Zona (5 Kolom) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Panel Kiri: Peta Dunia Realistis D3 + Tombol Cepat 8 Zona -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-4 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <!-- Kontainer Peta Dunia Realistis 8 Zona Wallace -->
+              <div id="wallace-map-container" class="rounded-2xl overflow-hidden border-2 border-moss-300 bg-[#075985] relative" style="height: 320px;">
+                <svg id="wallace-map" viewBox="0 0 840 430" class="w-full h-full block"></svg>
+                <!-- Indikator Memuat Peta -->
+                <div id="map-loading" class="absolute inset-0 flex items-center justify-center bg-[#075985]/90 text-white font-extrabold text-[17px]">
+                  🌍 Memuat peta dunia realistis...
+                </div>
+                <!-- Tooltip Melayang Saat Hover -->
+                <div id="map-tooltip" class="hidden pointer-events-none absolute z-20 px-3.5 py-1.5 rounded-xl bg-moss-950/92 text-olivegold-200 border border-olivegold-400/60 text-[14px] font-extrabold shadow-lg whitespace-nowrap"></div>
+                <!-- Badge Proyeksi Peta -->
+                <div class="pointer-events-none absolute bottom-2 left-2.5 px-2.5 py-1 rounded-lg bg-moss-950/75 text-moss-100 text-[11px] font-bold">
+                  Proyeksi Natural Earth • 8 Zona Biogeografis Wallace (1876)
+                </div>
+              </div>
+
+              <!-- 8 Tombol Cepat Zona Wallace -->
+              <div class="grid grid-cols-4 gap-2" id="atlas-quick-btns"></div>
+            </div>
+
+            <!-- Panel Kanan: Profil Detail Zona Terpilih -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-moss-300 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="at-badge" class="px-3.5 py-1 rounded-full bg-moss-700 text-white text-[13px] font-extrabold uppercase">Zona Wallace #5</span>
+                  <button type="button" onclick="openLightbox(activeAtlasZone)"
+                    class="px-3 py-1 rounded-xl bg-olivegold-100 hover:bg-olivegold-300 text-moss-950 text-[13px] font-extrabold cursor-pointer">
+                    🔍 Perbesar Foto Fauna
+                  </button>
+                </div>
+
+                <!-- Foto Fauna Khas Zona -->
+                <div class="relative h-36 rounded-2xl overflow-hidden border-2 border-moss-200 bg-moss-100">
+                  <img id="at-img" src="" alt="Fauna Zona" class="w-full h-full object-cover" />
+                  <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent px-4 py-2 text-white">
+                    <div id="at-title" class="text-[20px] font-extrabold leading-tight">Wilayah Oriental</div>
+                  </div>
+                </div>
+
+                <div class="space-y-2.5 text-[15px] text-moss-950">
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">📍 Cakupan Wilayah:</div>
+                    <div id="at-region" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-olivegold-50 border border-olivegold-300">
+                    <div class="font-extrabold text-olivegold-800">🐾 Fauna Khas &amp; Endemik:</div>
+                    <div id="at-fauna" class="leading-snug">-</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-moss-50 border border-moss-200">
+                    <div class="font-extrabold text-moss-800">💡 Ciri Khusus / Fakta Geografis:</div>
+                    <div id="at-fact" class="leading-snug">-</div>
+                  </div>
+                </div>
+
+                <div id="at-source-wrap" class="text-[13px] font-bold text-moss-700"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 4: EVALUASI INTERAKTIF (4 JENIS SOAL — 100 POIN)
+        ====================================================== -->
+        <div id="view-evaluasi" class="menu-view hidden animate-fade-up space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-moss-200 pb-3">
+            <h2 class="text-title-pid font-extrabold text-moss-950">📝 Evaluasi Pertemuan 4 (4 Jenis Soal)</h2>
+            <button onclick="showEvalResult()"
+              class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-olivegold-500 to-olivegold-600 hover:from-olivegold-600 hover:to-olivegold-700 text-white text-[17px] font-extrabold shadow-md transition cursor-pointer">
+              🏆 Periksa &amp; Lihat Nilai
+            </button>
+          </div>
+
+          <!-- Stepper 4 Jenis Soal -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchEvalTab(1)" id="etab-1" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-moss-700 text-white border-moss-700 cursor-pointer">
+              A. Pilihan Ganda (4)
+            </button>
+            <button onclick="switchEvalTab(2)" id="etab-2" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              B. Benar / Salah (3)
+            </button>
+            <button onclick="switchEvalTab(3)" id="etab-3" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              C. Menjodohkan (4)
+            </button>
+            <button onclick="switchEvalTab(4)" id="etab-4" class="etab-btn px-4 py-3 rounded-2xl text-[16px] font-extrabold border-2 bg-white text-moss-900 border-moss-300 hover:bg-moss-100 cursor-pointer">
+              D. Menyusun Lintang (4)
+            </button>
+          </div>
+
+          <!-- BAGIAN A: PILIHAN GANDA -->
+          <div id="eval-part-1" class="eval-part space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian A — Pilihan Ganda (A–E):</strong> Pilih satu jawaban paling tepat! (4 soal × 8 poin = 32 poin)
+            </div>
+            <div id="pg-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN B: BENAR / SALAH -->
+          <div id="eval-part-2" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian B — Benar atau Salah:</strong> Tentukan kebenaran pernyataan tentang zona fauna Wallace! (3 soal × 6 poin = 18 poin)
+            </div>
+            <div id="bs-container" class="space-y-4"></div>
+          </div>
+
+          <!-- BAGIAN C: MENJODOHKAN -->
+          <div id="eval-part-3" class="eval-part hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <span><strong>Bagian C — Menjodohkan:</strong> Cocokkan zona biogeografis Wallace di kiri dengan fauna khasnya di kanan! (30 poin)</span>
+              <button onclick="resetMatching()" class="px-4 py-1.5 rounded-xl bg-white border-2 border-moss-400 text-moss-900 text-[15px] font-extrabold hover:bg-moss-50 cursor-pointer">↺ Reset</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="space-y-3" id="match-left"></div>
+              <div class="space-y-3" id="match-right"></div>
+            </div>
+            <div id="match-feedback" class="text-[18px] font-extrabold text-moss-900"></div>
+          </div>
+
+          <!-- BAGIAN D: MENYUSUN URUTAN -->
+          <div id="eval-part-4" class="eval-part hidden space-y-4">
+            <div class="text-[17px] font-semibold text-moss-900 bg-moss-100 px-5 py-3 rounded-2xl border border-moss-300">
+              <strong>Bagian D — Menyusun Urutan Geografis (Utara ke Selatan):</strong> Urutkan 4 zona fauna Wallace berikut dari wilayah <em>Belahan Bumi Paling Utara</em> menuju <em>Kutub Selatan</em>! (20 poin)
+            </div>
+            <div id="order-container" class="space-y-3"></div>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <button onclick="checkOrderAnswer()"
+                class="px-7 py-3 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[17px] font-extrabold shadow cursor-pointer">
+                ✓ Cek Urutan
+              </button>
+              <span id="order-feedback" class="text-[18px] font-extrabold"></span>
+            </div>
+          </div>
+
+          <!-- BAGIAN 5: KARTU HASIL EVALUASI -->
+          <div id="eval-part-5" class="eval-part hidden">
+            <div class="bg-white rounded-3xl p-8 border-2 border-moss-400 shadow-lg text-center max-w-3xl mx-auto">
+              <div class="text-5xl mb-2">🏆</div>
+              <h3 class="text-[28px] font-extrabold text-moss-950">Hasil Evaluasi Pertemuan 4</h3>
+              <p class="text-[19px] text-moss-800 mb-6">
+                <strong id="res-nama" class="text-moss-950">-</strong> &nbsp;•&nbsp; <span id="res-sekolah">-</span>
+              </p>
+
+              <div class="flex flex-wrap items-center justify-center gap-6 mb-6">
+                <div class="px-9 py-4 rounded-3xl bg-gradient-to-br from-moss-700 to-moss-900 text-white shadow-md">
+                  <div class="text-[15px] uppercase tracking-wider text-olivegold-300 font-bold">Nilai Akhir</div>
+                  <div id="res-total" class="text-[52px] font-extrabold leading-none mt-1">0</div>
+                </div>
+                <div class="text-left max-w-sm">
+                  <div class="text-[15px] text-moss-600 font-extrabold uppercase">Predikat</div>
+                  <div id="res-predikat" class="text-[26px] font-extrabold text-moss-950">-</div>
+                  <div id="res-pesan" class="text-[17px] text-moss-800 mt-1">-</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6 text-[16px]">
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Pilihan Ganda</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-pg">0 / 32</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Benar / Salah</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-bs">0 / 18</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menjodohkan</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-match">0 / 30</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-moss-50 border-2 border-moss-200">
+                  <div class="text-moss-700 font-bold">Menyusun</div>
+                  <div class="text-[20px] font-extrabold text-moss-950" id="res-order">0 / 20</div>
+                </div>
+              </div>
+
+              <button onclick="resetAllEvaluation()"
+                class="px-8 py-3.5 rounded-2xl bg-moss-700 hover:bg-moss-800 text-white text-[18px] font-extrabold shadow transition cursor-pointer">
+                ↺ Ulangi Evaluasi
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================
+             MENU 5: IDENTITAS PENGEMBANG & REFERENSI GAMBAR
+        ====================================================== -->
+        <div id="view-pengembang" class="menu-view hidden animate-fade-up py-4 flex items-center justify-center">
+          <div class="w-full max-w-4xl bg-white rounded-3xl border-2 border-moss-300 shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-moss-900 via-moss-800 to-moss-700 p-8 text-white flex flex-wrap items-center gap-6">
+              <div class="w-24 h-24 rounded-3xl bg-olivegold-400 text-moss-950 flex items-center justify-center text-4xl font-extrabold shadow-inner border-4 border-white/50 shrink-0">
+                WW
+              </div>
+              <div>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-[14px] font-extrabold uppercase tracking-wider mb-1.5">Pengembang Media Pembelajaran</span>
+                <h2 class="text-[30px] font-extrabold leading-tight">Wahyu Wardani, M.Pd.</h2>
+                <p class="text-[19px] text-moss-100 font-semibold">Unit Kerja: SMAN 1 Mataraman</p>
+              </div>
+            </div>
+
+            <div class="p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200">
+                  <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-pink-700">Instagram</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">@Geoedupedia</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-red-50 border-2 border-red-200">
+                  <div class="w-14 h-14 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[14px] font-extrabold uppercase text-red-700">YouTube Channel</div>
+                    <div class="text-[20px] font-extrabold text-moss-950">Geoedupedia</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-moss-50 border-2 border-moss-200 text-[17px] text-moss-950 leading-relaxed">
+                <strong>📚 Referensi Materi:</strong> Buku Siswa <em>Geografi untuk SMA/MA Kelas XI (Edisi Revisi)</em>, Bab II: Keragaman Hayati Indonesia dan Dunia — Subbab B.2 Persebaran Flora Fauna Dunia Menurut Alfred Russel Wallace (Halaman 90–101) — Kemendikbudristek.
+              </div>
+
+              <!-- Daftar Link Sumber Referensi Gambar Fauna -->
+              <div class="p-5 rounded-2xl bg-olivegold-50 border-2 border-olivegold-300 text-[15px] text-moss-950 space-y-2">
+                <div class="text-[17px] font-extrabold text-moss-900">🖼️ Referensi Sumber Gambar Fauna Dunia (Wikimedia Commons):</div>
+                <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 list-disc pl-5">
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Ethiopian — Singa Afrika (Namibia)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Palearktik — Giant Panda (Cina)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Nearktik — Bison Amerika (USDA)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Llama_lying_down.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Neotropikal — Llama (Amerika Selatan)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Oriental — Orangutan (Borneo)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Australian — Koala (Australia)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:TeTuatahianui.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Oceanik — Burung Kiwi (Selandia Baru)</a></li>
+                  <li><a href="https://commons.wikimedia.org/wiki/File:Emperor_Penguin_Manchot_empereur.jpg" target="_blank" rel="noopener noreferrer" class="text-moss-800 hover:text-moss-950 underline font-semibold">Antartik — Penguin Kaisar (Antartika)</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </section>
+
+    <!-- =========================================================
+         MODAL LIGHTBOX: PERBESAR FOTO FAUNA DUNIA
+    ========================================================== -->
+    <div id="image-lightbox" onclick="closeLightbox()"
+      class="hidden absolute inset-0 z-50 bg-moss-950/85 backdrop-blur-sm flex items-center justify-center p-6 animate-fade-up">
+      <div onclick="event.stopPropagation()"
+        class="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-olivegold-400 flex flex-col">
+        <div class="flex items-center justify-between px-6 py-4 bg-moss-900 text-white">
+          <div>
+            <div id="lb-category" class="text-[13px] font-extrabold uppercase tracking-wider text-olivegold-300">Zona Wallace</div>
+            <h3 id="lb-title" class="text-[24px] font-extrabold leading-tight">Judul</h3>
+          </div>
+          <button onclick="closeLightbox()"
+            class="px-5 py-2.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-[16px] font-extrabold shadow transition cursor-pointer">
+            ✕ Tutup
+          </button>
+        </div>
+        <div class="bg-moss-950 flex items-center justify-center" style="max-height: 58vh;">
+          <img id="lb-img" src="" alt="Foto Fauna Dunia" class="w-full h-full max-h-[58vh] object-contain" />
+        </div>
+        <div class="p-5 bg-moss-50 border-t-2 border-moss-200">
+          <p id="lb-desc" class="text-[18px] text-moss-950 leading-relaxed"></p>
+          <div id="lb-source" class="text-[14px] text-moss-700 font-semibold mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO, NAVIGASI, ATLAS DIGITAL, EVALUASI
+  ========================================================== -->
+  <script>
+    /* 1. WEB AUDIO API SOUND GENERATOR */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.12, volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SoundFX = {
+      click: () => playTone(520, 'sine', 0.08, 0.09),
+      correct: () => {
+        playTone(587.33, 'triangle', 0.12, 0.14, 0);
+        playTone(880, 'triangle', 0.18, 0.14, 0.1);
+      },
+      wrong: () => {
+        playTone(220, 'sawtooth', 0.14, 0.09, 0);
+        playTone(175, 'sawtooth', 0.18, 0.09, 0.12);
+      },
+      celebrate: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.22, 0.14, i * 0.1));
+      }
+    };
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.querySelectorAll('.sound-icon').forEach(el => el.textContent = soundEnabled ? '🔊' : '🔇');
+      document.querySelectorAll('.sound-label').forEach(el => el.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati');
+      if (soundEnabled) SoundFX.click();
+    }
+
+    /* 2. SPLASH, LOGIN & NAVIGASI ATAS */
+    function goToLogin() {
+      SoundFX.click();
+      document.getElementById('screen-splash').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+      document.getElementById('input-nama').focus();
+    }
+
+    function backToSplash() {
+      SoundFX.click();
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-splash').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const nama = document.getElementById('input-nama').value.trim();
+      const sekolah = document.getElementById('input-sekolah').value.trim();
+      const errBox = document.getElementById('login-error');
+
+      if (!nama || !sekolah) {
+        SoundFX.wrong();
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      SoundFX.correct();
+      errBox.classList.add('hidden');
+
+      document.getElementById('display-nama').textContent = nama;
+      document.getElementById('display-sekolah').textContent = sekolah;
+      document.getElementById('avatar-initial').textContent = nama.charAt(0).toUpperCase();
+      document.getElementById('res-nama').textContent = nama;
+      document.getElementById('res-sekolah').textContent = sekolah;
+
+      document.getElementById('screen-login').classList.add('hidden');
+      document.getElementById('screen-main').classList.remove('hidden');
+      switchMenu('tujuan');
+    }
+
+    function logoutStudent() {
+      SoundFX.click();
+      document.getElementById('screen-main').classList.add('hidden');
+      document.getElementById('screen-login').classList.remove('hidden');
+    }
+
+    function switchMenu(menuId) {
+      SoundFX.click();
+      document.querySelectorAll('.menu-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + menuId).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-olivegold-400', 'text-moss-950', 'shadow');
+        btn.classList.add('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+      });
+      const activeBtn = document.getElementById('nav-' + menuId);
+      activeBtn.classList.add('bg-olivegold-400', 'text-moss-950', 'shadow');
+      activeBtn.classList.remove('bg-moss-800/80', 'text-moss-100', 'hover:bg-moss-700');
+
+      const mainEl = document.querySelector('#screen-main main');
+      if (mainEl) mainEl.scrollTop = 0;
+    }
+
+    /* 3. KATA KUNCI INTERAKTIF (MENU 1) */
+    const keywords = [
+      { key: 'Alfred Russel Wallace (1876)', desc: 'Ilmuwan biogeografi yang membagi wilayah persebaran fauna dunia menjadi 8 zona utama dengan garis khayal: Ethiopian, Palearktik, Nearktik, Neotropikal, Oriental, Australian, Oceanik, dan Antartik.' },
+      { key: 'Gurun Sahara', desc: 'Padang pasir/gurun terluas di dunia yang menjadi pembatas alami (barier geografis) antara wilayah Ethiopian di Afrika dengan wilayah Palearktik di utara.' },
+      { key: 'Daya Dukung Iklim', desc: 'Kemampuan suatu bioma menyediakan makanan bagi penghuninya. Iklim memengaruhi vegetasi secara langsung, dan vegetasi menentukan jenis fauna yang mampu hidup di wilayah tersebut.' },
+      { key: 'Sphenodon & Kiwi', desc: 'Dua fauna endemik utama wilayah Oceanik (Selandia Baru & kepulauan Pasifik) yang merupakan pengembangan spesifik dari wilayah Australian daratan.' },
+      { key: 'Krill (Antartik)', desc: 'Krustasea kecil (invertebrata laut) di perairan Antartika yang menjadi sumber makanan utama bagi Paus Biru dan Penguin.' }
+    ];
+
+    function initKeywords() {
+      const container = document.getElementById('keyword-chips');
+      container.innerHTML = '';
+      keywords.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer ${idx === 0 ? 'bg-moss-700 text-white border-moss-700 shadow' : 'bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200'}`;
+        btn.textContent = item.key;
+        btn.onclick = () => {
+          SoundFX.click();
+          container.querySelectorAll('button').forEach(b => {
+            b.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-50 text-moss-900 border-moss-300 hover:bg-moss-200';
+          });
+          btn.className = 'px-5 py-2.5 rounded-2xl text-[16px] font-extrabold border-2 transition cursor-pointer bg-moss-700 text-white border-moss-700 shadow';
+          document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${item.key}:</strong> ${item.desc}`;
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById('keyword-detail').innerHTML = `<strong class="text-moss-950">${keywords[0].key}:</strong> ${keywords[0].desc}`;
+    }
+
+    /* 4. MATERI SUB-TAB & DATA 8 ZONA WALLACE */
+    function switchSubTab(tabId) {
+      SoundFX.click();
+      document.querySelectorAll('.subtab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('subview-' + tabId).classList.remove('hidden');
+
+      document.querySelectorAll('.subtab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      const active = document.getElementById('subtab-' + tabId);
+      active.classList.add('bg-moss-700', 'text-white', 'border-moss-700', 'shadow');
+      active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+    }
+
+    const wallaceZones = {
+      ethiopian: {
+        num: 1, icon: '🦁', name: 'Wilayah Ethiopian', short: 'Ethiopian', color: '#d97706',
+        region: 'Seluruh Benua Afrika, Pulau Madagaskar, dan sebagian daratan Arab bagian selatan.',
+        fauna: 'Gajah Afrika, singa, citah, hyena, jerapah, zebra, antelop, gorila, simpanse, babun, trenggiling; Lemur & kuda nil kecil (Madagaskar); Kuda Nil (endemik Sungai Nil, Mesir).',
+        fact: 'Gurun Sahara di utara menjadi pembatas alami antara wilayah Ethiopian dan wilayah Palearktik.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Lion_waiting_in_Namibia.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/ca8a04/fefce8?text=Fauna+Ethiopian+(Singa)',
+        source: 'Wikimedia Commons (Lion waiting in Namibia)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lion_waiting_in_Namibia.jpg'
+      },
+      palearktik: {
+        num: 2, icon: '🐼', name: 'Wilayah Palearktik', short: 'Palearktik', color: '#65a30d',
+        region: 'Hampir seluruh Eropa, Rusia, Kutub Utara s.d. Pegunungan Himalaya, Inggris s.d. Jepang, Selat Bering, dan Afrika paling utara.',
+        fauna: 'Panda (Cina), unta (Afrika Utara), rusa kutub, kucing kutub, beruang kutub, kelinci, tikus, anjing, kelelawar, landak, bison, bajing, dan kijang.',
+        fact: 'Merupakan zona biogeografis paling luas di antara seluruh zona Wallace dengan variasi suhu, curah hujan, dan tanah yang sangat beragam.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grosser_Panda.JPG?width=800',
+        fallback: 'https://placehold.co/800x500/4d7c0f/fefce8?text=Fauna+Palearktik+(Panda)',
+        source: 'Wikimedia Commons (Giant Panda)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG'
+      },
+      nearktik: {
+        num: 3, icon: '🦬', name: 'Wilayah Nearktik', short: 'Nearktik', color: '#0d9488',
+        region: 'Amerika Serikat, Amerika Utara dekat Kutub Utara, dan Greenland.',
+        fauna: 'Bison, ayam kalkun liar, tikus berkantung, muskox, karibu, domba gunung, beruang cokelat, berang-berang, salamander, tupai, kungkang, dan rakun.',
+        fact: 'Memiliki 4 corak bioma: utara (taiga/konifer), tengah (padang rumput), timur (hutan gugur), Greenland (salju). Rakun sangat pintar & ingat solusi hingga 3 tahun.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/American_bison_k5680-1.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/0f766e/f0fdfa?text=Fauna+Nearktik+(Bison)',
+        source: 'Wikimedia Commons (American Bison, USDA)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg'
+      },
+      neotropikal: {
+        num: 4, icon: '🦙', name: 'Wilayah Neotropikal', short: 'Neotropikal', color: '#10b981',
+        region: 'Amerika Tengah, Amerika Selatan, dan sebagian besar Meksiko (tropis & selatan iklim sedang).',
+        fauna: 'Ikan piranha & belut listrik (Amazon), Llama (Gurun Atacama, Peru), tapir, kera hidung merah, kungkang, armadilo, kelelawar penghisap darah, anaconda, kura-kura Galapagos.',
+        fact: 'Terkenal sebagai wilayah fauna vertebrata yang sangat beraneka ragam. Penelitian 2003 menunjukkan piranha lebih menyukai ikan atau bangkai membusuk.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Llama_lying_down.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/047857/ecfdf5?text=Fauna+Neotropikal+(Llama)',
+        source: 'Wikimedia Commons (Llama)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Llama_lying_down.jpg'
+      },
+      oriental: {
+        num: 5, icon: '🦧', name: 'Wilayah Oriental', short: 'Oriental', color: '#3f6212',
+        region: 'Asia Selatan & Asia Tenggara: India, Indochina (Kamboja, Laos, Vietnam), serta Indomalayan (Malaysia, Sumatra, Jawa, Kalimantan, Filipina).',
+        fauna: 'Harimau, orangutan, gibbon, badak bercula satu & dua, gajah, banteng, rusa, bekantan, babi rusa, tapir, serta endemik Nusantara (Komodo & Anoa).',
+        fact: 'Adanya jenis hewan yang mirip dengan wilayah Ethiopian menunjukkan bahwa Asia Selatan & Asia Tenggara pernah menjadi satu daratan dengan Afrika.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG?width=800',
+        fallback: 'https://placehold.co/800x500/3f6212/fefce8?text=Fauna+Oriental+(Orangutan)',
+        source: 'Wikimedia Commons (Orangutan, Borneo)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Orang_Utan,_Semenggok_Forest_Reserve,_Sarawak,_Borneo,_Malaysia.JPG'
+      },
+      australian: {
+        num: 6, icon: '🐨', name: 'Wilayah Australian', short: 'Australian', color: '#ea580c',
+        region: 'Benua Australia, Selandia Baru, Papua (Irian), Maluku, dan pulau-pulau di sekitarnya.',
+        fauna: 'Kanguru, koala, wallaby, cocor bebek (mamalia bertelur), oposum layang, kanguru pohon, nokdiak (landak Irian), burung cendrawasih, kasuari, kakatua, dan betet.',
+        fact: 'Kondisi lingkungan dan faunanya sangat mencolok dan unik karena letaknya yang terpisah jauh dari benua-benua lainnya.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Koala_climbing_tree.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/c2410c/fff7ed?text=Fauna+Australian+(Koala)',
+        source: 'Wikimedia Commons (Koala climbing tree)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg'
+      },
+      oceanik: {
+        num: 7, icon: '🥝', name: 'Wilayah Oceanik', short: 'Oceanik', color: '#06b6d4',
+        region: 'Kawasan kepulauan di Samudra Pasifik, meliputi Selandia Baru dan pulau-pulau kecil di sekitar Oceania.',
+        fauna: 'Fauna endemik utama: Burung Kiwi dan Sphenodon (Tuatara); jenis lainnya mirip dengan wilayah Australian.',
+        fact: 'Merupakan pengembangan dari wilayah Australian daratan dengan spesifikasi fauna kepulauan Pasifik yang khas.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/TeTuatahianui.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/0e7490/ecfeff?text=Fauna+Oceanik+(Kiwi)',
+        source: 'Wikimedia Commons (North Island Brown Kiwi)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:TeTuatahianui.jpg'
+      },
+      antartik: {
+        num: 8, icon: '🐧', name: 'Wilayah Antartik', short: 'Antartik', color: '#e0f2fe',
+        region: 'Kawasan Kutub Selatan, meliputi Benua Antartika dan pulau-pulau kecil di sekitarnya.',
+        fauna: 'Penguin Kaisar & Adelie, Burung Petrel Salju, Skuas, Anjing Laut Weddell & Leopard, Paus Biru, Orca, Ikan Es (Icefish), dan Krill.',
+        fact: 'Krill (krustasea kecil) menjadi sumber makanan utama paus dan penguin dalam rantai makanan perairan dingin Antartika.',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Emperor_Penguin_Manchot_empereur.jpg?width=800',
+        fallback: 'https://placehold.co/800x500/0369a1/f0f9ff?text=Fauna+Antartik+(Penguin)',
+        source: 'Wikimedia Commons (Emperor Penguin)',
+        sourceUrl: 'https://commons.wikimedia.org/wiki/File:Emperor_Penguin_Manchot_empereur.jpg'
+      }
+    };
+
+    function openLightbox(key) {
+      SoundFX.click();
+      const data = wallaceZones[key];
+      const imgEl = document.getElementById('lb-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = data.fallback; };
+      imgEl.src = data.img;
+      document.getElementById('lb-category').textContent = `${data.icon} Zona Wallace #${data.num} — ${data.name}`;
+      document.getElementById('lb-title').textContent = data.name;
+      document.getElementById('lb-desc').textContent = `${data.region} Fauna khas: ${data.fauna}`;
+      document.getElementById('lb-source').innerHTML = `🔗 Sumber Foto: <a href="${data.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline text-moss-800 hover:text-moss-950 font-bold">${data.source}</a>`;
+      document.getElementById('image-lightbox').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      SoundFX.click();
+      document.getElementById('image-lightbox').classList.add('hidden');
+    }
+
+    /* 5. ATLAS DIGITAL INTERAKTIF + MODE TANTANGAN PETA */
+    let activeAtlasZone = 'oriental';
+    let atlasMode = 'explore';
+
+    const atlasQuizItems = [
+      { target: 'ethiopian', prompt: 'Klik zona asal Jerapah, Singa, dan Lemur yang dibatasi Gurun Sahara di utara!' },
+      { target: 'palearktik', prompt: 'Klik zona Wallace PALING LUAS yang menjadi habitat asli Panda Cina dan Rusa Kutub!' },
+      { target: 'nearktik', prompt: 'Klik zona asal Bison, Kalkun Liar, dan Rakun di Amerika Utara & Greenland!' },
+      { target: 'neotropikal', prompt: 'Klik zona asal Ikan Piranha (Amazon), Llama (Atacama), dan Armadilo!' },
+      { target: 'oriental', prompt: 'Klik zona tempat tinggal Orangutan, Harimau, dan Badak Bercula Satu (Indonesia Barat)!' },
+      { target: 'australian', prompt: 'Klik zona asal Kanguru, Koala, Wallaby, dan Burung Cendrawasih!' },
+      { target: 'oceanik', prompt: 'Klik zona kepulauan Samudra Pasifik yang memiliki fauna endemik Kiwi dan Sphenodon!' },
+      { target: 'antartik', prompt: 'Klik zona Kutub Selatan tempat hidup Penguin Kaisar, Ikan Es, dan Krill!' }
+    ];
+    let aqIdx = 0;
+    let aqScore = 0;
+
+    /* 5A. RENDER PETA DUNIA REALISTIS (D3 NATURAL EARTH + WORLD ATLAS TOPOJSON) */
+    const ISO_TO_WALLACE = {
+      // Nearktik
+      '124': 'nearktik', '840': 'nearktik', '304': 'nearktik',
+      // Neotropikal
+      '484': 'neotropikal', '084': 'neotropikal', '188': 'neotropikal', '222': 'neotropikal',
+      '320': 'neotropikal', '340': 'neotropikal', '558': 'neotropikal', '591': 'neotropikal',
+      '192': 'neotropikal', '214': 'neotropikal', '332': 'neotropikal', '388': 'neotropikal',
+      '630': 'neotropikal', '044': 'neotropikal', '780': 'neotropikal', '032': 'neotropikal',
+      '068': 'neotropikal', '076': 'neotropikal', '152': 'neotropikal', '170': 'neotropikal',
+      '218': 'neotropikal', '238': 'neotropikal', '254': 'neotropikal', '328': 'neotropikal',
+      '600': 'neotropikal', '604': 'neotropikal', '740': 'neotropikal', '858': 'neotropikal',
+      '862': 'neotropikal',
+      // Antartik
+      '010': 'antartik', '260': 'antartik',
+      // Australian
+      '036': 'australian', '598': 'australian', '626': 'australian',
+      // Oceanik
+      '554': 'oceanik', '242': 'oceanik', '090': 'oceanik', '548': 'oceanik', '540': 'oceanik',
+      // Oriental
+      '356': 'oriental', '144': 'oriental', '524': 'oriental', '064': 'oriental', '050': 'oriental',
+      '104': 'oriental', '764': 'oriental', '418': 'oriental', '116': 'oriental', '704': 'oriental',
+      '458': 'oriental', '096': 'oriental', '608': 'oriental', '702': 'oriental', '158': 'oriental',
+      // Ethiopian (Afrika Sub-Sahara, Madagaskar, Arab Selatan)
+      '024': 'ethiopian', '204': 'ethiopian', '072': 'ethiopian', '854': 'ethiopian', '108': 'ethiopian',
+      '120': 'ethiopian', '140': 'ethiopian', '148': 'ethiopian', '178': 'ethiopian', '180': 'ethiopian',
+      '384': 'ethiopian', '262': 'ethiopian', '226': 'ethiopian', '232': 'ethiopian', '748': 'ethiopian',
+      '231': 'ethiopian', '266': 'ethiopian', '270': 'ethiopian', '288': 'ethiopian', '324': 'ethiopian',
+      '624': 'ethiopian', '404': 'ethiopian', '426': 'ethiopian', '430': 'ethiopian', '450': 'ethiopian',
+      '454': 'ethiopian', '466': 'ethiopian', '478': 'ethiopian', '508': 'ethiopian', '516': 'ethiopian',
+      '562': 'ethiopian', '566': 'ethiopian', '646': 'ethiopian', '686': 'ethiopian', '694': 'ethiopian',
+      '706': 'ethiopian', '710': 'ethiopian', '728': 'ethiopian', '729': 'ethiopian', '834': 'ethiopian',
+      '768': 'ethiopian', '800': 'ethiopian', '894': 'ethiopian', '716': 'ethiopian',
+      '887': 'ethiopian', '512': 'ethiopian'
+    };
+
+    function classifyFeatureToWallace(feature) {
+      const id = String(feature.id || '').padStart(3, '0');
+      if (ISO_TO_WALLACE[id]) return ISO_TO_WALLACE[id];
+      // Tangani wilayah tanpa ISO standar (mis. Somaliland) dengan koordinat centroid
+      const [lon, lat] = d3.geoCentroid(feature);
+      if (lat < -60) return 'antartik';
+      if (lon > -20 && lon < 55 && lat < 20 && lat > -40) return 'ethiopian';
+      return 'palearktik';
+    }
+
+    function showMapTooltip(evt, zoneKey) {
+      const tip = document.getElementById('map-tooltip');
+      const wrap = document.getElementById('wallace-map-container');
+      if (!tip || !wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      const z = wallaceZones[zoneKey];
+      tip.textContent = atlasMode === 'quiz'
+        ? '🎯 Klik untuk memilih zona ini'
+        : `${z.icon} ${z.name} (Zona #${z.num})`;
+      tip.style.left = Math.min(rect.width - 210, Math.max(10, evt.clientX - rect.left + 14)) + 'px';
+      tip.style.top = Math.max(10, evt.clientY - rect.top - 36) + 'px';
+      tip.classList.remove('hidden');
+    }
+
+    function hideMapTooltip() {
+      const tip = document.getElementById('map-tooltip');
+      if (tip) tip.classList.add('hidden');
+    }
+
+    async function initRealisticWallaceMap() {
+      const loadingEl = document.getElementById('map-loading');
+      try {
+        if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+          throw new Error('Library D3/TopoJSON tidak tersedia');
+        }
+        const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+        if (!res.ok) throw new Error('Gagal memuat data peta');
+        const world = await res.json();
+
+        const svg = d3.select('#wallace-map');
+        svg.selectAll('*').remove();
+
+        const width = 840;
+        const height = 430;
+        const projection = d3.geoNaturalEarth1()
+          .scale(152)
+          .translate([width / 2, height / 2 + 16]);
+        const path = d3.geoPath(projection);
+
+        // Defs gradien samudra
+        const defs = svg.append('defs');
+        const oceanGrad = defs.append('linearGradient')
+          .attr('id', 'realOceanBg').attr('x1', '0').attr('y1', '0').attr('x2', '0').attr('y2', '1');
+        oceanGrad.append('stop').attr('offset', '0%').attr('stop-color', '#0369a1');
+        oceanGrad.append('stop').attr('offset', '50%').attr('stop-color', '#0284c7');
+        oceanGrad.append('stop').attr('offset', '100%').attr('stop-color', '#0c4a6e');
+
+        // Sphere (Bentuk globe Natural Earth)
+        svg.append('path')
+          .datum({ type: 'Sphere' })
+          .attr('d', path)
+          .attr('fill', 'url(#realOceanBg)')
+          .attr('stroke', '#7dd3fc')
+          .attr('stroke-width', 1.4);
+
+        // Graticule (Garis Lintang & Bujur)
+        svg.append('path')
+          .datum(d3.geoGraticule10())
+          .attr('d', path)
+          .attr('fill', 'none')
+          .attr('stroke', '#ffffff')
+          .attr('stroke-opacity', 0.16)
+          .attr('stroke-width', 0.6);
+
+        // Garis Khatulistiwa (0°)
+        svg.append('path')
+          .datum({ type: 'LineString', coordinates: [[-180, 0], [0, 0], [180, 0]] })
+          .attr('d', path)
+          .attr('fill', 'none')
+          .attr('stroke', '#fef08a')
+          .attr('stroke-width', 1.2)
+          .attr('stroke-dasharray', '6 4')
+          .attr('opacity', 0.65);
+
+        // Ekstrak fitur negara & pisahkan poligon Indonesia Barat (Oriental) vs Timur (Australian)
+        const rawFeatures = topojson.feature(world, world.objects.countries).features;
+        const zoneFeatures = {
+          nearktik: [], neotropikal: [], palearktik: [], ethiopian: [],
+          oriental: [], australian: [], oceanik: [], antartik: []
+        };
+
+        rawFeatures.forEach(f => {
+          const id = String(f.id || '').padStart(3, '0');
+          if (id === '360' && f.geometry && f.geometry.type === 'MultiPolygon') {
+            f.geometry.coordinates.forEach(polyCoords => {
+              const subFeat = { type: 'Feature', id: '360', properties: f.properties, geometry: { type: 'Polygon', coordinates: polyCoords } };
+              const [lon] = d3.geoCentroid(subFeat);
+              zoneFeatures[lon >= 123 ? 'australian' : 'oriental'].push(subFeat);
+            });
+          } else {
+            const zKey = classifyFeatureToWallace(f);
+            zoneFeatures[zKey].push(f);
+          }
+        });
+
+        // Gambar 8 Grup Zona Interaktif
+        Object.keys(zoneFeatures).forEach(zKey => {
+          const z = wallaceZones[zKey];
+          const g = svg.append('g')
+            .attr('id', 'zone-' + zKey)
+            .attr('class', 'map-zone')
+            .on('click', () => handleMapClick(zKey))
+            .on('mousemove', (evt) => showMapTooltip(evt, zKey))
+            .on('mouseleave', hideMapTooltip);
+
+          // Tambahan wilayah laut kepulauan Pasifik agar Zona Oceanik mudah diklik di proyektor/PID
+          if (zKey === 'oceanik') {
+            const [ox, oy] = projection([172, -16]);
+            g.append('ellipse')
+              .attr('cx', ox)
+              .attr('cy', oy)
+              .attr('rx', 46)
+              .attr('ry', 54)
+              .attr('fill', 'rgba(6, 182, 212, 0.34)')
+              .attr('stroke', '#a5f3fc')
+              .attr('stroke-width', 1.5)
+              .attr('stroke-dasharray', '5 3');
+          }
+
+          g.selectAll('path')
+            .data(zoneFeatures[zKey])
+            .enter()
+            .append('path')
+            .attr('d', path)
+            .attr('fill', z.color)
+            .attr('stroke', zKey === 'antartik' ? '#0284c7' : 'rgba(255,255,255,0.65)')
+            .attr('stroke-width', 0.65);
+        });
+
+        // Garis Pembatas Alami: Gurun Sahara (Ethiopian vs Palearktik)
+        svg.append('path')
+          .datum({ type: 'LineString', coordinates: [[-16, 20], [5, 22], [25, 21], [37, 20]] })
+          .attr('d', path)
+          .attr('fill', 'none')
+          .attr('stroke', '#fef08a')
+          .attr('stroke-width', 2.2)
+          .attr('stroke-dasharray', '5 3');
+
+        // Label 8 Zona di Peta (posisi geografis akurat)
+        const labelCoords = [
+          { key: 'nearktik', text: 'NEARKTIK', coords: [-102, 47], fill: '#ffffff' },
+          { key: 'neotropikal', text: 'NEOTROPIKAL', coords: [-60, -14], fill: '#064e3b' },
+          { key: 'palearktik', text: 'PALEARKTIK', coords: [62, 54], fill: '#ffffff' },
+          { key: 'ethiopian', text: 'ETHIOPIAN', coords: [22, -4], fill: '#ffffff' },
+          { key: 'oriental', text: 'ORIENTAL', coords: [92, 17], fill: '#fef08a' },
+          { key: 'australian', text: 'AUSTRALIAN', coords: [134, -25], fill: '#ffffff' },
+          { key: 'oceanik', text: 'OCEANIK', coords: [168, -14], fill: '#ffffff' },
+          { key: 'antartik', text: '❄️ ANTARTIK', coords: [15, -78], fill: '#0c4a6e' }
+        ];
+
+        const labelLayer = svg.append('g').style('pointer-events', 'none');
+        labelCoords.forEach(lb => {
+          const [lx, ly] = projection(lb.coords);
+          labelLayer.append('text')
+            .attr('x', lx)
+            .attr('y', ly)
+            .attr('text-anchor', 'middle')
+            .attr('font-size', '11.5')
+            .attr('font-weight', '900')
+            .attr('fill', lb.fill)
+            .attr('paint-order', 'stroke')
+            .attr('stroke', lb.fill === '#0c4a6e' || lb.fill === '#064e3b' ? 'rgba(255,255,255,0.85)' : 'rgba(15,23,42,0.75)')
+            .attr('stroke-width', '3px')
+            .text(lb.text);
+        });
+
+        if (loadingEl) loadingEl.classList.add('hidden');
+        selectAtlasZone(activeAtlasZone);
+      } catch (err) {
+        if (loadingEl) {
+          loadingEl.innerHTML = '⚠️ Peta realistis memerlukan koneksi internet. Gunakan 8 tombol zona di bawah peta.';
+        }
+      }
+    }
+
+    function renderAtlasQuickBtns() {
+      const box = document.getElementById('atlas-quick-btns');
+      box.innerHTML = '';
+      Object.keys(wallaceZones).forEach(k => {
+        const z = wallaceZones[k];
+        const isAct = k === activeAtlasZone && atlasMode === 'explore';
+        const btn = document.createElement('button');
+        btn.className = `px-2.5 py-2 rounded-xl border-2 text-[14px] font-extrabold transition cursor-pointer truncate flex items-center justify-center gap-1.5 ${
+          isAct ? 'bg-moss-700 text-white border-moss-800 shadow' : 'bg-moss-50 text-moss-950 border-moss-200 hover:bg-moss-200'
+        }`;
+        btn.innerHTML = `<span class="w-3 h-3 rounded-full shrink-0 border border-black/25" style="background:${z.color}"></span><span class="truncate">${z.icon} ${z.short}</span>`;
+        btn.onclick = () => handleMapClick(k);
+        box.appendChild(btn);
+      });
+    }
+
+    function selectAtlasZone(key) {
+      activeAtlasZone = key;
+      const z = wallaceZones[key];
+
+      document.querySelectorAll('.map-zone').forEach(el => el.classList.remove('zone-active'));
+      const svgEl = document.getElementById('zone-' + key);
+      if (svgEl) svgEl.classList.add('zone-active');
+
+      document.getElementById('at-badge').textContent = `${z.icon} Zona Wallace #${z.num}`;
+      document.getElementById('at-title').textContent = z.name;
+      document.getElementById('at-region').textContent = z.region;
+      document.getElementById('at-fauna').textContent = z.fauna;
+      document.getElementById('at-fact').textContent = z.fact;
+
+      const imgEl = document.getElementById('at-img');
+      imgEl.onerror = function () { this.onerror = null; this.src = z.fallback; };
+      imgEl.src = z.img;
+
+      document.getElementById('at-source-wrap').innerHTML = `🔗 Sumber Foto: <a href="${z.sourceUrl}" target="_blank" rel="noopener noreferrer" class="underline hover:text-moss-950">${z.source}</a>`;
+      renderAtlasQuickBtns();
+    }
+
+    function handleMapClick(key) {
+      if (atlasMode === 'explore') {
+        SoundFX.click();
+        selectAtlasZone(key);
+        return;
+      }
+
+      // Mode Tantangan Peta
+      if (aqIdx >= atlasQuizItems.length) return;
+      const fb = document.getElementById('aq-feedback');
+      if (key === atlasQuizItems[aqIdx].target) {
+        selectAtlasZone(key);
+        aqScore++;
+        document.getElementById('atlas-quiz-score').textContent = aqScore;
+        aqIdx++;
+        if (aqIdx === atlasQuizItems.length) SoundFX.celebrate();
+        else SoundFX.correct();
+        fb.textContent = '✅ Tepat Sekali!';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        setTimeout(renderAtlasQuizPrompt, 750);
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `❌ Itu wilayah ${wallaceZones[key].short}, coba klik zona lain!`;
+        fb.className = 'text-[17px] font-extrabold text-red-700';
+      }
+    }
+
+    function setAtlasMode(mode) {
+      SoundFX.click();
+      atlasMode = mode;
+      const btnExp = document.getElementById('btn-atlas-explore');
+      const btnQuiz = document.getElementById('btn-atlas-quiz');
+      const bar = document.getElementById('atlas-quiz-bar');
+
+      if (mode === 'quiz') {
+        btnQuiz.className = 'px-5 py-2.5 rounded-2xl bg-olivegold-500 text-moss-950 text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        bar.classList.remove('hidden');
+        renderAtlasQuizPrompt();
+      } else {
+        btnExp.className = 'px-5 py-2.5 rounded-2xl bg-moss-700 text-white text-[16px] font-extrabold shadow cursor-pointer transition';
+        btnQuiz.className = 'px-5 py-2.5 rounded-2xl bg-white border-2 border-moss-400 text-moss-950 hover:bg-moss-100 text-[16px] font-extrabold cursor-pointer transition';
+        bar.classList.add('hidden');
+      }
+      renderAtlasQuickBtns();
+    }
+
+    function renderAtlasQuizPrompt() {
+      const fb = document.getElementById('aq-feedback');
+      if (aqIdx >= atlasQuizItems.length) {
+        document.getElementById('aq-step').textContent = '🎉 Semua 8 Zona Wallace Berhasil Ditemukan!';
+        document.getElementById('aq-prompt').textContent = 'Hebat! Kamu menguasai peta persebaran 8 zona biogeografis dunia.';
+        fb.textContent = '🏆 8/8 Tuntas';
+        fb.className = 'text-[17px] font-extrabold text-emerald-700';
+        return;
+      }
+      document.getElementById('aq-step').textContent = `Tantangan Peta ${aqIdx + 1} dari ${atlasQuizItems.length}`;
+      document.getElementById('aq-prompt').textContent = atlasQuizItems[aqIdx].prompt;
+      fb.textContent = '';
+    }
+
+    /* 6. EVALUASI INTERAKTIF PERTEMUAN 4 (4 JENIS SOAL — 100 POIN) */
+    function switchEvalTab(num) {
+      SoundFX.click();
+      document.querySelectorAll('.eval-part').forEach(p => p.classList.add('hidden'));
+      document.getElementById('eval-part-' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.etab-btn').forEach(b => {
+        b.classList.remove('bg-moss-700', 'text-white', 'border-moss-700');
+        b.classList.add('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      });
+      if (num <= 4) {
+        const active = document.getElementById('etab-' + num);
+        active.classList.add('bg-moss-700', 'text-white', 'border-moss-700');
+        active.classList.remove('bg-white', 'text-moss-900', 'border-moss-300', 'hover:bg-moss-100');
+      }
+    }
+
+    // BAGIAN A: PILIHAN GANDA (A-E)
+    const pgQuestions = [
+      {
+        q: 'Batas alami berupa padang pasir terluas di dunia yang memisahkan wilayah persebaran fauna Ethiopian dengan wilayah Palearktik adalah...',
+        opts: ['A. Gurun Atacama', 'B. Gurun Gobi', 'C. Gurun Sahara', 'D. Pegunungan Himalaya', 'E. Selat Bering'],
+        ans: 2
+      },
+      {
+        q: 'Zona persebaran fauna menurut Alfred Russel Wallace yang memiliki kawasan paling luas (meliputi hampir seluruh Eropa, Rusia, Himalaya hingga Jepang dan Afrika Utara) adalah...',
+        opts: ['A. Wilayah Palearktik', 'B. Wilayah Nearktik', 'C. Wilayah Oriental', 'D. Wilayah Oceanik', 'E. Wilayah Antartik'],
+        ans: 0
+      },
+      {
+        q: 'Ikan piranha dan belut listrik di Sungai Amazon, Llama di Gurun Atacama (Peru), serta armadilo dan anaconda merupakan fauna khas wilayah...',
+        opts: ['A. Nearktik', 'B. Ethiopian', 'C. Australian', 'D. Neotropikal', 'E. Oriental'],
+        ans: 3
+      },
+      {
+        q: 'Dua fauna endemik yang menjadi ciri khas wilayah Oceanik (Selandia Baru dan kepulauan di Samudra Pasifik) adalah...',
+        opts: [
+          'A. Panda dan unta',
+          'B. Kiwi dan sphenodon',
+          'C. Harimau dan orangutan',
+          'D. Singa dan lemur',
+          'E. Penguin kaisar dan krill'
+        ],
+        ans: 1
+      }
+    ];
+    let pgUserAnswers = Array(pgQuestions.length).fill(null);
+
+    function renderPG() {
+      const container = document.getElementById('pg-container');
+      container.innerHTML = '';
+      pgQuestions.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm';
+        let optsHtml = item.opts.map((opt, oIdx) => {
+          const selected = pgUserAnswers[qIdx] === oIdx;
+          let cls = 'border-moss-200 bg-moss-50 hover:bg-moss-100 text-moss-950';
+          if (selected) {
+            cls = oIdx === item.ans
+              ? 'border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold'
+              : 'border-red-500 bg-red-50 text-red-950 font-extrabold';
+          }
+          return `<button onclick="selectPG(${qIdx}, ${oIdx})" class="w-full text-left px-5 py-3.5 rounded-2xl border-2 text-[17px] font-semibold transition cursor-pointer ${cls}">${opt}</button>`;
+        }).join('');
+
+        let fb = '';
+        if (pgUserAnswers[qIdx] !== null) {
+          fb = pgUserAnswers[qIdx] === item.ans
+            ? `<div class="mt-3 text-[17px] font-extrabold text-emerald-700">✅ Jawaban Benar! (+8 poin)</div>`
+            : `<div class="mt-3 text-[17px] font-extrabold text-red-700">❌ Kurang tepat. Kunci jawaban: ${item.opts[item.ans]}</div>`;
+        }
+
+        card.innerHTML = `
+          <div class="text-[19px] font-extrabold text-moss-950 mb-4 leading-snug">${qIdx + 1}. ${item.q}</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optsHtml}</div>
+          ${fb}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectPG(qIdx, oIdx) {
+      pgUserAnswers[qIdx] = oIdx;
+      if (oIdx === pgQuestions[qIdx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderPG();
+    }
+
+    // BAGIAN B: BENAR / SALAH
+    const bsQuestions = [
+      {
+        q: 'Adanya jenis hewan di wilayah Oriental yang hampir sama dengan wilayah Ethiopian menunjukkan bahwa Asia Selatan dan Asia Tenggara pernah menjadi satu daratan dengan Afrika.',
+        ans: true
+      },
+      {
+        q: 'Rakun di wilayah Nearktik merupakan hewan omnivora berbulu abu-abu tebal yang pintar dan mampu mengingat solusi permasalahan hingga 3 tahun lamanya.',
+        ans: true
+      },
+      {
+        q: 'Seluruh wilayah Indonesia (dari Sumatra hingga Papua) termasuk ke dalam satu zona fauna yang sama, yaitu wilayah Oriental.',
+        ans: false
+      }
+    ];
+    let bsUserAnswers = Array(bsQuestions.length).fill(null);
+
+    function renderBS() {
+      const container = document.getElementById('bs-container');
+      container.innerHTML = '';
+      bsQuestions.forEach((item, idx) => {
+        const ans = bsUserAnswers[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-3xl p-6 border-2 border-moss-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4';
+        let fb = '';
+        if (ans !== null) {
+          fb = ans === item.ans
+            ? `<div class="mt-2 text-[17px] font-extrabold text-emerald-700">✅ Benar! (+6 poin)</div>`
+            : `<div class="mt-2 text-[17px] font-extrabold text-red-700">❌ Salah (Kunci: ${item.ans ? 'Benar' : 'Salah'})</div>`;
+        }
+        card.innerHTML = `
+          <div class="flex-1">
+            <div class="text-[19px] font-bold text-moss-950 leading-relaxed">${idx + 1}. ${item.q}</div>
+            ${fb}
+          </div>
+          <div class="flex gap-3 shrink-0">
+            <button onclick="selectBS(${idx}, true)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === true ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Benar</button>
+            <button onclick="selectBS(${idx}, false)" class="px-6 py-3 rounded-2xl text-[17px] font-extrabold border-2 cursor-pointer transition ${ans === false ? 'bg-moss-700 text-white border-moss-700' : 'bg-moss-50 text-moss-950 border-moss-300 hover:bg-moss-200'}">Salah</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectBS(idx, val) {
+      bsUserAnswers[idx] = val;
+      if (val === bsQuestions[idx].ans) SoundFX.correct();
+      else SoundFX.wrong();
+      renderBS();
+    }
+
+    // BAGIAN C: MENJODOHKAN (4 PASANG)
+    const matchPairs = [
+      { id: 'm1', left: 'Wilayah Ethiopian', right: 'Jerapah, zebra, lemur Madagaskar, & Kuda Nil Sungai Nil' },
+      { id: 'm2', left: 'Wilayah Oriental', right: 'Harimau, orangutan, badak bercula satu, & bekantan' },
+      { id: 'm3', left: 'Wilayah Australian', right: 'Kanguru, koala, cocor bebek (platipus), & cendrawasih' },
+      { id: 'm4', left: 'Wilayah Antartik', right: 'Penguin Kaisar, Petrel Salju, Ikan Es, & Krill' }
+    ];
+    const matchRightShuffled = [matchPairs[2], matchPairs[0], matchPairs[3], matchPairs[1]];
+    let selectedLeft = null;
+    let matchedIds = [];
+
+    function renderMatching() {
+      const leftBox = document.getElementById('match-left');
+      const rightBox = document.getElementById('match-right');
+      leftBox.innerHTML = '';
+      rightBox.innerHTML = '';
+
+      matchPairs.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const isSel = selectedLeft === item.id;
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[18px] font-extrabold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          isSel ? 'bg-moss-700 border-moss-800 text-white shadow-md cursor-pointer' :
+          'bg-white border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔹 '}${item.left}`;
+        btn.onclick = () => {
+          SoundFX.click();
+          selectedLeft = item.id;
+          renderMatching();
+        };
+        leftBox.appendChild(btn);
+      });
+
+      matchRightShuffled.forEach(item => {
+        const isMatched = matchedIds.includes(item.id);
+        const btn = document.createElement('button');
+        btn.disabled = isMatched;
+        btn.className = `w-full text-left px-5 py-4 rounded-2xl border-2 text-[17px] font-bold transition ${
+          isMatched ? 'bg-emerald-100 border-emerald-500 text-emerald-950 opacity-85' :
+          'bg-olivegold-50 border-moss-300 text-moss-950 hover:bg-moss-100 cursor-pointer'
+        }`;
+        btn.innerHTML = `${isMatched ? '✅ ' : '🔸 '}${item.right}`;
+        btn.onclick = () => {
+          if (!selectedLeft) {
+            document.getElementById('match-feedback').textContent = '⚠️ Klik dulu satu zona di kolom kiri!';
+            return;
+          }
+          if (selectedLeft === item.id) {
+            SoundFX.correct();
+            matchedIds.push(item.id);
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = `✅ Pasangan cocok! (${matchedIds.length}/4)`;
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-emerald-700';
+          } else {
+            SoundFX.wrong();
+            selectedLeft = null;
+            document.getElementById('match-feedback').textContent = '❌ Pasangan belum tepat, silakan coba lagi.';
+            document.getElementById('match-feedback').className = 'text-[18px] font-extrabold text-red-700';
+          }
+          renderMatching();
+        };
+        rightBox.appendChild(btn);
+      });
+    }
+
+    function resetMatching() {
+      SoundFX.click();
+      selectedLeft = null;
+      matchedIds = [];
+      document.getElementById('match-feedback').textContent = '';
+      renderMatching();
+    }
+
+    // BAGIAN D: MENYUSUN URUTAN ZONA WALLACE DARI UTARA KE SELATAN
+    const correctOrder = [
+      { id: 1, text: '🐼 Wilayah Palearktik (Eropa, Rusia & dekat Kutub Utara)' },
+      { id: 2, text: '🦧 Wilayah Oriental (Asia Selatan & Asia Tenggara sekitar Ekuator)' },
+      { id: 3, text: '🐨 Wilayah Australian (Benua Australia di Belahan Bumi Selatan)' },
+      { id: 4, text: '🐧 Wilayah Antartik (Benua Antartika di Kutub Selatan)' }
+    ];
+    let currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+    let orderCheckedScore = 0;
+
+    function renderOrder() {
+      const container = document.getElementById('order-container');
+      container.innerHTML = '';
+      currentOrder.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-4 bg-white px-5 py-4 rounded-2xl border-2 border-moss-200 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-4">
+            <span class="w-9 h-9 rounded-full bg-moss-700 text-white text-[17px] font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="text-[18px] font-bold text-moss-950 leading-snug">${item.text}</span>
+          </div>
+          <div class="flex gap-2 shrink-0">
+            <button onclick="moveOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▲ Naik</button>
+            <button onclick="moveOrder(${idx}, 1)" ${idx === currentOrder.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moss-200 hover:bg-moss-300 disabled:opacity-30 text-moss-950 text-[16px] font-extrabold cursor-pointer">▼ Turun</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function moveOrder(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= currentOrder.length) return;
+      SoundFX.click();
+      [currentOrder[idx], currentOrder[target]] = [currentOrder[target], currentOrder[idx]];
+      renderOrder();
+    }
+
+    function checkOrderAnswer() {
+      let correctCount = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) correctCount++; });
+      orderCheckedScore = correctCount * 5;
+      const fb = document.getElementById('order-feedback');
+      if (correctCount === 4) {
+        SoundFX.correct();
+        fb.textContent = '✅ Sempurna! Urutan zona dari belahan utara ke selatan tepat (+20 poin).';
+        fb.className = 'text-[18px] font-extrabold text-emerald-700';
+      } else {
+        SoundFX.wrong();
+        fb.textContent = `⚠️ ${correctCount} dari 4 zona berada di posisi tepat (+${orderCheckedScore} poin).`;
+        fb.className = 'text-[18px] font-extrabold text-amber-700';
+      }
+    }
+
+    // REKAP HASIL EVALUASI
+    function showEvalResult() {
+      switchEvalTab(5);
+      let pgScore = 0;
+      pgUserAnswers.forEach((ans, idx) => { if (ans === pgQuestions[idx].ans) pgScore += 8; });
+
+      let bsScore = 0;
+      bsUserAnswers.forEach((ans, idx) => { if (ans === bsQuestions[idx].ans) bsScore += 6; });
+
+      const matchScore = Math.round(matchedIds.length * 7.5);
+
+      let autoOrder = 0;
+      currentOrder.forEach((item, idx) => { if (item.id === idx + 1) autoOrder += 5; });
+      const finalOrderScore = Math.max(orderCheckedScore, autoOrder);
+
+      const total = Math.min(100, pgScore + bsScore + matchScore + finalOrderScore);
+
+      document.getElementById('res-pg').textContent = `${pgScore} / 32`;
+      document.getElementById('res-bs').textContent = `${bsScore} / 18`;
+      document.getElementById('res-match').textContent = `${matchScore} / 30`;
+      document.getElementById('res-order').textContent = `${finalOrderScore} / 20`;
+      document.getElementById('res-total').textContent = total;
+
+      let predikat = 'Perlu Bimbingan';
+      let pesan = 'Ayo jelajahi kembali Atlas Digital 8 Zona Wallace dan pelajari materinya!';
+      if (total >= 85) {
+        predikat = 'Sangat Baik 🌟';
+        pesan = 'Luar biasa! Kamu menguasai 8 zona persebaran fauna dunia Wallace dengan sangat baik.';
+        SoundFX.celebrate();
+      } else if (total >= 70) {
+        predikat = 'Baik 👍';
+        pesan = 'Bagus! Pertahankan ketelitianmu dalam mengenali fauna tiap zona.';
+        SoundFX.correct();
+      } else if (total >= 55) {
+        predikat = 'Cukup 📘';
+        pesan = 'Cukup baik, yuk ulas kembali zona yang masih keliru.';
+      }
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-pesan').textContent = pesan;
+    }
+
+    function resetAllEvaluation() {
+      SoundFX.click();
+      pgUserAnswers = Array(pgQuestions.length).fill(null);
+      bsUserAnswers = Array(bsQuestions.length).fill(null);
+      selectedLeft = null;
+      matchedIds = [];
+      currentOrder = [correctOrder[2], correctOrder[0], correctOrder[3], correctOrder[1]];
+      orderCheckedScore = 0;
+      document.getElementById('match-feedback').textContent = '';
+      document.getElementById('order-feedback').textContent = '';
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+      switchEvalTab(1);
+    }
+
+    /* 7. INISIALISASI SAAT HALAMAN DIMUAT */
+    window.onload = function () {
+      initKeywords();
+      initRealisticWallaceMap();
+      selectAtlasZone('oriental');
+      renderPG();
+      renderBS();
+      renderMatching();
+      renderOrder();
+    };
+  </script>
+</body>
+</html>
